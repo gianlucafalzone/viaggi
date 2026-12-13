@@ -29,6 +29,19 @@ class SyncTest {
     }
 
     @Test
+    fun invite() {
+        val code = Share.invite(base)
+        assertTrue("invito lungo ${code.length}", code.length < 250)
+        assertTrue(Share.isInvite(code))
+        assertTrue(!Share.isInvite(Share.encode(base)))
+        val trip = Share.decode(code)!!
+        assertEquals(base.id, trip.id)
+        assertEquals(base.sync, trip.sync)
+        assertEquals(base.start, trip.start)
+        assertTrue(trip.plan.isEmpty() && trip.travel.isEmpty())
+    }
+
+    @Test
     fun differentChangesAreKept() {
         // qui: una stella in più e una nota; là: una tappa nuova, il Louvre tolto dal programma e i voli cambiati
         val local = base.copy(stars = base.stars + ("orsay" to 2), notes = "Portare l'adattatore", visited = setOf("louvre"))

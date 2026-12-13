@@ -19,6 +19,9 @@ import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
+import androidx.camera.core.resolutionselector.ResolutionSelector
+import androidx.camera.core.resolutionselector.ResolutionStrategy
+import android.util.Size
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.core.content.ContextCompat
@@ -43,6 +46,7 @@ class QrActivity : ComponentActivity() {
         const val REQUEST_SCAN = 21
         const val EXTRA_CODE = "codice"
         private const val EXTRA_TRIP = "viaggio"
+        private const val EXTRA_FULL = "completo"
 
         fun show(activity: Activity, trip: Trip) {
             activity.startActivity(Intent(activity, QrActivity::class.java).putExtra(EXTRA_TRIP, trip.id))
@@ -88,7 +92,10 @@ class QrActivity : ComponentActivity() {
 
     private fun showTrip(id: String) {
         val trip = Store.get(this).trip(id) ?: return finish()
-        val code = Share.encode(trip)
+        val full = Share.encode(trip)
+        // con la cassetta basta l'invito: un QR piccolo (il resto l'altro telefono lo prende dal NAS)
+        val useInvite = trip.sync.isNotEmpty() && !intent.getBooleanExtra(EXTRA_FULL, false)
+        val code = if (useInvite) Share.invite(trip) else full
         val page = ui.page("Passa il viaggio", trip.name.ifEmpty { "Viaggio" } + " · " + Dates.range(trip.start, trip.end))
         val card = ui.card(page.body)
         card.gravity = Gravity.CENTER_HORIZONTAL
@@ -106,6 +113,19 @@ class QrActivity : ComponentActivity() {
             })
             // lo schermo al massimo: il QR si legge meglio
             window.attributes = window.attributes.apply { screenBrightness = 1f }
+            if (useInvite) {
+                card.addView(ui.text("Il QR porta solo la chiave: il resto l'altro telefono lo prende dalla cassetta, " +
+                    "quindi gli serve internet.", 13f, ui.color(R.color.muted)).apply { gravity = Gravity.CENTER }, ui.lp(bottom = 6))
+                val more = ui.text("Niente internet? Mostra il QR completo", 14f, ui.color(R.color.accent_text), bold = true).apply {
+                    gravity = Gravity.CENTER
+                    setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10))
+                    setOnClickListener {
+                        startActivity(Intent(this@QrActivity, QrActivity::class.java).putExtra(EXTRA_TRIP, id).putExtra(EXTRA_FULL, true))
+                    }
+                }
+                ui.touchable(more, 12)
+                card.addView(more, ui.lp(bottom = 4))
+            }
         } else {
             card.addView(ui.text("Il viaggio è troppo lungo per un QR (tante tappe e note): mandalo per messaggio.", 15f),
                 ui.lp(bottom = 6))
@@ -115,7 +135,7 @@ class QrActivity : ComponentActivity() {
             "Ricevi un viaggio › Incolla il codice (oppure «Condividi» › Viaggi).", 14f, ui.color(R.color.muted)), ui.lp())
         other.addView(ui.button("Manda per messaggio") {
             val text = "Viaggio «${trip.name}» (${Dates.range(trip.start, trip.end)}) per l'app Viaggi: copia questo " +
-                "messaggio e apri Viaggi › menu › Ricevi un viaggio › Incolla il codice.\n\n$code"
+                "messaggio e apri Viaggi › menu › Ricevi un viaggio › Incolla il codice.\n\n$full"
             startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_TEXT, text)
@@ -167,7 +187,10 @@ class QrActivity : ComponentActivity() {
         future.addListener({
             val provider = future.get()
             val previewUse = Preview.Builder().build().also { it.setSurfaceProvider(preview.surfaceProvider) }
+            // in alta risoluzione: un QR fitto (un viaggio lungo) a 640×480 non si legge
             val analysis = ImageAnalysis.Builder()
+                .setResolutionSelector(ResolutionSelector.Builder().setResolutionStrategy(
+                    ResolutionStrategy(Size(1920, 1080), ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER)).build())
                 .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                 .build()
             analysis.setAnalyzer(analyzer) { analyze(it) }

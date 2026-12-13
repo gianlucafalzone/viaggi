@@ -143,6 +143,14 @@ object Sync {
         baseFile(context, tripId).delete()
     }
 
+    /**
+     * Il viaggio è arrivato con un invito ed è ancora vuoto: finché non lo si prende dalla cassetta non si manda
+     * niente (un viaggio vuoto cancellerebbe quello degli altri).
+     */
+    fun waitFor(context: Context, tripId: String) {
+        Store.get(context).prefs.edit().putBoolean("cassetta_attesa_$tripId", true).apply()
+    }
+
     private fun problem(e: Throwable): String = when (e) {
         is java.net.UnknownHostException, is java.net.ConnectException, is java.net.SocketTimeoutException ->
             "Cassetta non raggiungibile"
@@ -162,6 +170,8 @@ object Sync {
         repeat(4) {
             val local = store.trip(tripId) ?: return false
             val (rev, remote) = fetch(address, tripId)
+            val waiting = store.prefs.getBoolean("cassetta_attesa_$tripId", false)
+            if (remote == null && waiting) error("Sulla cassetta il viaggio non c'è ancora: deve aprire Viaggi chi te l'ha passato")
             val merged = if (remote == null) local else Merge.trips(base, local, remote)
             val newRev = if (remote == null || !Merge.same(merged, remote)) {
                 put(address, rev, merged) ?: return@repeat   // qualcuno è arrivato prima: si riprova
@@ -171,7 +181,7 @@ object Sync {
             file.parentFile?.mkdirs()
             file.writeText(JSONObject().put("rev", newRev).put("viaggio", Share.encode(merged)).toString())
             store.prefs.edit().putLong("cassetta_ok_$tripId", System.currentTimeMillis())
-                .remove("cassetta_errore_$tripId").apply()
+                .remove("cassetta_errore_$tripId").remove("cassetta_attesa_$tripId").apply()
             return changed
         }
         error("Troppe modifiche insieme: riprovo dopo")

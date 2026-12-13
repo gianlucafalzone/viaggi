@@ -305,6 +305,7 @@ object Receive {
         }
         val store = Store.get(activity)
         val existing = store.trip(trip.id)
+        if (Share.isInvite(text)) return invite(activity, trip, existing, done)
         val what = "${trip.name.ifEmpty { "Viaggio" }} · ${Dates.range(trip.start, trip.end)}"
         AlertDialog.Builder(activity)
             .setTitle(if (existing != null) "Aggiornare il viaggio?" else "Nuovo viaggio")
@@ -325,6 +326,50 @@ object Receive {
                         }
                         .setNegativeButton("Più tardi", null)
                         .show()
+                }
+            }
+            .setNegativeButton("Annulla", null)
+            .show()
+    }
+
+    /** Un invito: il viaggio si prende dalla cassetta (serve internet); se c'è già, si collega e basta. */
+    private fun invite(activity: Activity, trip: Trip, existing: Trip?, done: () -> Unit) {
+        val store = Store.get(activity)
+        val what = "${trip.name.ifEmpty { "Viaggio" }} · ${Dates.range(trip.start, trip.end)}"
+        AlertDialog.Builder(activity)
+            .setTitle(if (existing != null) "Collegare il viaggio?" else "Nuovo viaggio")
+            .setMessage(what + "\n\nIl resto (voli, programma, stelle…) lo prendo dalla cassetta sul NAS: serve internet. " +
+                "Da lì in poi i telefoni si passano le modifiche da soli.")
+            .setPositiveButton(if (existing != null) "Collega" else "Aggiungi") { _, _ ->
+                Sync.forget(activity, trip.id)
+                if (existing == null) Sync.waitFor(activity, trip.id)
+                val saved = store.save(existing?.copy(sync = trip.sync) ?: trip)
+                store.choose(saved)
+                done()
+                @Suppress("DEPRECATION")
+                val wait = android.app.ProgressDialog(activity).apply {
+                    setMessage("Prendo il viaggio dalla cassetta…")
+                    setCancelable(true)
+                    show()
+                }
+                Sync.soon(activity, trip.id, delay = 0) {
+                    runCatching { wait.dismiss() }
+                    if (activity.isFinishing || activity.isDestroyed) return@soon
+                    val st = Sync.status(activity, trip.id)
+                    if (st.error.isNotEmpty()) {
+                        AlertDialog.Builder(activity)
+                            .setTitle("Non sono arrivato alla cassetta")
+                            .setMessage("${st.error}. Riprovo da solo appena c'è internet (basta riaprire Viaggi). Se non " +
+                                "hai rete, fatti mandare il viaggio per messaggio.")
+                            .setPositiveButton("OK", null)
+                            .show()
+                    } else {
+                        done()
+                        val fresh = store.trip(trip.id)
+                        if (fresh != null && fresh.guideId.isNotEmpty() && (store.guide(fresh.guideId) == null || !store.hasMap(fresh.guideId))) {
+                            Downloads.start(activity, fresh.guideId, fresh.name, withMap = true) { done() }
+                        }
+                    }
                 }
             }
             .setNegativeButton("Annulla", null)

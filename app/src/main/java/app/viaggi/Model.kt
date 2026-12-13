@@ -309,8 +309,27 @@ object Share {
     const val PREFIX = "VIAGGI1:"
     const val QR_MAX = 2800
 
-    fun encode(trip: Trip): String {
-        val bytes = trip.toJson(personal = false).toString().toByteArray(Charsets.UTF_8)
+    fun encode(trip: Trip): String = pack(trip.toJson(personal = false))
+
+    /**
+     * L'invito, per chi ha la cassetta: solo nome, date, città e l'indirizzo della cassetta (dove l'altro telefono
+     * prende tutto il resto). Pochi caratteri: un QR piccolo che si legge al volo.
+     */
+    fun invite(trip: Trip): String = pack(JSONObject().apply {
+        put("id", trip.id)
+        put("nome", trip.name)
+        put("guida", trip.guideId)
+        trip.start?.let { put("dal", it.toString()) }
+        trip.end?.let { put("al", it.toString()) }
+        put("cassetta", trip.sync)
+        put("invito", true)
+    })
+
+    /** È un invito ([invite]) e non il viaggio intero. */
+    fun isInvite(text: String): Boolean = json(text)?.optBoolean("invito") == true
+
+    private fun pack(json: JSONObject): String {
+        val bytes = json.toString().toByteArray(Charsets.UTF_8)
         val deflater = Deflater(Deflater.BEST_COMPRESSION)
         deflater.setInput(bytes)
         deflater.finish()
@@ -324,7 +343,9 @@ object Share {
     fun fitsQr(code: String): Boolean = code.length <= QR_MAX
 
     /** Il viaggio dal codice, anche in mezzo a un messaggio incollato; null se non c'è o è rovinato. */
-    fun decode(text: String): Trip? {
+    fun decode(text: String): Trip? = json(text)?.let { runCatching { Trip.parse(it) }.getOrNull() }
+
+    private fun json(text: String): JSONObject? {
         val start = text.indexOf(PREFIX)
         if (start < 0) return null
         val body = text.substring(start + PREFIX.length).takeWhile { it.isLetterOrDigit() || it == '-' || it == '_' }
@@ -340,7 +361,7 @@ object Share {
                 out.write(buffer, 0, n)
             }
             inflater.end()
-            Trip.parse(JSONObject(out.toString(Charsets.UTF_8.name())))
+            JSONObject(out.toString(Charsets.UTF_8.name()))
         }.getOrNull()
     }
 
