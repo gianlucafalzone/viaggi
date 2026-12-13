@@ -1,0 +1,56 @@
+# Le mappe senza rete delle guide: per ogni guide/<città>/mappa.json GitHub ritaglia la zona dalla mappa del mondo
+# di Protomaps (dati OpenStreetMap, aggiornata ogni giorno) e la pubblica nella release «mappa-<città>», da cui
+# l'app la scarica (<città>.pmtiles). Parte quando cambia un mappa.json, oppure a mano (Actions › Mappe › Run).
+name: Mappe
+
+on:
+  push:
+    paths:
+      - "guide/*/mappa.json"
+      - ".github/workflows/mappe.yml"
+  workflow_dispatch:
+    inputs:
+      guida:
+        description: "Solo questa guida (es. parigi); vuoto = tutte"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  mappe:
+    name: Mappe delle guide
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Programma pmtiles
+        run: |
+          curl -sfL -o pmtiles.tar.gz https://github.com/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_1.31.2_Linux_x86_64.tar.gz
+          tar xzf pmtiles.tar.gz pmtiles
+          ./pmtiles version
+      - name: Ritaglio e pubblicazione
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOLO: ${{ github.event.inputs.guida }}
+        run: |
+          # l'ultima mappa del mondo pubblicata da Protomaps (una al giorno)
+          BUILD=$(curl -sf https://build-metadata.protomaps.dev/builds.json | jq -r '[.[].key] | sort | last')
+          echo "Mappa del mondo: $BUILD"
+          for f in guide/*/mappa.json; do
+            id=$(basename "$(dirname "$f")")
+            if [ -n "$SOLO" ] && [ "$SOLO" != "$id" ]; then continue; fi
+            bbox=$(jq -r '.bbox | map(tostring) | join(",")' "$f")
+            zoom=$(jq -r '.maxzoom // 15' "$f")
+            nome=$(jq -r '.nome' "$f")
+            echo "== $nome: $bbox, zoom fino a $zoom"
+            ./pmtiles extract "https://build.protomaps.com/$BUILD" "$id.pmtiles" --bbox="$bbox" --maxzoom="$zoom"
+            ls -la "$id.pmtiles"
+            if ! gh release view "mappa-$id" > /dev/null 2>&1; then
+              # --latest=false: l'ultima release resta quella dell'app (gli aggiornamenti la cercano lì)
+              gh release create "mappa-$id" --latest=false --title "Mappa: $nome" \
+                --notes "Mappa senza rete per l'app Viaggi. Dati © OpenStreetMap (ODbL), ritaglio da Protomaps."
+            fi
+            gh release upload "mappa-$id" "$id.pmtiles" --clobber
+            echo "### $nome: $(du -m "$id.pmtiles" | cut -f1) MB (mappa del mondo $BUILD)" >> "$GITHUB_STEP_SUMMARY"
+          done

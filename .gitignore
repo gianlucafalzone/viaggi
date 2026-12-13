@@ -1,0 +1,15 @@
+.gradle/
+build/
+local.properties
+*.apk
+*.p12
+*.jks
+*.keystore
+password.txt
+*.base64.txt
+.idea/
+.vscode/
+node_modules/
+# lo stile della mappa lo genera GitHub a ogni costruzione (tools/stile)
+app/src/main/assets/mappa/stile.json
+*.pmtiles

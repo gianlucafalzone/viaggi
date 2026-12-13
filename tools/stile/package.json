@@ -1,0 +1,9 @@
+{
+  "name": "stile-mappa-viaggi",
+  "private": true,
+  "type": "module",
+  "description": "Genera lo stile della mappa (app/src/main/assets/mappa/stile.json) dal tema «light» di Protomaps",
+  "dependencies": {
+    "@protomaps/basemaps": "5.7.2"
+  }
+}

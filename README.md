@@ -1,0 +1,49 @@
+# Viaggi
+
+App Android per i viaggi: **guida della città e mappa che funzionano senza internet**, il programma giorno per
+giorno, «Torna a casa» con la freccia, frasi e numeri utili. Un'app sola per tutti i viaggi: ogni città è una
+**guida** da scaricare col Wi-Fi prima di partire.
+
+## Cosa fa
+
+- **Mappa senza rete**: la zona della città (dati OpenStreetMap, ritagliati da Protomaps) disegnata da MapLibre,
+  con i luoghi a pallini colorati per categoria, la casa e la propria posizione. Tocco su un luogo: la scheda;
+  tocco lungo: «Aggiungi un luogo qui».
+- **Luoghi**: le schede della guida con orari, giorni di chiusura (l'app segna quelli che cadono nei giorni del
+  viaggio), prezzo, prenotazione, metro, durata, consiglio; preferiti e «visto»; in ordine di distanza da te.
+- **Programma**: un riquadro per giorno, con luoghi e note (volo, pranzo, check-in) e l'ora.
+- **Torna a casa**: freccia verso l'alloggio con bussola e GPS, distanza e minuti a piedi, indirizzo grande da
+  mostrare al tassista con la frase nella lingua del posto.
+- **Utili**: voli e note del viaggio, numeri di emergenza (si chiamano col tocco), frasi che il telefono legge ad
+  alta voce, consigli pratici, meteo dei giorni del viaggio (Open-Meteo, tenuto per quando non c'è rete).
+- **Il viaggio da un telefono all'altro col QR** (o per messaggio), senza account e senza internet.
+
+## Cosa sta dove
+
+- **Su GitHub, pubblico**: il codice, le guide (`guide/<città>/guida.json`) e le mappe (release `mappa-<città>`).
+  Niente di personale.
+- **Solo sui telefoni**: il viaggio, cioè date, alloggio, voli, programma, luoghi aggiunti. Dice dove si dorme e
+  quando casa è vuota: passa solo col QR o per messaggio, mai su GitHub.
+
+## Una guida nuova
+
+1. `guide/<città>/guida.json`: centro, `bbox` (ovest, sud, est, nord), lingua, frase per il tassista, emergenze,
+   frasi, consigli e luoghi (vedi `guide/parigi/guida.json`). `versione` cresce a ogni modifica: l'app propone
+   di aggiornare.
+2. `guide/<città>/mappa.json`: nome, `bbox` e `maxzoom` della mappa (15 basta per camminare).
+3. La città in `guide/indice.json`.
+4. Al push GitHub ritaglia la mappa (`.github/workflows/mappe.yml`) e la pubblica nella release `mappa-<città>`.
+   Per rifarla (strade aggiornate): Actions › Mappe › Run workflow.
+
+## Costruzione
+
+GitHub Actions (`.github/workflows/android.yml`) genera lo stile della mappa (`tools/stile`, tema «light» di
+Protomaps), prova e costruisce l'app e su `main` la pubblica come release `viaggi-N` («Viaggi 1.N», `viaggi.apk`).
+L'app si aggiorna da lì. Segreti del repository: `ANDROID_KEYSTORE` (la chiave `viaggi.p12` in base64) e
+`ANDROID_KEYSTORE_PASSWORD`.
+
+## Crediti
+
+Mappe © [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL), ritaglio da
+[Protomaps](https://protomaps.com); disegno con [MapLibre](https://maplibre.org); font Noto Sans (OFL); meteo
+[Open-Meteo](https://open-meteo.com); QR con [ZXing](https://github.com/zxing/zxing).

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0E1116</color>
+    <color name="card">#1A1F27</color>
+    <color name="ink">#EEF1F6</color>
+    <color name="muted">#929AAB</color>
+    <color name="line">#2A303B</color>
+    <color name="ripple">#33F2A541</color>
+    <color name="accent_text">#F2A541</color>
+    <color name="selected">#22394A</color>
+    <color name="warn">#F59E0B</color>
+    <color name="error">#FB923C</color>
+    <color name="ok">#4ADE80</color>
+    <color name="header_start">#08131F</color>
+    <color name="header_end">#18536B</color>
+    <color name="open_bg">#163322</color>
+    <color name="closed_bg">#3A2218</color>
+</resources>
