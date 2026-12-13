@@ -235,6 +235,7 @@ class MapActivity : Activity() {
                 addStringProperty("nome", p.name)
                 addStringProperty("colore", String.format("#%06X", Categories.of(p).color and 0xFFFFFF))
                 addNumberProperty("stelle", t.starsOf(p.id))
+                addStringProperty("stelle_icona", "stelle-${t.starsOf(p.id)}")
                 addNumberProperty("visto", if (p.id in t.visited) 1 else 0)
             }
         }
@@ -243,17 +244,14 @@ class MapActivity : Activity() {
 
     private fun addLayers(s: Style) {
         s.addSource(GeoJsonSource("luoghi", features()))
-        // con le stelle: più grandi (una stella in più, un po' più grande) e col bordo d'oro
         val stars = Expression.get("stelle")
-        val fav = Expression.gt(stars, Expression.literal(0))
-        fun size(base: Float, step: Float) = Expression.sum(Expression.literal(base), Expression.product(stars, Expression.literal(step)))
         s.addLayer(CircleLayer("luoghi", "luoghi").withProperties(
             PropertyFactory.circleColor(Expression.toColor(Expression.get("colore"))),
             PropertyFactory.circleRadius(Expression.interpolate(Expression.linear(), Expression.zoom(),
-                Expression.stop(11, size(4f, 1.5f)),
-                Expression.stop(16, size(9f, 2.5f)))),
-            PropertyFactory.circleStrokeColor(Expression.switchCase(fav, Expression.color(0xFFF5B83D.toInt()), Expression.color(0xFFFFFFFF.toInt()))),
-            PropertyFactory.circleStrokeWidth(Expression.switchCase(fav, Expression.literal(3f), Expression.literal(2f))),
+                Expression.stop(11, Expression.literal(4f)),
+                Expression.stop(16, Expression.literal(9f)))),
+            PropertyFactory.circleStrokeColor("#FFFFFF"),
+            PropertyFactory.circleStrokeWidth(2f),
             // i luoghi già visti più chiari
             PropertyFactory.circleOpacity(Expression.switchCase(
                 Expression.eq(Expression.get("visto"), Expression.literal(1)), Expression.literal(0.45f), Expression.literal(1f))),
@@ -271,6 +269,19 @@ class MapActivity : Activity() {
             PropertyFactory.symbolSortKey(Expression.product(stars, Expression.literal(-1))),
         ).apply { minZoom = 13.5f })
 
+        // le stelle: una targhetta con 1, 2 o 3 stelle d'oro sopra il pallino, sempre visibile
+        (1..3).forEach { s.addImage("stelle-$it", starBadge(it)) }
+        s.addLayer(SymbolLayer("luoghi-stelle", "luoghi").withProperties(
+            PropertyFactory.iconImage(Expression.get("stelle_icona")),
+            PropertyFactory.iconAllowOverlap(true),
+            PropertyFactory.iconIgnorePlacement(true),
+            PropertyFactory.iconAnchor(Property.ICON_ANCHOR_BOTTOM),
+            PropertyFactory.iconOffset(arrayOf(0f, -7f)),
+            PropertyFactory.symbolSortKey(Expression.product(stars, Expression.literal(-1))),
+            PropertyFactory.iconOpacity(Expression.switchCase(
+                Expression.eq(Expression.get("visto"), Expression.literal(1)), Expression.literal(0.55f), Expression.literal(1f))),
+        ).withFilter(Expression.gt(stars, Expression.literal(0))))
+
         val stay = trip?.stay
         if (stay != null && stay.located) {
             s.addImage("casa", ui.marker(R.drawable.ic_home, ui.color(R.color.tile_home)))
@@ -281,6 +292,45 @@ class MapActivity : Activity() {
                 PropertyFactory.iconIgnorePlacement(true),
             ))
         }
+    }
+
+    /** Una targhetta bianca con [n] stelle d'oro disegnate (non col font della mappa, che la stella non ce l'ha). */
+    private fun starBadge(n: Int): android.graphics.Bitmap {
+        val star = ui.dpf(13f)
+        val gap = ui.dpf(1.5f)
+        val pad = ui.dpf(5f)
+        val shadow = ui.dpf(2f)
+        val w = (pad * 2 + n * star + (n - 1) * gap + shadow * 2).toInt()
+        val h = (pad * 2 + star + shadow * 2).toInt()
+        val bitmap = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888)
+        val canvas = android.graphics.Canvas(bitmap)
+        val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+        paint.color = 0xFFFFFFFF.toInt()
+        paint.setShadowLayer(shadow, 0f, shadow / 3, 0x55000000)
+        canvas.drawRoundRect(RectF(shadow, shadow, w - shadow, h - shadow), (h - shadow * 2) / 2, (h - shadow * 2) / 2, paint)
+        paint.clearShadowLayer()
+        for (i in 0 until n) {
+            val cx = shadow + pad + i * (star + gap) + star / 2
+            val cy = shadow + pad + star / 2 + star * 0.04f
+            val path = android.graphics.Path()
+            for (p in 0 until 10) {
+                val r = if (p % 2 == 0) star / 2 else star / 2 * 0.45f
+                val a = Math.toRadians(-90.0 + p * 36.0)
+                val x = cx + (r * Math.cos(a)).toFloat()
+                val y = cy + (r * Math.sin(a)).toFloat()
+                if (p == 0) path.moveTo(x, y) else path.lineTo(x, y)
+            }
+            path.close()
+            paint.style = android.graphics.Paint.Style.FILL
+            paint.color = 0xFFF5B83D.toInt()
+            canvas.drawPath(path, paint)
+            paint.style = android.graphics.Paint.Style.STROKE
+            paint.strokeWidth = ui.dpf(1f)
+            paint.strokeJoin = android.graphics.Paint.Join.ROUND
+            paint.color = 0xFFB07A10.toInt()
+            canvas.drawPath(path, paint)
+        }
+        return bitmap
     }
 
     private fun refresh() {
@@ -297,7 +347,7 @@ class MapActivity : Activity() {
             showHome()
             return true
         }
-        val id = m.queryRenderedFeatures(box, "luoghi", "luoghi-nomi").firstOrNull()?.getStringProperty("id")
+        val id = m.queryRenderedFeatures(box, "luoghi-stelle", "luoghi", "luoghi-nomi").firstOrNull()?.getStringProperty("id")
         val place = id?.let { i -> trip?.let { store.place(it, i) } }
         if (place == null) {
             hideSheet()
