@@ -102,6 +102,11 @@ class MenuActivity : Activity() {
                 render()
             }
         }
+        val ideas = IdeasActivity.pending(store)
+        ui.menuRow(app, "Idee e richieste", if (ideas == 0) "Scrivi cosa cambiare o aggiungere, poi mandalo su WhatsApp"
+            else "$ideas da mandare", R.drawable.ic_edit, divider = true) {
+            startActivity(Intent(this, IdeasActivity::class.java))
+        }
         ui.menuRow(app, "Installa su un altro telefono", "Manda il link per scaricare l'app", R.drawable.ic_share,
             divider = true) { share() }
         ui.menuRow(app, "Informazioni", "Da dove arrivano mappe e dati, dove resta il viaggio", R.drawable.ic_info,

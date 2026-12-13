@@ -154,4 +154,14 @@ class LogicTest {
         assertEquals("Pioggia", Weather.describe(days[0].code))
         assertEquals(80, days[0].rain)
     }
+
+    /** Le richieste per l'app: si salvano e diventano un messaggio numerato. */
+    @Test
+    fun ideas() {
+        val list = listOf(Idea("a", "Stelle più grandi ", 1), Idea("b", "Fermate della metro", 2, sent = 5))
+        assertEquals(list, Idea.list(Idea.json(list)))
+        assertEquals(emptyList<Idea>(), Idea.list(null))
+        val text = Idea.message(list.filter { it.sent == 0L }, "1.8", "Google Pixel 8, Android 15", LocalDate.of(2026, 12, 14))
+        assertEquals("Richieste per l'app Viaggi 1.8 (lunedì 14 dicembre, Google Pixel 8, Android 15)\n\n1. Stelle più grandi\n", text)
+    }
 }

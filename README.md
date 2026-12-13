@@ -22,7 +22,8 @@ giorno, «Torna a casa» con la freccia, frasi e numeri utili. Un'app sola per t
   le modifiche diverse fatte da due telefoni si uniscono.
 - **Il menu dell'omino**, come negli Effemeridi: passare e ricevere il viaggio, cambiarlo, guide e mappe, la versione
   con l'aggiornamento (pallino rosso quando ce n'è uno, scaricato con la barra di avanzamento), il link per
-  installare l'app su un altro telefono.
+  installare l'app su un altro telefono, le **idee e richieste** (si scrivono un po' alla volta e si mandano tutte
+  insieme su WhatsApp).
 
 ## Cosa sta dove
 

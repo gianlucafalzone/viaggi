@@ -58,6 +58,11 @@
         <activity
             android:name=".MenuActivity"
             android:exported="false" />
+        <!-- idee e richieste per l'app, da mandare su WhatsApp -->
+        <activity
+            android:name=".IdeasActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".TripActivity"
             android:exported="false"
