@@ -1,0 +1,137 @@
+package app.viaggi
+
+import android.app.Activity
+import android.app.AlertDialog
+import android.content.Intent
+import android.os.Bundle
+import java.time.LocalDate
+
+/**
+ * Il menu dell'omino, come negli Effemeridi: il viaggio (passarlo, riceverlo, cambiarlo), guide e mappe, e l'app
+ * (versione, aggiornamento con la barra, link per installarla su un altro telefono, informazioni).
+ */
+class MenuActivity : Activity() {
+
+    private lateinit var ui: Ui
+    private lateinit var store: Store
+    private lateinit var page: Ui.Page
+    private var checking = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        ui = Ui(this)
+        store = Store.get(this)
+        page = ui.page("Menu", "Viaggi ${Updater.installed(this)}")
+    }
+
+    override fun onResume() {
+        super.onResume()
+        render()
+        check()
+    }
+
+    private fun check() {
+        checking = true
+        Updater.check(this) {
+            checking = false
+            if (!isFinishing && !isDestroyed) render()
+        }
+    }
+
+    private fun render() {
+        val body = page.body
+        body.removeAllViews()
+        val installed = Updater.installed(this)
+        val offer = Updater.last
+        val trip = store.current()
+
+        offer?.let { o ->
+            val card = ui.card(body, "Aggiorna l'app")
+            card.addView(ui.text("È uscita la versione ${o.version} (sul telefono hai la $installed). Tocca Aggiorna: la " +
+                "scarico io da GitHub e Android ti chiede solo «Installa».", 14f, ui.color(R.color.muted)))
+            card.addView(ui.button("Aggiorna alla ${o.version}") { Updater.start(this, o) }, ui.lp(top = 12, bottom = 6))
+        }
+
+        val travel = ui.card(body, "Il viaggio")
+        var first = true
+        fun divider(): Boolean = (!first).also { first = false }
+        if (trip != null) {
+            ui.menuRow(travel, "Passa il viaggio a un altro telefono", "Col QR o per messaggio: date, alloggio, voli, programma",
+                R.drawable.ic_share, divider = divider()) { QrActivity.show(this, trip) }
+        }
+        ui.menuRow(travel, "Ricevi un viaggio", "Inquadra il QR dell'altro telefono o incolla il codice",
+            R.drawable.ic_download, divider = divider()) { Receive.start(this) { render() } }
+        val trips = store.trips()
+        if (trips.size > 1) {
+            ui.menuRow(travel, "Cambia viaggio", "${trips.size} viaggi su questo telefono", R.drawable.ic_flight,
+                divider = divider()) { chooseTrip(trips) }
+        }
+        ui.menuRow(travel, "Nuovo viaggio", "Un'altra città, altre date", R.drawable.ic_add, divider = divider()) {
+            startActivity(Intent(this, TripActivity::class.java))
+        }
+
+        val guides = ui.card(body, "Guide e mappe")
+        val downloaded = store.downloadedGuides()
+        ui.menuRow(guides, "Guide e mappe", if (downloaded.isEmpty()) "Nessuna guida sul telefono"
+            else downloaded.joinToString(", ") { it.name } + " sul telefono", R.drawable.ic_map) {
+            startActivity(Intent(this, GuidesActivity::class.java))
+        }
+
+        val app = ui.card(body, "L'app")
+        ui.menuRow(app, "Versione $installed", when {
+            checking && offer == null -> "Controllo se ce n'è una nuova…"
+            offer != null -> "C'è la ${offer.version}: tocca per aggiornare"
+            else -> "È la più recente"
+        }, R.drawable.ic_refresh, subtitleColor = ui.color(if (offer != null) R.color.badge else R.color.muted)) {
+            if (offer != null) {
+                Updater.start(this, offer)
+            } else {
+                check()
+                render()
+            }
+        }
+        ui.menuRow(app, "Installa su un altro telefono", "Manda il link per scaricare l'app", R.drawable.ic_share,
+            divider = true) { share() }
+        ui.menuRow(app, "Informazioni", "Da dove arrivano mappe e dati, dove resta il viaggio", R.drawable.ic_info,
+            divider = true) { about() }
+    }
+
+    private fun chooseTrip(trips: List<Trip>) {
+        val sorted = trips.sortedByDescending { it.start ?: LocalDate.MIN }
+        AlertDialog.Builder(this)
+            .setTitle("I viaggi")
+            .setItems(sorted.map { "${it.name.ifEmpty { "Viaggio" }} · ${Dates.range(it.start, it.end)}" }.toTypedArray()) { _, i ->
+                store.choose(sorted[i])
+                finish()
+            }
+            .show()
+    }
+
+    private fun share() {
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, "Viaggi")
+            putExtra(Intent.EXTRA_TEXT, "Viaggi, la guida che funziona senza internet: scarica viaggi.apk da ${Updater.PAGE}")
+        }
+        runCatching { startActivity(Intent.createChooser(send, "Manda il link")) }
+    }
+
+    private fun about() {
+        AlertDialog.Builder(this)
+            .setTitle("Viaggi ${Updater.installed(this)}")
+            .setMessage("Guide di viaggio che funzionano senza internet.\n\n" +
+                "Mappe: © OpenStreetMap (ODbL), ritagliate da Protomaps; disegnate con MapLibre.\n" +
+                "Meteo: Open-Meteo.\n\n" +
+                "Il viaggio (date, alloggio, voli, biglietti) resta solo sui telefoni: passa dall'uno all'altro col QR " +
+                "o per messaggio, mai su internet.")
+            .setPositiveButton("OK", null)
+            .setNeutralButton("Pagina dell'app") { _, _ -> Updater.browser(this) }
+            .show()
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        Receive.result(this, requestCode, resultCode, data) { render() }
+    }
+}

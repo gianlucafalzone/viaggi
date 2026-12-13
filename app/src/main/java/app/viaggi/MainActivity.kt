@@ -42,7 +42,7 @@ class MainActivity : Activity() {
         Updater.check(this) {
             if (it != offer) {
                 offer = it
-                render()
+                if (!isFinishing && !isDestroyed) render()
             }
         }
         refreshWeather()
@@ -66,8 +66,10 @@ class MainActivity : Activity() {
         val top = ui.row()
         top.addView(ui.text("VIAGGI", 12f, ui.color(R.color.on_header_muted), bold = true).apply { letterSpacing = 0.12f },
             LinearLayout.LayoutParams(0, ui.wrap, 1f))
-        val (menu, dot) = ui.menuButton(ui.color(R.color.on_header), ui.color(R.color.on_header_chip)) { menu(trip) }
-        dot.visibility = if (offer != null) View.VISIBLE else View.GONE
+        val (menu, dot) = ui.menuButton(ui.color(R.color.on_header), ui.color(R.color.on_header_chip)) {
+            startActivity(Intent(this, MenuActivity::class.java))
+        }
+        dot.visibility = if ((offer ?: Updater.last) != null) View.VISIBLE else View.GONE
         top.addView(menu)
         header.addView(top, ui.lp())
         header.addView(ui.text(trip?.name?.ifEmpty { guide?.name } ?: "Benvenuto", 30f, ui.color(R.color.on_header), bold = true),
@@ -88,11 +90,6 @@ class MainActivity : Activity() {
         }
 
         val body = ui.column()
-        offer?.let { o ->
-            val card = ui.card(body, "Aggiornamento")
-            card.addView(ui.text("È pronta la versione ${o.version} di Viaggi.", 15f), ui.lp())
-            card.addView(ui.button("Aggiorna") { Updater.start(this, o) }, ui.lp(top = 10, bottom = 6))
-        }
         if (trip == null) welcome(body) else tripHome(body, trip, guide, today)
 
         val scroll = ScrollView(this).apply {
@@ -119,9 +116,9 @@ class MainActivity : Activity() {
         card.addView(ui.text("Crea un viaggio: scegli la città, le date e dove dormite. La guida e la mappa si " +
             "scaricano col Wi-Fi e poi funzionano senza internet.", 15f), ui.lp())
         card.addView(ui.button("Nuovo viaggio") { startActivity(Intent(this, TripActivity::class.java)) }, ui.lp(top = 12))
-        card.addView(ui.text("Qualcuno ha già preparato il viaggio? Fatti mostrare il suo QR (Menu › Passa il viaggio) " +
+        card.addView(ui.text("Qualcuno ha già preparato il viaggio? Fatti mostrare il suo QR (omino › Passa il viaggio) " +
             "oppure mandare il codice per messaggio.", 14f, ui.color(R.color.muted)), ui.lp(top = 14))
-        card.addView(ui.button("Ricevi un viaggio") { receive() }, ui.lp(top = 10, bottom = 6))
+        card.addView(ui.button("Ricevi un viaggio") { Receive.start(this) { render() } }, ui.lp(top = 10, bottom = 6))
     }
 
     private fun tripHome(body: LinearLayout, trip: Trip, guide: Guide?, today: LocalDate) {
@@ -248,81 +245,44 @@ class MainActivity : Activity() {
         }.start()
     }
 
-    // ---- menu
-
-    private fun menu(trip: Trip?) {
-        val entries = mutableListOf<Pair<String, () -> Unit>>()
-        if (trip != null) {
-            entries += "Passa il viaggio a un altro telefono" to { QrActivity.show(this, trip) }
-        }
-        entries += "Ricevi un viaggio" to { receive() }
-        val trips = store.trips()
-        if (trips.size > 1) entries += "Cambia viaggio (${trips.size})" to { chooseTrip(trips) }
-        entries += "Nuovo viaggio" to { startActivity(Intent(this, TripActivity::class.java)) }
-        entries += "Guide e mappe" to { startActivity(Intent(this, GuidesActivity::class.java)) }
-        val version = Updater.installed(this)
-        offer?.let { o -> entries += "Aggiorna alla versione ${o.version}" to { Updater.start(this, o) } }
-        entries += "Informazioni (versione $version)" to { about() }
-        AlertDialog.Builder(this)
-            .setItems(entries.map { it.first }.toTypedArray()) { _, which -> entries[which].second() }
-            .show()
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        Receive.result(this, requestCode, resultCode, data) { render() }
     }
 
-    private fun chooseTrip(trips: List<Trip>) {
-        val sorted = trips.sortedByDescending { it.start ?: LocalDate.MIN }
-        AlertDialog.Builder(this)
-            .setTitle("I viaggi")
-            .setItems(sorted.map { "${it.name.ifEmpty { "Viaggio" }} · ${Dates.range(it.start, it.end)}" }.toTypedArray()) { _, i ->
-                store.choose(sorted[i])
-                render()
-            }
-            .show()
-    }
+}
 
-    private fun receive() {
-        AlertDialog.Builder(this)
+/** Ricevere un viaggio dal codice (QR o messaggio): chiede conferma, lo salva e propone di scaricare la guida. */
+object Receive {
+    /** Come riceverlo: la fotocamera sul QR dell'altro telefono, o il codice copiato da un messaggio. */
+    fun start(activity: Activity, done: () -> Unit = {}) {
+        AlertDialog.Builder(activity)
             .setTitle("Ricevi un viaggio")
             .setItems(arrayOf("Inquadra il QR dell'altro telefono", "Incolla il codice ricevuto per messaggio")) { _, which ->
                 if (which == 0) {
-                    QrActivity.scan(this)
+                    QrActivity.scan(activity)
                 } else {
-                    val clip = (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).primaryClip
-                    val text = clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this)?.toString() ?: ""
+                    val clip = (activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).primaryClip
+                    val text = clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(activity)?.toString() ?: ""
                     if (!text.contains(Share.PREFIX)) {
-                        Toast.makeText(this, "Copia prima tutto il messaggio col codice (tocco lungo › Copia), poi riprova.",
+                        Toast.makeText(activity, "Copia prima tutto il messaggio col codice (tocco lungo › Copia), poi riprova.",
                             Toast.LENGTH_LONG).show()
                     } else {
-                        Receive.code(this, text) { render() }
+                        code(activity, text, done)
                     }
                 }
             }
             .show()
     }
 
-    @Deprecated("Deprecated in Java")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == QrActivity.REQUEST_SCAN && resultCode == RESULT_OK) {
-            val code = data?.getStringExtra(QrActivity.EXTRA_CODE) ?: return
-            Receive.code(this, code) { render() }
-        }
+    /** Il QR letto dalla fotocamera (da onActivityResult). */
+    fun result(activity: Activity, requestCode: Int, resultCode: Int, data: Intent?, done: () -> Unit) {
+        if (requestCode != QrActivity.REQUEST_SCAN || resultCode != Activity.RESULT_OK) return
+        val code = data?.getStringExtra(QrActivity.EXTRA_CODE) ?: return
+        code(activity, code, done)
     }
 
-    private fun about() {
-        AlertDialog.Builder(this)
-            .setTitle("Viaggi ${Updater.installed(this)}")
-            .setMessage("Guide di viaggio che funzionano senza internet.\n\n" +
-                "Mappe: © OpenStreetMap (ODbL), ritagliate da Protomaps; disegnate con MapLibre.\n" +
-                "Meteo: Open-Meteo.\n\n" +
-                "Il viaggio (date, alloggio, voli) resta solo sui telefoni: passa dall'uno all'altro col QR.")
-            .setPositiveButton("OK", null)
-            .setNeutralButton("Pagina dell'app") { _, _ -> Updater.browser(this) }
-            .show()
-    }
-}
-
-/** Ricevere un viaggio dal codice (QR o messaggio): chiede conferma, lo salva e propone di scaricare la guida. */
-object Receive {
     fun code(activity: Activity, text: String, done: () -> Unit) {
         val trip = Share.decode(text)
         if (trip == null) {

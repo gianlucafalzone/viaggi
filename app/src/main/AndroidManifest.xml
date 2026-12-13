@@ -54,6 +54,10 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
+        <!-- il menu dell'omino -->
+        <activity
+            android:name=".MenuActivity"
+            android:exported="false" />
         <activity
             android:name=".TripActivity"
             android:exported="false"

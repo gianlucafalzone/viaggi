@@ -17,6 +17,9 @@ giorno, «Torna a casa» con la freccia, frasi e numeri utili. Un'app sola per t
 - **Utili**: voli e note del viaggio, numeri di emergenza (si chiamano col tocco), frasi che il telefono legge ad
   alta voce, consigli pratici, meteo dei giorni del viaggio (Open-Meteo, tenuto per quando non c'è rete).
 - **Il viaggio da un telefono all'altro col QR** (o per messaggio), senza account e senza internet.
+- **Il menu dell'omino**, come negli Effemeridi: passare e ricevere il viaggio, cambiarlo, guide e mappe, la versione
+  con l'aggiornamento (pallino rosso quando ce n'è uno, scaricato con la barra di avanzamento), il link per
+  installare l'app su un altro telefono.
 
 ## Cosa sta dove
 
