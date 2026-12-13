@@ -19,7 +19,7 @@ import java.text.Normalizer
 import java.time.LocalDate
 
 /**
- * L'elenco dei luoghi: cerca per nome, filtra per categoria o preferiti, in ordine di distanza (da dove sei, se il
+ * L'elenco dei luoghi: cerca per nome, filtra per categoria o per stelle, in ordine di distanza (da dove sei, se il
  * telefono lo sa, altrimenti da casa).
  */
 class PlacesActivity : Activity() {
@@ -117,9 +117,10 @@ class PlacesActivity : Activity() {
             else -> Triple(all[0].lat, all[0].lon, "")
         }
 
-        // le etichette: tutti, preferiti, poi le categorie presenti
+        // le etichette: tutti, con stelle, poi le categorie presenti
         val options = mutableListOf("tutti" to "Tutti (${all.size})")
-        if (t.favorites.isNotEmpty()) options += "preferiti" to "★ Preferiti (${all.count { it.id in t.favorites }})"
+        val starred = all.count { t.starsOf(it.id) > 0 }
+        if (starred > 0) options += "stelle" to "★ Con stelle ($starred)"
         Categories.all.forEach { c ->
             val n = all.count { Categories.of(it).id == c.id }
             if (n > 0) options += c.id to "${c.label} ($n)"
@@ -137,13 +138,17 @@ class PlacesActivity : Activity() {
         val shown = all.filter {
             when (filter) {
                 "tutti" -> true
-                "preferiti" -> it.id in t.favorites
+                "stelle" -> t.starsOf(it.id) > 0
                 else -> Categories.of(it).id == filter
             }
         }.filter { q.isEmpty() || norm(it.name + " " + it.zone + " " + it.metro).contains(q) }
             .map { it to Geo.meters(fromLat, fromLon, it.lat, it.lon) }
-            .sortedBy { it.second }
-        summary.text = if (shown.isEmpty()) "Nessun luogo." else "${shown.size} luoghi, i più vicini $fromLabel per primi"
+            .sortedWith(if (filter == "stelle") compareBy({ -t.starsOf(it.first.id) }, { it.second }) else compareBy { it.second })
+        summary.text = when {
+            shown.isEmpty() -> "Nessun luogo."
+            filter == "stelle" -> "${shown.size} luoghi, prima i più importanti, poi i più vicini $fromLabel"
+            else -> "${shown.size} luoghi, i più vicini $fromLabel per primi"
+        }
 
         val today = LocalDate.now()
         val during = Phase.of(t, today) is Phase.During
@@ -157,10 +162,16 @@ class PlacesActivity : Activity() {
             }
             val subtitle = listOf(place.zone, status).filter { it.isNotEmpty() }.joinToString(" · ")
             val mark = ui.dot(Categories.of(place).color, 12).apply { alpha = if (place.id in t.visited) 0.4f else 1f }
-            val title = (if (place.id in t.favorites) "★ " else "") + place.name + (if (place.id in t.visited) " ✓" else "")
+            val stars = t.starsOf(place.id)
+            val title = (if (stars > 0) "★".repeat(stars) + " " else "") + place.name + (if (place.id in t.visited) " ✓" else "")
             val row = ui.line(card, mark, title, subtitle, Geo.distance(meters))
             if (status.isNotEmpty()) {
                 (((row.getChildAt(1) as LinearLayout).getChildAt(1)) as? TextView)?.setTextColor(ui.color(R.color.warn))
+            }
+            if (stars > 0) (((row.getChildAt(1) as LinearLayout).getChildAt(0)) as? TextView)?.let { tv ->
+                val s = android.text.SpannableString(tv.text)
+                s.setSpan(android.text.style.ForegroundColorSpan(ui.color(R.color.accent)), 0, stars, 0)
+                tv.text = s
             }
             ui.touchable(row, 12)
             row.setOnClickListener { PlaceActivity.open(this, place.id) }

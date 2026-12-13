@@ -33,6 +33,20 @@ class PlaceActivity : Activity() {
         render()
     }
 
+    /** Da 1 a 3 stelle, per dire quanto ci tenete; passano col viaggio agli altri telefoni. */
+    private fun askStars(trip: Trip, place: Place, now: Int) {
+        val labels = (3 downTo 0).map { n -> (if (n > 0) Stars.text(n, true) + "  " else "") + Stars.meaning[n] }
+        AlertDialog.Builder(this)
+            .setTitle("Quanto ci tenete?")
+            .setSingleChoiceItems(labels.toTypedArray(), 3 - now) { dialog, i ->
+                store.save((store.trip(trip.id) ?: trip).withStars(place.id, 3 - i))
+                dialog.dismiss()
+                render()
+            }
+            .setNegativeButton("Annulla", null)
+            .show()
+    }
+
     private fun render() {
         val trip = store.current()
         val place = trip?.let { t -> intent.getStringExtra(EXTRA_ID)?.let { store.place(t, it) } }
@@ -46,17 +60,14 @@ class PlaceActivity : Activity() {
 
         // le azioni, subito sotto il titolo
         val actions = ui.chipRow(page.header)
-        val fav = place.id in trip.favorites
+        val stars = trip.starsOf(place.id)
         val seen = place.id in trip.visited
         fun chip(label: String, on: Boolean = false, onClick: () -> Unit) {
             actions.addView(ui.chip(label, ui.color(if (on) R.color.header_start else R.color.on_header),
                 ui.color(if (on) R.color.accent else R.color.on_header_chip), onClick),
                 LinearLayout.LayoutParams(ui.wrap, ui.wrap).apply { rightMargin = ui.dp(8) })
         }
-        chip(if (fav) "★ Preferito" else "☆ Preferito", fav) {
-            store.save(trip.copy(favorites = if (fav) trip.favorites - place.id else trip.favorites + place.id))
-            render()
-        }
+        chip(if (stars > 0) Stars.text(stars) else "☆ Stelle", stars > 0) { askStars(trip, place, stars) }
         chip(if (seen) "✓ Visto" else "Visto", seen) {
             store.save(trip.copy(visited = if (seen) trip.visited - place.id else trip.visited + place.id))
             render()

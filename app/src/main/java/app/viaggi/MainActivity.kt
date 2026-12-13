@@ -176,7 +176,7 @@ class MainActivity : Activity() {
             ui.tile("Mappa", if (hasMap) "Funziona senza internet" else "Da scaricare", R.drawable.ic_map, tint(R.color.tile_map)) {
                 startActivity(Intent(this, MapActivity::class.java))
             },
-            ui.tile("Luoghi", if (places.isEmpty()) "Scarica la guida" else "${places.size} luoghi · ${trip.favorites.size} preferiti",
+            ui.tile("Luoghi", if (places.isEmpty()) "Scarica la guida" else "${places.size} luoghi · ${trip.stars.size} con stelle",
                 R.drawable.ic_place, tint(R.color.tile_places)) {
                 startActivity(Intent(this, PlacesActivity::class.java))
             })
@@ -299,7 +299,7 @@ object Receive {
         AlertDialog.Builder(activity)
             .setTitle(if (existing != null) "Aggiornare il viaggio?" else "Nuovo viaggio")
             .setMessage(what + if (existing != null) "\n\nPrende il posto di quello che hai (programma compreso); " +
-                "preferiti e luoghi visti restano." else "")
+                "i luoghi visti restano." else "")
             .setPositiveButton(if (existing != null) "Aggiorna" else "Aggiungi") { _, _ ->
                 val saved = store.save(Share.merge(trip, existing))
                 store.choose(saved)

@@ -84,13 +84,13 @@ class PlanActivity : Activity() {
     }
 
     private fun choosePlace(trip: Trip, day: LocalDate) {
-        val places = store.places(trip).sortedWith(compareBy({ it.id !in trip.favorites }, { it.name }))
+        val places = store.places(trip).sortedWith(compareBy({ -trip.starsOf(it.id) }, { it.name }))
         if (places.isEmpty()) {
             android.widget.Toast.makeText(this, "La guida non è ancora sul telefono.", android.widget.Toast.LENGTH_SHORT).show()
             return
         }
         val labels = places.map { p ->
-            (if (p.id in trip.favorites) "★ " else "") + p.name +
+            (if (trip.starsOf(p.id) > 0) "★".repeat(trip.starsOf(p.id)) + " " else "") + p.name +
                 (if (p.shut) " (chiuso per lavori)" else if (p.closedOn(day)) " (chiuso questo giorno)" else "")
         }
         AlertDialog.Builder(this)

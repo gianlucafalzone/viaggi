@@ -234,7 +234,7 @@ class MapActivity : Activity() {
                 addStringProperty("id", p.id)
                 addStringProperty("nome", p.name)
                 addStringProperty("colore", String.format("#%06X", Categories.of(p).color and 0xFFFFFF))
-                addNumberProperty("preferito", if (p.id in t.favorites) 1 else 0)
+                addNumberProperty("stelle", t.starsOf(p.id))
                 addNumberProperty("visto", if (p.id in t.visited) 1 else 0)
             }
         }
@@ -243,12 +243,15 @@ class MapActivity : Activity() {
 
     private fun addLayers(s: Style) {
         s.addSource(GeoJsonSource("luoghi", features()))
-        val fav = Expression.eq(Expression.get("preferito"), Expression.literal(1))
+        // con le stelle: più grandi (una stella in più, un po' più grande) e col bordo d'oro
+        val stars = Expression.get("stelle")
+        val fav = Expression.gt(stars, Expression.literal(0))
+        fun size(base: Float, step: Float) = Expression.sum(Expression.literal(base), Expression.product(stars, Expression.literal(step)))
         s.addLayer(CircleLayer("luoghi", "luoghi").withProperties(
             PropertyFactory.circleColor(Expression.toColor(Expression.get("colore"))),
             PropertyFactory.circleRadius(Expression.interpolate(Expression.linear(), Expression.zoom(),
-                Expression.stop(11, Expression.switchCase(fav, Expression.literal(6f), Expression.literal(4f))),
-                Expression.stop(16, Expression.switchCase(fav, Expression.literal(12f), Expression.literal(9f))))),
+                Expression.stop(11, size(4f, 1.5f)),
+                Expression.stop(16, size(9f, 2.5f)))),
             PropertyFactory.circleStrokeColor(Expression.switchCase(fav, Expression.color(0xFFF5B83D.toInt()), Expression.color(0xFFFFFFFF.toInt()))),
             PropertyFactory.circleStrokeWidth(Expression.switchCase(fav, Expression.literal(3f), Expression.literal(2f))),
             // i luoghi già visti più chiari
@@ -265,6 +268,7 @@ class MapActivity : Activity() {
             PropertyFactory.textAnchor(Property.TEXT_ANCHOR_TOP),
             PropertyFactory.textOffset(arrayOf(0f, 0.9f)),
             PropertyFactory.textMaxWidth(9f),
+            PropertyFactory.symbolSortKey(Expression.product(stars, Expression.literal(-1))),
         ).apply { minZoom = 13.5f })
 
         val stay = trip?.stay

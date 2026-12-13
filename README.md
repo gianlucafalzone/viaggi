@@ -10,7 +10,7 @@ giorno, «Torna a casa» con la freccia, frasi e numeri utili. Un'app sola per t
   con i luoghi a pallini colorati per categoria, la casa e la propria posizione. Tocco su un luogo: la scheda;
   tocco lungo: «Aggiungi un luogo qui».
 - **Luoghi**: le schede della guida con orari, giorni di chiusura (l'app segna quelli che cadono nei giorni del
-  viaggio), prezzo, prenotazione, metro, durata, consiglio; preferiti e «visto»; in ordine di distanza da te.
+  viaggio), prezzo, prenotazione, metro, durata, consiglio; da 1 a 3 stelle per l'importanza (le mettete voi e passano agli altri col viaggio) e «visto»; in ordine di distanza da te.
 - **Programma**: un riquadro per giorno, con luoghi e note (volo, pranzo, check-in) e l'ora.
 - **Torna a casa**: freccia verso l'alloggio con bussola e GPS, distanza e minuti a piedi, indirizzo grande da
   mostrare al tassista con la frase nella lingua del posto.

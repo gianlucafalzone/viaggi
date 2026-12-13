@@ -177,8 +177,9 @@ data class Trip(
     val notes: String = "",
     val plan: List<PlanItem> = emptyList(),
     val custom: List<Place> = emptyList(),
+    /** L'importanza dei luoghi, da 1 a 3 stelle: la decidete voi e passa col QR insieme al viaggio. */
+    val stars: Map<String, Int> = emptyMap(),
     /** Solo di questo telefono: non passano col QR. */
-    val favorites: Set<String> = emptySet(),
     val visited: Set<String> = emptySet(),
     val updated: Long = 0,
 ) {
@@ -190,6 +191,13 @@ data class Trip(
             if (to < from) return listOf(from)
             return generateSequence(from) { it.plusDays(1) }.takeWhile { it <= to }.toList()
         }
+
+    /** Le stelle di un luogo, da 0 a 3. */
+    fun starsOf(placeId: String): Int = stars[placeId] ?: 0
+
+    /** Con [n] stelle (0 le toglie). */
+    fun withStars(placeId: String, n: Int): Trip =
+        copy(stars = if (n <= 0) stars - placeId else stars + (placeId to n.coerceAtMost(3)))
 
     fun planOf(day: LocalDate): List<PlanItem> = plan.filter { it.day == day }.sortedWith(compareBy({ it.time.ifEmpty { "99" } }))
 
@@ -219,10 +227,8 @@ data class Trip(
             }
         })
         put("miei", JSONArray().apply { custom.forEach { put(it.toJson()) } })
-        if (personal) {
-            put("preferiti", JSONArray(favorites.toList()))
-            put("visti", JSONArray(visited.toList()))
-        }
+        if (stars.isNotEmpty()) put("stelle", JSONObject().apply { stars.forEach { (id, n) -> put(id, n) } })
+        if (personal) put("visti", JSONArray(visited.toList()))
         put("aggiornato", updated)
     }
 
@@ -243,6 +249,10 @@ data class Trip(
             } ?: emptyList()
             val custom = o.optJSONArray("miei")?.let { a -> (0 until a.length()).map { Place.parse(a.getJSONObject(it)).copy(mine = true) } }
                 ?: emptyList()
+            // le stelle; i vecchi «preferiti» diventano una stella
+            val stars = o.optJSONObject("stelle")?.let { s ->
+                s.keys().asSequence().associateWith { s.optInt(it) }.filterValues { it in 1..3 }
+            } ?: strings("preferiti").associateWith { 1 }
             return Trip(
                 id = o.getString("id"),
                 name = o.optString("nome"),
@@ -259,7 +269,7 @@ data class Trip(
                 notes = o.optString("note"),
                 plan = plan,
                 custom = custom,
-                favorites = strings("preferiti"),
+                stars = stars,
                 visited = strings("visti"),
                 updated = o.optLong("aggiornato"),
             )
@@ -288,7 +298,7 @@ sealed class Phase {
 }
 
 /**
- * Il viaggio dentro un QR (o un messaggio): JSON senza preferiti e visti, compresso e in base64. Un QR porta al
+ * Il viaggio dentro un QR (o un messaggio): JSON senza i luoghi visti, compresso e in base64. Un QR porta al
  * massimo circa 2900 caratteri: [fitsQr].
  */
 object Share {
@@ -330,10 +340,22 @@ object Share {
         }.getOrNull()
     }
 
-    /** Il viaggio ricevuto al posto di quello che c'era: tiene preferiti e visti di questo telefono. */
+    /**
+     * Il viaggio ricevuto al posto di quello che c'era: tiene i luoghi visti di questo telefono, e le stelle se nel
+     * codice non ce ne sono (un QR vecchio non le cancella).
+     */
     fun merge(received: Trip, existing: Trip?): Trip =
         if (existing == null) received
-        else received.copy(favorites = existing.favorites, visited = existing.visited)
+        else received.copy(visited = existing.visited, stars = received.stars.ifEmpty { existing.stars })
+}
+
+/** Le stelle per l'importanza di un luogo. */
+object Stars {
+    val meaning = listOf("Nessuna stella", "Se c'è tempo", "Importante", "Da non perdere")
+
+    /** «★★☆» per 2; vuoto per 0 se [empty] è falso. */
+    fun text(n: Int, empty: Boolean = false): String =
+        if (n <= 0 && !empty) "" else "★".repeat(n.coerceIn(0, 3)) + "☆".repeat(3 - n.coerceIn(0, 3))
 }
 
 object Geo {

@@ -57,7 +57,7 @@ class LogicTest {
             notes = "Codice prenotazione ABC123",
             plan = plan,
             custom = listOf(Place("mio-1", "Bistrot trovato per caso", "mio", 48.857, 2.36, description = "buono", mine = true)),
-            favorites = setOf("louvre"),
+            stars = mapOf("louvre" to 3, "orsay" to 1),
             visited = setOf("notre-dame"),
             updated = 123,
         )
@@ -71,7 +71,7 @@ class LogicTest {
         assertEquals(6, trip.planOf(LocalDate.of(2027, 1, 6)).size)
     }
 
-    /** Il viaggio passa nel QR (senza preferiti e visti, che restano sul telefono). */
+    /** Il viaggio passa nel QR con le stelle, senza i luoghi visti (restano sul telefono). */
     @Test
     fun shareCode() {
         val trip = paris()
@@ -79,8 +79,15 @@ class LogicTest {
         assertTrue("codice lungo ${code.length}", Share.fitsQr(code))
         val back = Share.decode("Ecco il viaggio:\n\n$code\n")
         assertNotNull(back)
-        assertEquals(trip.copy(favorites = emptySet(), visited = emptySet()), back)
-        assertEquals(trip.favorites, Share.merge(back!!, trip).favorites)
+        assertEquals(trip.copy(visited = emptySet()), back)
+        assertEquals(trip.visited, Share.merge(back!!, trip).visited)
+        assertEquals(trip.stars, Share.merge(back.copy(stars = emptyMap()), trip).stars)
+        assertEquals(mapOf("louvre" to 2), Share.merge(back.copy(stars = mapOf("louvre" to 2)), trip).stars)
+        // le stelle da 0 a 3, e i vecchi preferiti diventano una stella
+        assertEquals(0, trip.withStars("louvre", 0).starsOf("louvre"))
+        assertEquals(3, trip.withStars("arco", 5).starsOf("arco"))
+        assertEquals(mapOf("louvre" to 1), Trip.parse(org.json.JSONObject("""{"id":"x","preferiti":["louvre"]}""")).stars)
+        assertEquals("★★☆", Stars.text(2))
         assertNull(Share.decode("niente"))
         assertNull(Share.decode(Share.PREFIX + "rovinato!!"))
     }

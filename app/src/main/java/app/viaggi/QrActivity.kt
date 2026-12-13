@@ -121,7 +121,7 @@ class QrActivity : ComponentActivity() {
                 putExtra(Intent.EXTRA_TEXT, text)
             }, "Manda il viaggio"))
         }, ui.lp(top = 12, bottom = 6))
-        page.body.addView(ui.text("Passano date, alloggio, voli, programma e luoghi aggiunti. Preferiti e luoghi visti " +
+        page.body.addView(ui.text("Passano date, alloggio, voli, programma, stelle e luoghi aggiunti. I luoghi visti " +
             "restano di ciascuno.", 12.5f, ui.color(R.color.muted)), ui.lp(top = 4).apply { leftMargin = ui.dp(4) })
     }
 
