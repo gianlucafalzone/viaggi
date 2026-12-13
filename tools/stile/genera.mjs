@@ -18,8 +18,10 @@ const style = {
   },
   layers: layers("protomaps", namedFlavor("light"), { lang: "it" }),
 };
-// i nomi dei font senza spazi: sono anche i nomi delle cartelle in assets/mappa/fonts
+// i nomi dei font senza spazi: sono anche i nomi delle cartelle in assets/mappa/fonts. Il devanagari (scritte
+// indiane) non c'è nell'app: quelle poche scritte usano il font normale
 const text = JSON.stringify(style)
+  .replaceAll("Noto Sans Devanagari Regular v1", "Noto-Regular")
   .replaceAll("Noto Sans Regular", "Noto-Regular")
   .replaceAll("Noto Sans Medium", "Noto-Medium")
   .replaceAll("Noto Sans Italic", "Noto-Italic");
