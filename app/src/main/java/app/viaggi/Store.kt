@@ -83,7 +83,20 @@ class Store private constructor(private val context: Context) {
         val i = list.indexOfFirst { it.id == trip.id }
         if (i >= 0) list[i] = saved else list.add(saved)
         write(list)
+        // con la cassetta, la modifica parte anche per gli altri telefoni
+        if (saved.sync.isNotEmpty()) Sync.soon(context, saved.id)
         return saved
+    }
+
+    /** Il viaggio arrivato dalla cassetta al posto di [expected], se intanto non è cambiato (altrimenti false). */
+    @Synchronized
+    fun replace(expected: Trip, trip: Trip): Boolean {
+        val list = trips().toMutableList()
+        val i = list.indexOfFirst { it.id == trip.id }
+        if (i < 0 || list[i] != expected) return false
+        list[i] = trip
+        write(list)
+        return true
     }
 
     @Synchronized

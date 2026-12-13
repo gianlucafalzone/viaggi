@@ -1,0 +1,15 @@
+# La cassetta di Viaggi sul NAS (QNAP Container Station). Avvio da questa cartella:  docker compose up -d --build
+# Porta 8087 (8085 è TaskPing, 8086 Casa, 8080 l'amministrazione di QTS). Da fuori con Tailscale Funnel sulla 10000.
+# Rete «bridge» standard: su QNAP la rete dedicata di compose può fallire («dnsmasq add fail»).
+services:
+  web:
+    build: .
+    image: viaggi:latest
+    pull_policy: build
+    container_name: viaggi-cassetta
+    restart: unless-stopped
+    network_mode: bridge
+    ports:
+      - "8087:8000"
+    volumes:
+      - ./data:/data

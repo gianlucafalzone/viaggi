@@ -179,6 +179,8 @@ data class Trip(
     val custom: List<Place> = emptyList(),
     /** L'importanza dei luoghi, da 1 a 3 stelle: la decidete voi e passa col QR insieme al viaggio. */
     val stars: Map<String, Int> = emptyMap(),
+    /** L'indirizzo della cassetta (il NAS) con cui i telefoni si passano il viaggio da soli; vuoto se non c'è. */
+    val sync: String = "",
     /** Solo di questo telefono: non passano col QR. */
     val visited: Set<String> = emptySet(),
     val updated: Long = 0,
@@ -227,6 +229,7 @@ data class Trip(
             }
         })
         put("miei", JSONArray().apply { custom.forEach { put(it.toJson()) } })
+        if (sync.isNotEmpty()) put("cassetta", sync)
         if (stars.isNotEmpty()) put("stelle", JSONObject().apply { stars.forEach { (id, n) -> put(id, n) } })
         if (personal) put("visti", JSONArray(visited.toList()))
         put("aggiornato", updated)
@@ -270,6 +273,7 @@ data class Trip(
                 plan = plan,
                 custom = custom,
                 stars = stars,
+                sync = o.optString("cassetta"),
                 visited = strings("visti"),
                 updated = o.optLong("aggiornato"),
             )

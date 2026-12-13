@@ -69,7 +69,8 @@ class PlaceActivity : Activity() {
         }
         chip(if (stars > 0) Stars.text(stars) else "☆ Stelle", stars > 0) { askStars(trip, place, stars) }
         chip(if (seen) "✓ Visto" else "Visto", seen) {
-            store.save(trip.copy(visited = if (seen) trip.visited - place.id else trip.visited + place.id))
+            val fresh = store.trip(trip.id) ?: trip
+            store.save(fresh.copy(visited = if (seen) fresh.visited - place.id else fresh.visited + place.id))
             render()
         }
         chip("Sulla mappa") { MapActivity.showPlace(this, place.id) }
@@ -143,8 +144,9 @@ class PlaceActivity : Activity() {
                 AlertDialog.Builder(this)
                     .setMessage("Togliere «${place.name}»?")
                     .setPositiveButton("Togli") { _, _ ->
-                        store.save(trip.copy(custom = trip.custom.filter { it.id != place.id },
-                            plan = trip.plan.filter { it.placeId != place.id }))
+                        val fresh = store.trip(trip.id) ?: trip
+                        store.save(fresh.copy(custom = fresh.custom.filter { it.id != place.id },
+                            plan = fresh.plan.filter { it.placeId != place.id }))
                         finish()
                     }
                     .setNegativeButton("Annulla", null)

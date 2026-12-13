@@ -46,6 +46,16 @@ class MainActivity : Activity() {
             }
         }
         refreshWeather()
+        // con la cassetta: prende subito quello che hanno cambiato gli altri
+        store.current()?.takeIf { it.sync.isNotEmpty() }?.let { t ->
+            Sync.listener = { if (!isFinishing && !isDestroyed) render() }
+            Sync.soon(this, t.id, delay = 0)
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        Sync.listener = null
     }
 
     /** Un viaggio arrivato da un messaggio («Condividi» › Viaggi). */
@@ -301,6 +311,7 @@ object Receive {
             .setMessage(what + if (existing != null) "\n\nPrende il posto di quello che hai (programma compreso); " +
                 "i luoghi visti restano." else "")
             .setPositiveButton(if (existing != null) "Aggiorna" else "Aggiungi") { _, _ ->
+                Sync.forget(activity, trip.id)
                 val saved = store.save(Share.merge(trip, existing))
                 store.choose(saved)
                 done()

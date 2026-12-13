@@ -12,6 +12,7 @@ on:
       - "guide/**"
       - ".github/workflows/mappe.yml"
       - "README.md"
+      - "server/**"
   workflow_dispatch:
 
 permissions:

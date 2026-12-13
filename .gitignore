@@ -13,3 +13,7 @@ node_modules/
 # lo stile della mappa lo genera GitHub a ogni costruzione (tools/stile)
 app/src/main/assets/mappa/stile.json
 *.pmtiles
+
+# i viaggi cifrati della cassetta (sul NAS)
+server/data/
+__pycache__/

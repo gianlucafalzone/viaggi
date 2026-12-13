@@ -232,7 +232,20 @@ class TripActivity : Activity() {
             Toast.makeText(this, "Scegli la città.", Toast.LENGTH_SHORT).show()
             return
         }
-        val saved = store.save(result)
+        // sul viaggio com'è adesso (dalla cassetta può essere arrivato altro): solo i campi cambiati qui
+        val was = original
+        val now = store.trip(result.id)
+        fun <T> mine(new: T, old: T, current: T): T = if (new == old) current else new
+        val merged = if (was == null || now == null) result else now.copy(
+            name = mine(result.name, was.name, now.name),
+            guideId = mine(result.guideId, was.guideId, now.guideId),
+            start = mine(result.start, was.start, now.start),
+            end = mine(result.end, was.end, now.end),
+            stay = mine(result.stay, was.stay, now.stay),
+            travel = mine(result.travel, was.travel, now.travel),
+            notes = mine(result.notes, was.notes, now.notes),
+        )
+        val saved = store.save(merged)
         store.choose(saved)
         if (store.guide(saved.guideId) == null || !store.hasMap(saved.guideId)) {
             Downloads.start(this, saved.guideId, saved.name.ifEmpty { cityLabel() }, withMap = true) { finish() }

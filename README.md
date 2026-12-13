@@ -17,6 +17,9 @@ giorno, «Torna a casa» con la freccia, frasi e numeri utili. Un'app sola per t
 - **Utili**: voli e note del viaggio, numeri di emergenza (si chiamano col tocco), frasi che il telefono legge ad
   alta voce, consigli pratici, meteo dei giorni del viaggio (Open-Meteo, tenuto per quando non c'è rete).
 - **Il viaggio da un telefono all'altro col QR** (o per messaggio), senza account e senza internet.
+- **Scambio automatico** (facoltativo): con una piccola «cassetta» sul proprio NAS ([server/](server/)) i telefoni
+  si passano da soli le modifiche quando c'è rete. Il viaggio ci arriva cifrato con una chiave che sta solo nel QR;
+  le modifiche diverse fatte da due telefoni si uniscono.
 - **Il menu dell'omino**, come negli Effemeridi: passare e ricevere il viaggio, cambiarlo, guide e mappe, la versione
   con l'aggiornamento (pallino rosso quando ce n'è uno, scaricato con la barra di avanzamento), il link per
   installare l'app su un altro telefono.
@@ -26,7 +29,8 @@ giorno, «Torna a casa» con la freccia, frasi e numeri utili. Un'app sola per t
 - **Su GitHub, pubblico**: il codice, le guide (`guide/<città>/guida.json`) e le mappe (release `mappa-<città>`).
   Niente di personale.
 - **Solo sui telefoni**: il viaggio, cioè date, alloggio, voli, programma, luoghi aggiunti. Dice dove si dorme e
-  quando casa è vuota: passa solo col QR o per messaggio, mai su GitHub.
+  quando casa è vuota: passa solo col QR o per messaggio, mai su GitHub. Con lo scambio automatico anche dalla vostra cassetta, cifrato:
+  lì c'è solo testo illeggibile.
 
 ## Una guida nuova
 

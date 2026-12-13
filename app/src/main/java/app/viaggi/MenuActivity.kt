@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import java.time.LocalDate
 
 /**
@@ -61,6 +62,17 @@ class MenuActivity : Activity() {
         }
         ui.menuRow(travel, "Ricevi un viaggio", "Inquadra il QR dell'altro telefono o incolla il codice",
             R.drawable.ic_download, divider = divider()) { Receive.start(this) { render() } }
+        if (trip != null) {
+            val st = Sync.status(this, trip.id)
+            val (subtitle, warn) = when {
+                trip.sync.isEmpty() -> "Spento: col NAS i telefoni si passano le modifiche da soli" to false
+                st.error.isNotEmpty() -> "${st.error}" + (if (st.ok > 0) " · l'ultimo scambio ${when_(st.ok)}" else "") to true
+                st.ok > 0 -> "Acceso · l'ultimo scambio ${when_(st.ok)}" to false
+                else -> "Acceso · ancora nessuno scambio" to false
+            }
+            ui.menuRow(travel, "Scambio automatico", subtitle, R.drawable.ic_refresh, divider = divider(),
+                subtitleColor = ui.color(if (warn) R.color.warn else R.color.muted)) { askSync(trip) }
+        }
         val trips = store.trips()
         if (trips.size > 1) {
             ui.menuRow(travel, "Cambia viaggio", "${trips.size} viaggi su questo telefono", R.drawable.ic_flight,
@@ -96,6 +108,53 @@ class MenuActivity : Activity() {
             divider = true) { about() }
     }
 
+    private fun when_(millis: Long): String {
+        val t = java.time.Instant.ofEpochMilli(millis).atZone(java.time.ZoneId.systemDefault())
+        val time = "%d:%02d".format(t.hour, t.minute)
+        return when (t.toLocalDate()) {
+            LocalDate.now() -> "oggi alle $time"
+            LocalDate.now().minusDays(1) -> "ieri alle $time"
+            else -> "${Dates.short(t.toLocalDate())} alle $time"
+        }
+    }
+
+    /** L'indirizzo della cassetta sul NAS: lo mette uno, gli altri lo ricevono col QR. */
+    private fun askSync(trip: Trip) {
+        val box = ui.column().apply { setPadding(ui.dp(22), ui.dp(4), ui.dp(22), 0) }
+        box.addView(ui.text("Con la cassetta sul NAS i telefoni si passano da soli stelle, programma e note quando " +
+            "c'è internet. Il viaggio viaggia cifrato: il NAS non lo sa leggere.\n\nMetti l'indirizzo su un telefono, poi " +
+            "passa il viaggio col QR una volta agli altri: da lì in poi fa da solo.", 14f, ui.color(R.color.muted)))
+        val field = ui.field(box, "Indirizzo della cassetta", trip.sync, hint = "https://….ts.net:10000")
+        field.inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("Scambio automatico")
+            .setView(box)
+            .setPositiveButton("Salva e prova", null)
+            .setNegativeButton("Annulla", null)
+        if (trip.sync.isNotEmpty()) dialog.setNeutralButton("Spegni") { _, _ ->
+            store.save((store.trip(trip.id) ?: trip).copy(sync = ""))
+            render()
+        }
+        val shown = dialog.show()
+        shown.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            val url = field.text.toString().trim().trimEnd('/')
+            if (!url.startsWith("https://") || url.length < 12) {
+                field.error = "Deve iniziare con https://"
+                return@setOnClickListener
+            }
+            shown.dismiss()
+            val fresh = store.trip(trip.id) ?: trip
+            if (fresh.sync != url) store.save(fresh.copy(sync = url))
+            Toast.makeText(this, "Provo la cassetta…", Toast.LENGTH_SHORT).show()
+            Sync.soon(this, trip.id, delay = 0) {
+                if (isFinishing || isDestroyed) return@soon
+                val st = Sync.status(this, trip.id)
+                Toast.makeText(this, if (st.error.isEmpty()) "Fatto: la cassetta risponde." else st.error, Toast.LENGTH_LONG).show()
+                render()
+            }
+        }
+    }
+
     private fun chooseTrip(trips: List<Trip>) {
         val sorted = trips.sortedByDescending { it.start ?: LocalDate.MIN }
         AlertDialog.Builder(this)
@@ -122,8 +181,8 @@ class MenuActivity : Activity() {
             .setMessage("Guide di viaggio che funzionano senza internet.\n\n" +
                 "Mappe: © OpenStreetMap (ODbL), ritagliate da Protomaps; disegnate con MapLibre.\n" +
                 "Meteo: Open-Meteo.\n\n" +
-                "Il viaggio (date, alloggio, voli, biglietti) resta solo sui telefoni: passa dall'uno all'altro col QR " +
-                "o per messaggio, mai su internet.")
+                "Il viaggio (date, alloggio, voli, biglietti) resta sui telefoni: passa dall'uno all'altro col QR " +
+                "o per messaggio e, se accendete lo scambio automatico, dalla vostra cassetta sul NAS, cifrato. Mai su GitHub.")
             .setPositiveButton("OK", null)
             .setNeutralButton("Pagina dell'app") { _, _ -> Updater.browser(this) }
             .show()
