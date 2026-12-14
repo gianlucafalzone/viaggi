@@ -9,7 +9,7 @@ giorno, «Torna a casa» con la freccia, frasi e numeri utili. Un'app sola per t
 - **Mappa senza rete**: la zona della città (dati OpenStreetMap, ritagliati da Protomaps) disegnata da MapLibre,
   con i luoghi a pallini colorati per categoria, la casa e la propria posizione. Tocco su un luogo: la scheda;
   tocco lungo: «Aggiungi un luogo qui».
-- **Luoghi**: le schede della guida con una foto per farsi un'idea (da Wikimedia Commons, scaricata con la guida:
+- **Luoghi**: l'elenco con la foto piccola di ogni luogo; le schede della guida con una foto per farsi un'idea (da Wikimedia Commons, scaricata con la guida:
   si vede senza rete, un tocco la apre intera), orari, giorni di chiusura (l'app segna quelli che cadono nei giorni del
   viaggio), prezzo, prenotazione, metro, durata, consiglio; da 1 a 3 stelle per l'importanza (le mettete voi e passano agli altri col viaggio) e «visto»; in ordine di distanza da te.
 - **Programma**: un riquadro per giorno, con luoghi e note (volo, pranzo, check-in) e l'ora. «Aggiungi» apre i luoghi

@@ -152,30 +152,82 @@ class PlacesActivity : Activity() {
 
         val today = LocalDate.now()
         val during = Phase.of(t, today) is Phase.During
-        val card = ui.card(list)
+        val card = PlaceRow.card(ui, list)
         shown.forEachIndexed { i, (place, meters) ->
-            if (i > 0) ui.divider(card)
             val status = when {
                 place.shut -> "chiuso per lavori"
                 during && place.closedOn(today) -> "chiuso oggi"
                 else -> Dates.closedDuring(place, t.days)
             }
-            val subtitle = listOf(place.zone, status).filter { it.isNotEmpty() }.joinToString(" · ")
-            val mark = ui.dot(Categories.of(place).color, 12).apply { alpha = if (place.id in t.visited) 0.4f else 1f }
-            val stars = t.starsOf(place.id)
-            val title = (if (stars > 0) "★".repeat(stars) + " " else "") + place.name + (if (place.id in t.visited) " ✓" else "")
-            val row = ui.line(card, mark, title, subtitle, Geo.distance(meters))
-            if (status.isNotEmpty()) {
-                (((row.getChildAt(1) as LinearLayout).getChildAt(1)) as? TextView)?.setTextColor(ui.color(R.color.warn))
+            PlaceRow.add(this, ui, card, t, place, status, ui.color(R.color.warn), Geo.distance(meters), divider = i > 0) {
+                PlaceActivity.open(this, place.id)
             }
-            if (stars > 0) (((row.getChildAt(1) as LinearLayout).getChildAt(0)) as? TextView)?.let { tv ->
-                val s = android.text.SpannableString(tv.text)
-                s.setSpan(android.text.style.ForegroundColorSpan(ui.color(R.color.accent)), 0, stars, 0)
-                tv.text = s
-            }
-            ui.touchable(row, 12)
-            row.setOnClickListener { PlaceActivity.open(this, place.id) }
         }
         if (shown.isEmpty()) card.visibility = View.GONE
+    }
+}
+
+/**
+ * La riga di un luogo negli elenchi (Luoghi, Aggiungi al programma): la foto piccola (o lo spillo del colore della
+ * categoria), stelle e nome, zona e durata, l'avviso ([status], es. «chiuso oggi») e a destra la distanza.
+ * I luoghi già visti hanno la spunta e la foto più chiara.
+ */
+object PlaceRow {
+    /** La scheda che contiene le righe. */
+    fun card(ui: Ui, parent: LinearLayout): LinearLayout =
+        ui.card(parent).apply { setPadding(ui.dp(12), ui.dp(6), ui.dp(12), ui.dp(6)) }
+
+    fun add(activity: Activity, ui: Ui, card: LinearLayout, trip: Trip, place: Place, status: String, statusColor: Int,
+            right: String?, divider: Boolean, onClick: () -> Unit) {
+        if (divider) card.addView(View(activity).apply { setBackgroundColor(ui.color(R.color.line)) },
+            ui.lp(height = 1).apply { leftMargin = ui.dp(72) })
+        val row = ui.row().apply { setPadding(ui.dp(4), ui.dp(8), ui.dp(4), ui.dp(8)) }
+        val size = ui.dp(56)
+        val color = Categories.of(place).color
+        val seen = place.id in trip.visited
+        val picture = android.widget.FrameLayout(activity).apply {
+            background = ui.rounded((color and 0x00FFFFFF) or 0x24000000, 12)
+            outlineProvider = android.view.ViewOutlineProvider.BACKGROUND
+            clipToOutline = true
+            alpha = if (seen) 0.45f else 1f
+        }
+        val file = Store.get(activity).photoFile(trip.guideId, place)?.takeIf { it.length() > 0 }
+        if (file != null) {
+            picture.addView(ImageView(activity).apply {
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                contentDescription = place.name
+                Photos.thumb(this, file, size)
+            }, android.widget.FrameLayout.LayoutParams(ui.match, ui.match))
+        } else {
+            picture.addView(ImageView(activity).apply {
+                setImageResource(R.drawable.ic_place)
+                imageTintList = android.content.res.ColorStateList.valueOf(color)
+            }, android.widget.FrameLayout.LayoutParams(ui.dp(26), ui.dp(26), android.view.Gravity.CENTER))
+        }
+        row.addView(picture, LinearLayout.LayoutParams(size, size).apply { rightMargin = ui.dp(12) })
+
+        val texts = ui.column()
+        val stars = trip.starsOf(place.id)
+        val title = (if (stars > 0) "★".repeat(stars) + " " else "") + place.name + if (seen) " ✓" else ""
+        texts.addView(ui.text(android.text.SpannableString(title).apply {
+            if (stars > 0) setSpan(android.text.style.ForegroundColorSpan(ui.color(R.color.accent)), 0, stars, 0)
+        }, 15.5f).apply {
+            maxLines = 2
+            ellipsize = android.text.TextUtils.TruncateAt.END
+        })
+        val about = listOf(place.zone, Dates.duration(place.minutes)).filter { it.isNotEmpty() }.joinToString(" · ")
+        if (about.isNotEmpty()) texts.addView(ui.text(about, 12.5f, ui.color(R.color.muted)).apply {
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+        })
+        if (status.isNotEmpty()) texts.addView(ui.text(status, 12.5f, statusColor, bold = true), ui.lp(top = 1))
+        row.addView(texts, LinearLayout.LayoutParams(0, ui.wrap, 1f))
+        if (right != null) {
+            row.addView(ui.text(right, 13f, ui.color(R.color.muted)),
+                LinearLayout.LayoutParams(ui.wrap, ui.wrap).apply { leftMargin = ui.dp(8) })
+        }
+        ui.touchable(row, 12)
+        row.setOnClickListener { onClick() }
+        card.addView(row, ui.lp())
     }
 }

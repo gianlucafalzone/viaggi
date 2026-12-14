@@ -6,9 +6,7 @@ import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
-import android.view.ViewOutlineProvider
 import android.widget.EditText
-import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -143,70 +141,18 @@ class PlanAddActivity : Activity() {
         }
         list.addView(ui.text(if (home != null) "Prima quelli con le stelle, poi i più vicini a casa" else
             "Prima quelli con le stelle", 13f, ui.color(R.color.muted)), ui.lp(bottom = 8).apply { leftMargin = ui.dp(4) })
-        val card = ui.card(list).apply { setPadding(ui.dp(12), ui.dp(6), ui.dp(12), ui.dp(6)) }
+        val card = PlaceRow.card(ui, list)
         shown.forEachIndexed { i, (place, meters) ->
-            if (i > 0) card.addView(View(this).apply { setBackgroundColor(ui.color(R.color.line)) },
-                ui.lp(height = 1).apply { leftMargin = ui.dp(68) })
-            val status = when {
-                place.shut -> "chiuso per lavori"
-                place.closedOn(day) -> "chiuso questo giorno"
-                place.id in planned -> "già nel programma di questo giorno"
-                else -> ""
+            val (status, color) = when {
+                place.shut -> "chiuso per lavori" to R.color.warn
+                place.closedOn(day) -> "chiuso questo giorno" to R.color.warn
+                place.id in planned -> "già nel programma di questo giorno" to R.color.accent_text
+                else -> "" to R.color.warn
             }
-            card.addView(placeRow(place, status, meters), ui.lp())
-        }
-    }
-
-    private fun placeRow(place: Place, status: String, meters: Double?): View {
-        val row = ui.row().apply { setPadding(ui.dp(4), ui.dp(8), ui.dp(4), ui.dp(8)) }
-        val size = ui.dp(56)
-        val color = Categories.of(place).color
-        val picture = FrameLayout(this).apply {
-            background = ui.rounded((color and 0x00FFFFFF) or 0x24000000, 12)
-            outlineProvider = ViewOutlineProvider.BACKGROUND
-            clipToOutline = true
-        }
-        val file = store.photoFile(trip.guideId, place)?.takeIf { it.length() > 0 }
-        if (file != null) {
-            picture.addView(ImageView(this).apply {
-                scaleType = ImageView.ScaleType.CENTER_CROP
-                Photos.thumb(this, file, size)
-            }, FrameLayout.LayoutParams(ui.match, ui.match))
-        } else {
-            // senza foto: il colore della categoria con lo spillo
-            picture.addView(ImageView(this).apply {
-                setImageResource(R.drawable.ic_place)
-                imageTintList = android.content.res.ColorStateList.valueOf(color)
-            }, FrameLayout.LayoutParams(ui.dp(26), ui.dp(26), android.view.Gravity.CENTER))
-        }
-        row.addView(picture, LinearLayout.LayoutParams(size, size).apply { rightMargin = ui.dp(12) })
-
-        val texts = ui.column()
-        val stars = trip.starsOf(place.id)
-        val title = (if (stars > 0) "★".repeat(stars) + " " else "") + place.name
-        texts.addView(ui.text(title, 15.5f).apply {
-            maxLines = 2
-            ellipsize = android.text.TextUtils.TruncateAt.END
-            if (stars > 0) text = android.text.SpannableString(title).apply {
-                setSpan(android.text.style.ForegroundColorSpan(ui.color(R.color.accent)), 0, stars, 0)
+            PlaceRow.add(this, ui, card, trip, place, status, ui.color(color), meters?.let { Geo.distance(it) }, divider = i > 0) {
+                Plan.askTime(this, "") { chosen -> add(PlanItem(UUID.randomUUID().toString(), day, chosen, place.id), place.name) }
             }
-        })
-        val about = listOf(place.zone, Dates.duration(place.minutes)).filter { it.isNotEmpty() }.joinToString(" · ")
-        if (about.isNotEmpty()) texts.addView(ui.text(about, 12.5f, ui.color(R.color.muted)).apply { maxLines = 1 })
-        if (status.isNotEmpty()) {
-            texts.addView(ui.text(status, 12.5f, ui.color(if (status.startsWith("già")) R.color.accent_text else R.color.warn),
-                bold = true), ui.lp(top = 1))
         }
-        row.addView(texts, LinearLayout.LayoutParams(0, ui.wrap, 1f))
-        if (meters != null) {
-            row.addView(ui.text(Geo.distance(meters), 13f, ui.color(R.color.muted)),
-                LinearLayout.LayoutParams(ui.wrap, ui.wrap).apply { leftMargin = ui.dp(8) })
-        }
-        ui.touchable(row, 12)
-        row.setOnClickListener {
-            Plan.askTime(this, "") { chosen -> add(PlanItem(UUID.randomUUID().toString(), day, chosen, place.id), place.name) }
-        }
-        return row
     }
 
     /** La nota: che cosa (con le più comuni a un tocco), l'ora e il pulsante. */
