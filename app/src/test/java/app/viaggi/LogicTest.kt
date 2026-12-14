@@ -162,6 +162,8 @@ class LogicTest {
         ]"""
         assertEquals(Release.Offer("1.12", "a12"), Release.parse(json))
         assertTrue(Release.newer("1.12", "1.9"))
+        assertEquals(Release.Offer("1.40", "https://github.com/x/viaggi/releases/download/viaggi-40/viaggi.apk"),
+            Release.fromLatest("https://github.com/x/viaggi/releases/tag/viaggi-40", "x/viaggi"))
         assertFalse(Release.newer("1.9", "1.12"))
         assertNull(Release.parse("[]"))
     }
