@@ -37,6 +37,8 @@ data class Place(
     val site: String = "",
     val source: String = "",
     val mine: Boolean = false,
+    /** La foto di esempio (da Wikimedia Commons), scaricata con la guida. */
+    val photo: Photo? = null,
 ) {
     fun closedOn(day: LocalDate): Boolean = day.dayOfWeek.value in closed
     /** Chiuso tutti i giorni: lavori, restauro. */
@@ -61,6 +63,7 @@ data class Place(
         if (site.isNotEmpty()) put("sito", site)
         if (source.isNotEmpty()) put("fonte", source)
         if (mine) put("mio", true)
+        photo?.let { put("foto", it.toJson()) }
     }
 
     companion object {
@@ -83,7 +86,36 @@ data class Place(
             site = o.optString("sito"),
             source = o.optString("fonte"),
             mine = o.optBoolean("mio"),
+            photo = o.optJSONObject("foto")?.let { Photo.parse(it) },
         )
+    }
+}
+
+/**
+ * La foto di un luogo: [file] è il suo nome su Wikimedia Commons, [author] e [license] vanno scritti sotto la foto
+ * (le licenze libere lo chiedono). Nel repository sta in guide/<città>/foto/<luogo>.jpg (tools/foto/foto.py).
+ */
+data class Photo(val file: String, val author: String = "", val license: String = "", val caption: String = "") {
+    /** La pagina della foto su Commons: autore, licenza, la foto grande. */
+    val page: String get() = "https://commons.wikimedia.org/wiki/File:" +
+        java.net.URLEncoder.encode(file.replace(' ', '_'), "UTF-8").replace("+", "%20")
+
+    /** «Foto: autore · licenza · Wikimedia Commons». */
+    val credit: String get() = "Foto: " + listOf(author, license, "Wikimedia Commons").filter { it.isNotEmpty() }.joinToString(" · ")
+
+    fun toJson(): JSONObject = JSONObject().apply {
+        put("file", file)
+        if (author.isNotEmpty()) put("autore", author)
+        if (license.isNotEmpty()) put("licenza", license)
+        if (caption.isNotEmpty()) put("didascalia", caption)
+    }
+
+    companion object {
+        fun parse(o: JSONObject): Photo? {
+            val file = o.optString("file")
+            if (file.isEmpty()) return null
+            return Photo(file, o.optString("autore"), o.optString("licenza"), o.optString("didascalia"))
+        }
     }
 }
 

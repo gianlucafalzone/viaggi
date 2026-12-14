@@ -15,6 +15,7 @@ object Net {
     private const val RAW = "https://raw.githubusercontent.com/$REPO/main/guide"
 
     fun guideUrl(id: String) = "$RAW/$id/guida.json"
+    fun photoUrl(guideId: String, placeId: String) = "$RAW/$guideId/foto/$placeId.jpg"
     fun mapUrl(id: String) = "https://github.com/$REPO/releases/download/mappa-$id/$id.pmtiles"
 
     fun get(url: String, accept: String? = null): String {

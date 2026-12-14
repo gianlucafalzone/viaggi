@@ -56,20 +56,32 @@ class GuidesActivity : Activity() {
             val guide = store.guide(entry.id)
             val fresh = online?.firstOrNull { it.id == entry.id }
             val card = ui.card(list, "${entry.name} · ${entry.country}")
+            val newer = guide != null && fresh != null && fresh.version > guide.version
+            val photos = guide?.places?.count { it.photo != null } ?: 0
+            val missingPhotos = guide?.let { store.missingPhotos(it).size } ?: 0
             val guideState = when {
                 guide == null -> "Guida: da scaricare"
-                fresh != null && fresh.version > guide.version -> "Guida: c'è una versione nuova (orari e luoghi aggiornati)"
-                else -> "Guida: sul telefono · ${guide.places.size} luoghi"
+                newer -> "Guida: c'è una versione nuova (orari, luoghi e foto aggiornati)"
+                else -> "Guida: sul telefono · ${guide.places.size} luoghi" + when {
+                    missingPhotos > 0 -> " · mancano $missingPhotos foto"
+                    photos > 0 -> " · $photos foto"
+                    else -> ""
+                }
             }
             val mapFile = store.mapFile(entry.id)
             val mapState = if (store.hasMap(entry.id)) "Mappa: sul telefono · ${Net.mb(mapFile.length())} MB" else "Mappa: da scaricare"
             card.addView(ui.text(guideState, 15f), ui.lp())
             card.addView(ui.text(mapState, 15f), ui.lp(top = 4))
             val buttons = ui.row()
-            val needGuide = guide == null || (fresh != null && fresh.version > guide.version)
+            val needGuide = guide == null || newer || missingPhotos > 0
             val needMap = !store.hasMap(entry.id)
             if (needGuide || needMap) {
-                buttons.addView(ui.chip(if (needMap) "Scarica" else "Aggiorna la guida", ui.color(R.color.on_header),
+                val label = when {
+                    needMap -> "Scarica"
+                    guide == null || newer -> "Aggiorna la guida"
+                    else -> "Scarica le foto"
+                }
+                buttons.addView(ui.chip(label, ui.color(R.color.on_header),
                     ui.color(R.color.header_end)) {
                     Downloads.start(this, entry.id, entry.name, withMap = needMap) { fill() }
                 })

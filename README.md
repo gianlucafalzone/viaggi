@@ -9,7 +9,8 @@ giorno, «Torna a casa» con la freccia, frasi e numeri utili. Un'app sola per t
 - **Mappa senza rete**: la zona della città (dati OpenStreetMap, ritagliati da Protomaps) disegnata da MapLibre,
   con i luoghi a pallini colorati per categoria, la casa e la propria posizione. Tocco su un luogo: la scheda;
   tocco lungo: «Aggiungi un luogo qui».
-- **Luoghi**: le schede della guida con orari, giorni di chiusura (l'app segna quelli che cadono nei giorni del
+- **Luoghi**: le schede della guida con una foto per farsi un'idea (da Wikimedia Commons, scaricata con la guida:
+  si vede senza rete, un tocco la apre intera), orari, giorni di chiusura (l'app segna quelli che cadono nei giorni del
   viaggio), prezzo, prenotazione, metro, durata, consiglio; da 1 a 3 stelle per l'importanza (le mettete voi e passano agli altri col viaggio) e «visto»; in ordine di distanza da te.
 - **Programma**: un riquadro per giorno, con luoghi e note (volo, pranzo, check-in) e l'ora.
 - **Torna a casa**: freccia verso l'alloggio con bussola e GPS, distanza e minuti a piedi, indirizzo grande da
@@ -27,7 +28,7 @@ giorno, «Torna a casa» con la freccia, frasi e numeri utili. Un'app sola per t
 
 ## Cosa sta dove
 
-- **Su GitHub, pubblico**: il codice, le guide (`guide/<città>/guida.json`) e le mappe (release `mappa-<città>`).
+- **Su GitHub, pubblico**: il codice, le guide (`guide/<città>/guida.json`, con le foto in `guide/<città>/foto/`) e le mappe (release `mappa-<città>`).
   Niente di personale.
 - **Solo sui telefoni**: il viaggio, cioè date, alloggio, voli, programma, luoghi aggiunti. Dice dove si dorme e
   quando casa è vuota: passa solo col QR o per messaggio, mai su GitHub. Con lo scambio automatico anche dalla vostra cassetta, cifrato:
@@ -38,9 +39,13 @@ giorno, «Torna a casa» con la freccia, frasi e numeri utili. Un'app sola per t
 1. `guide/<città>/guida.json`: centro, `bbox` (ovest, sud, est, nord), lingua, frase per il tassista, emergenze,
    frasi, consigli e luoghi (vedi `guide/parigi/guida.json`). `versione` cresce a ogni modifica: l'app propone
    di aggiornare.
-2. `guide/<città>/mappa.json`: nome, `bbox` e `maxzoom` della mappa (15 basta per camminare).
-3. La città in `guide/indice.json`.
-4. Al push GitHub ritaglia la mappa (`.github/workflows/mappe.yml`) e la pubblica nella release `mappa-<città>`.
+2. Le foto: per ogni luogo `"foto": {"file": "<nome del file su Wikimedia Commons>"}` (facoltativa una
+   `"didascalia"`), poi `python tools/foto/foto.py <città>` (serve Pillow: `python -m pip install pillow`). Scarica
+   le foto larghe 800 pixel in `guide/<città>/foto/` e scrive nella guida autore e licenza, che l'app mostra sotto
+   la foto. Per cambiare una foto basta cambiare `file` e rilanciarlo.
+3. `guide/<città>/mappa.json`: nome, `bbox` e `maxzoom` della mappa (15 basta per camminare).
+4. La città in `guide/indice.json`.
+5. Al push GitHub ritaglia la mappa (`.github/workflows/mappe.yml`) e la pubblica nella release `mappa-<città>`.
    Per rifarla (strade aggiornate): Actions › Mappe › Run workflow.
 
 ## Costruzione
@@ -53,5 +58,6 @@ L'app si aggiorna da lì. Segreti del repository: `ANDROID_KEYSTORE` (la chiave 
 ## Crediti
 
 Mappe © [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL), ritaglio da
-[Protomaps](https://protomaps.com); disegno con [MapLibre](https://maplibre.org); font Noto Sans (OFL); meteo
+[Protomaps](https://protomaps.com); disegno con [MapLibre](https://maplibre.org); foto dei luoghi da
+[Wikimedia Commons](https://commons.wikimedia.org), ognuna con autore e licenza nella scheda; font Noto Sans (OFL); meteo
 [Open-Meteo](https://open-meteo.com); QR con [ZXing](https://github.com/zxing/zxing).

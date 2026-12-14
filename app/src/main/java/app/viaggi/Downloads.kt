@@ -7,7 +7,7 @@ import android.os.Handler
 import android.os.Looper
 import android.widget.ProgressBar
 
-/** Scaricare guida e mappa di una città, con la finestra che mostra quanto manca. */
+/** Scaricare guida (con le foto dei luoghi) e mappa di una città, con la finestra che mostra quanto manca. */
 object Downloads {
     private val main = Handler(Looper.getMainLooper())
 
@@ -78,8 +78,21 @@ object Downloads {
             } catch (e: Exception) {
                 error = "Non riesco a scaricare la guida: controlla la rete."
             }
+            // le foto dei luoghi: se qualcuna non arriva pazienza, la scheda del luogo riprova da sola
+            if (error == null && !cancelled) {
+                Photos.download(store, id, { cancelled }) { got, total ->
+                    main.post {
+                        bar.isIndeterminate = false
+                        bar.progress = got * 1000 / total
+                        amount.text = "Foto dei luoghi: $got di $total"
+                    }
+                }
+            }
             if (error == null && withMap && !cancelled) {
-                main.post { amount.text = "Scarico la mappa…" }
+                main.post {
+                    bar.isIndeterminate = true
+                    amount.text = "Scarico la mappa…"
+                }
                 error = Net.download(Net.mapUrl(id), store.mapFile(id), { cancelled }) { got, total ->
                     main.post {
                         if (total > 0) {

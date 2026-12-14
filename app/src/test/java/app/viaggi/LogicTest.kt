@@ -16,6 +16,27 @@ class LogicTest {
 
     private fun guideFile(id: String) = File(guides, "$id/guida.json")
 
+    /** Ogni foto di una guida è nella sua cartella, con autore e licenza (le licenze libere chiedono di scriverli). */
+    @Test
+    fun photosAreThere() {
+        for (entry in GuideEntry.parseIndex(File(guides, "indice.json").readText())) {
+            val guide = Guide.parse(guideFile(entry.id).readText())
+            for (place in guide.places) {
+                val photo = place.photo ?: continue
+                val file = File(guides, "${entry.id}/foto/${place.id}.jpg")
+                assertTrue("manca ${file.path}: tools/foto/foto.py ${entry.id}", file.length() > 0)
+                assertTrue("${place.id}: autore", photo.author.isNotEmpty())
+                assertTrue("${place.id}: licenza", photo.license.isNotEmpty())
+            }
+        }
+        val photo = Photo("Île Saint-Louis - Quai d'Orléans (Paris).jpg", "Milvus", "CC BY 2.5")
+        assertEquals("https://commons.wikimedia.org/wiki/File:%C3%8Ele_Saint-Louis_-_Quai_d%27Orl%C3%A9ans_%28Paris%29.jpg", photo.page)
+        assertEquals("Foto: Milvus · CC BY 2.5 · Wikimedia Commons", photo.credit)
+        val place = Place.parse(org.json.JSONObject("""{"id":"x","nome":"X","lat":1,"lon":2,"foto":{"file":"A b.jpg","didascalia":"d"}}"""))
+        assertEquals(Photo("A b.jpg", caption = "d"), place.photo)
+        assertEquals(place, Place.parse(place.toJson()))
+    }
+
     /** Tutte le guide del repository si leggono, e i loro luoghi sono dentro la mappa. */
     @Test
     fun guidesAreValid() {

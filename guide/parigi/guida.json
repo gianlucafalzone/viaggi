@@ -2,7 +2,7 @@
  "id": "parigi",
  "nome": "Parigi",
  "paese": "Francia",
- "versione": 1,
+ "versione": 2,
  "verificata": "dicembre 2026",
  "lingua": "fr-FR",
  "nome_lingua": "Francese",
@@ -205,7 +205,13 @@
    "metro": "Cité (4) / RER Saint-Michel Notre-Dame (B, C)",
    "consiglio": "L'ingresso è gratis anche senza prenotazione, ma con la fila. Sul sito ufficiale si può prenotare gratis un orario, 2–3 giorni prima. Il giovedì sera c'è meno gente.",
    "sito": "https://www.notredamedeparis.fr/",
-   "fonte": "https://www.offi.fr/a-travers-paris/cathedrale-notre-dame-2852.html"
+   "fonte": "https://www.offi.fr/a-travers-paris/cathedrale-notre-dame-2852.html",
+   "foto": {
+    "file": "Notre-Dame de Paris 2013-07-24.jpg",
+    "autore": "P e z i",
+    "licenza": "CC BY-SA 3.0",
+    "scaricato": "Notre-Dame de Paris 2013-07-24.jpg"
+   }
   },
   {
    "id": "sainte-chapelle",
@@ -224,7 +230,13 @@
    "metro": "Cité (4)",
    "consiglio": "Meglio in una giornata di sole e in tarda mattinata, quando la luce entra dalle vetrate. Conviene il biglietto unico con la Conciergerie, che è a due passi (si compra solo sul sito della Sainte-Chapelle).",
    "sito": "https://www.sainte-chapelle.fr/",
-   "fonte": "https://www.sainte-chapelle.fr/visiter/informations-pratiques"
+   "fonte": "https://www.sainte-chapelle.fr/visiter/informations-pratiques",
+   "foto": {
+    "file": "Sainte-Chapelle de Paris vue du Palais de justice.JPG",
+    "autore": "Tiraden",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "Sainte-Chapelle de Paris vue du Palais de justice.JPG"
+   }
   },
   {
    "id": "conciergerie",
@@ -243,7 +255,13 @@
    "metro": "Cité (4)",
    "consiglio": "Se le sale medievali sono chiuse, meglio dare la precedenza alla Sainte-Chapelle.",
    "sito": "https://www.paris-conciergerie.fr/",
-   "fonte": "https://www.paris-conciergerie.fr/visiter/informations-pratiques"
+   "fonte": "https://www.paris-conciergerie.fr/visiter/informations-pratiques",
+   "foto": {
+    "file": "Paris Conciergerie 265.jpg",
+    "autore": "xandru",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "Paris Conciergerie 265.jpg"
+   }
   },
   {
    "id": "ile-saint-louis",
@@ -259,7 +277,13 @@
    "prenotare": false,
    "durata": 45,
    "metro": "Pont Marie (7)",
-   "consiglio": "Dal ponte Saint-Louis si vede l'abside di Notre-Dame: una delle viste più belle della cattedrale."
+   "consiglio": "Dal ponte Saint-Louis si vede l'abside di Notre-Dame: una delle viste più belle della cattedrale.",
+   "foto": {
+    "file": "Île Saint-Louis - Quai d'Orléans (Paris).jpg",
+    "autore": "Milvus",
+    "licenza": "CC BY 2.5",
+    "scaricato": "Île Saint-Louis - Quai d'Orléans (Paris).jpg"
+   }
   },
   {
    "id": "berthillon",
@@ -280,7 +304,14 @@
    "metro": "Pont Marie (7)",
    "consiglio": "Il negozio principale è al 29–31 di rue Saint-Louis-en-l'Île; il gelato Berthillon si trova anche in vari bar dell'isola.",
    "sito": "https://www.berthillon.fr/",
-   "fonte": "https://www.visitparisregion.com/fr/maison-berthillon"
+   "fonte": "https://www.visitparisregion.com/fr/maison-berthillon",
+   "foto": {
+    "file": "Paris Berthillon, 12 July 2003.jpg",
+    "didascalia": "La fila davanti alla gelateria, in Rue Saint-Louis-en-l'Île.",
+    "autore": "David Monniaux",
+    "licenza": "CC BY-SA 3.0",
+    "scaricato": "Paris Berthillon, 12 July 2003.jpg"
+   }
   },
   {
    "id": "hotel-de-ville",
@@ -297,7 +328,13 @@
    "durata": 15,
    "metro": "Hôtel de Ville (1, 11)",
    "consiglio": "Bello da vedere la sera, quando la facciata è illuminata.",
-   "sito": "https://www.paris.fr/"
+   "sito": "https://www.paris.fr/",
+   "foto": {
+    "file": "Hôtel ville façade principale Paris 11.jpg",
+    "autore": "Chabe01",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "Hôtel ville façade principale Paris 11.jpg"
+   }
   },
   {
    "id": "marais",
@@ -313,7 +350,14 @@
    "prenotare": false,
    "durata": 120,
    "metro": "Saint-Paul (1) / Rambuteau (11)",
-   "consiglio": "Le vie più belle: rue des Francs-Bourgeois, rue des Rosiers, rue Vieille-du-Temple. Dal 6 gennaio iniziano i saldi."
+   "consiglio": "Le vie più belle: rue des Francs-Bourgeois, rue des Rosiers, rue Vieille-du-Temple. Dal 6 gennaio iniziano i saldi.",
+   "foto": {
+    "file": "Jewish quarter, rue des Rosiers, Le Marais, Paris 2016.jpg",
+    "didascalia": "Rue des Rosiers, la via dei falafel.",
+    "autore": "Guilhem Vellut from Paris, France",
+    "licenza": "CC BY 2.0",
+    "scaricato": "Jewish quarter, rue des Rosiers, Le Marais, Paris 2016.jpg"
+   }
   },
   {
    "id": "place-des-vosges",
@@ -329,7 +373,13 @@
    "prenotare": false,
    "durata": 30,
    "metro": "Chemin Vert (8) / Bastille (1, 5, 8)",
-   "consiglio": "Si abbina bene alla Casa di Victor Hugo, che si affaccia sulla piazza."
+   "consiglio": "Si abbina bene alla Casa di Victor Hugo, che si affaccia sulla piazza.",
+   "foto": {
+    "file": "Plaza de los Vosgos, París, Francia, 2022-10-30, DD 58.jpg",
+    "autore": "Diego Delso",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "Plaza de los Vosgos, París, Francia, 2022-10-30, DD 58.jpg"
+   }
   },
   {
    "id": "maison-victor-hugo",
@@ -349,7 +399,13 @@
    "metro": "Chemin Vert (8) / Bastille (1, 5, 8)",
    "consiglio": "L'ascensore risultava fuori servizio: l'appartamento è al secondo piano, a piedi.",
    "sito": "https://www.maisonsvictorhugo.paris.fr/",
-   "fonte": "https://www.paris.fr/lieux/musees-municipaux/tous-les-horaires"
+   "fonte": "https://www.paris.fr/lieux/musees-municipaux/tous-les-horaires",
+   "foto": {
+    "file": "Maison de Victor Hugo, place des Vosges à Paris.jpg",
+    "autore": "Staroad.fr",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "Maison de Victor Hugo, place des Vosges à Paris.jpg"
+   }
   },
   {
    "id": "carnavalet",
@@ -369,7 +425,13 @@
    "metro": "Saint-Paul (1)",
    "consiglio": "Non perdete la gioielleria Fouquet in stile Art Nouveau e i giardini interni.",
    "sito": "https://www.carnavalet.paris.fr/",
-   "fonte": "https://www.paris.fr/lieux/musees-municipaux/tous-les-horaires"
+   "fonte": "https://www.paris.fr/lieux/musees-municipaux/tous-les-horaires",
+   "foto": {
+    "file": "Cour Louis XIV au Musée Carnavalet à Paris le 30 septembre 2016 - 17.jpg",
+    "autore": "Lionel Allorge",
+    "licenza": "CC BY-SA 3.0",
+    "scaricato": "Cour Louis XIV au Musée Carnavalet à Paris le 30 septembre 2016 - 17.jpg"
+   }
   },
   {
    "id": "museo-picasso",
@@ -389,7 +451,13 @@
    "metro": "Saint-Sébastien–Froissart (8) / Saint-Paul (1)",
    "consiglio": "Meglio comprare online il biglietto con orario. L'ascensore per il 3° piano era fuori servizio: solo scale.",
    "sito": "https://www.museepicassoparis.fr/",
-   "fonte": "https://www.museepicassoparis.fr/fr"
+   "fonte": "https://www.museepicassoparis.fr/fr",
+   "foto": {
+    "file": "Paris 3e Hôtel Salé 640.jpg",
+    "autore": "GFreihalter",
+    "licenza": "CC BY-SA 3.0",
+    "scaricato": "Paris 3e Hôtel Salé 640.jpg"
+   }
   },
   {
    "id": "centre-pompidou",
@@ -416,7 +484,14 @@
    "metro": "Rambuteau (11)",
    "consiglio": "Lì vicino c'è la fontana Stravinsky, con le sculture colorate di Niki de Saint Phalle.",
    "sito": "https://www.centrepompidou.fr/",
-   "fonte": "https://pro.visitparisregion.com/en/travel-trade-leisure-business-promotions/travel-trade-news/paris-tourist-site-closures-to-anticipate-in-2027"
+   "fonte": "https://pro.visitparisregion.com/en/travel-trade-leisure-business-promotions/travel-trade-news/paris-tourist-site-closures-to-anticipate-in-2027",
+   "foto": {
+    "file": "Le Centre Georges-Pompidou en travaux (2026).jpg",
+    "didascalia": "Com'è adesso, coi lavori (2026).",
+    "autore": "JeremyJeanguenin",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "Le Centre Georges-Pompidou en travaux (2026).jpg"
+   }
   },
   {
    "id": "as-du-fallafel",
@@ -435,7 +510,13 @@
    "durata": 30,
    "metro": "Saint-Paul (1)",
    "consiglio": "La fila davanti scorre veloce. Sabato 9 è chiuso (shabbat) e venerdì chiude presto: meglio mercoledì o giovedì.",
-   "fonte": "https://parisjetaime.com/restaurant/l-as-du-fallafel-p455"
+   "fonte": "https://parisjetaime.com/restaurant/l-as-du-fallafel-p455",
+   "foto": {
+    "file": "L'As du Fallafel, Jewish Quarter, Paris 2015.jpg",
+    "autore": "Ed Ogle",
+    "licenza": "CC BY 2.0",
+    "scaricato": "L'As du Fallafel, Jewish Quarter, Paris 2015.jpg"
+   }
   },
   {
    "id": "enfants-rouges",
@@ -462,7 +543,13 @@
    "metro": "Filles du Calvaire (8)",
    "consiglio": "Il cancello storico con la scritta è rimasto in piedi.",
    "sito": "https://www.paris.fr/lieux/marche-couvert-des-enfants-rouges-5461",
-   "fonte": "https://www.lebonbon.fr/paris/news/marche-enfants-rouges-rouvrira-pas-plusieurs-annees/"
+   "fonte": "https://www.lebonbon.fr/paris/news/marche-enfants-rouges-rouvrira-pas-plusieurs-annees/",
+   "foto": {
+    "file": "Marché des Enfants-Rouges, Paris May 2016.jpg",
+    "autore": "besopha",
+    "licenza": "CC BY 2.0",
+    "scaricato": "Marché des Enfants-Rouges, Paris May 2016.jpg"
+   }
   },
   {
    "id": "carette-vosges",
@@ -479,7 +566,14 @@
    "durata": 45,
    "metro": "Chemin Vert (8)",
    "consiglio": "Perfetto per una pausa calda dopo la Casa di Victor Hugo.",
-   "fonte": "https://www.familinparis.fr/salon-de-the-carette-paris/"
+   "fonte": "https://www.familinparis.fr/salon-de-the-carette-paris/",
+   "foto": {
+    "file": "Carette Place du Tertre, Paris 30 October 2016.jpg",
+    "didascalia": "Il Carette di Place du Tertre, a Montmartre: quello di Place des Vosges è sotto i portici, con la stessa vetrina in legno.",
+    "autore": "Maria Eklind",
+    "licenza": "CC BY-SA 2.0",
+    "scaricato": "Carette Place du Tertre, Paris 30 October 2016.jpg"
+   }
   },
   {
    "id": "saint-eustache",
@@ -497,7 +591,13 @@
    "metro": "Les Halles (4) / Châtelet–Les Halles (RER A, B, D)",
    "consiglio": "È a 5 minuti a piedi da casa: si abbina alla Bourse de Commerce, proprio lì accanto.",
    "sito": "https://www.saint-eustache.org/",
-   "fonte": "https://www.saint-eustache.org/wp-content/uploads/2026/06/2026-06-28.pdf"
+   "fonte": "https://www.saint-eustache.org/wp-content/uploads/2026/06/2026-06-28.pdf",
+   "foto": {
+    "file": "Paris - Eglise Saint-Eustache - Vue générale.jpg",
+    "autore": "Jean-Christophe BENOIST",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "Paris - Eglise Saint-Eustache - Vue générale.jpg"
+   }
   },
   {
    "id": "bourse-de-commerce",
@@ -517,7 +617,13 @@
    "metro": "Louvre–Rivoli (1) / Les Halles (4)",
    "consiglio": "Le mostre cambiano spesso: controllate sul sito cosa c'è a gennaio.",
    "sito": "https://www.pinaultcollection.com/fr/boursedecommerce",
-   "fonte": "https://www.pinaultcollection.com/fr/boursedecommerce/infos-pratiques"
+   "fonte": "https://www.pinaultcollection.com/fr/boursedecommerce/infos-pratiques",
+   "foto": {
+    "file": "Bourse Commerce - Paris I (FR75) - 2021-06-05 - 1.jpg",
+    "autore": "Chabe01",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "Bourse Commerce - Paris I (FR75) - 2021-06-05 - 1.jpg"
+   }
   },
   {
    "id": "forum-des-halles",
@@ -533,7 +639,13 @@
    "prenotare": false,
    "durata": 60,
    "metro": "Châtelet–Les Halles (RER A, B, D; metro 1, 4, 7, 11, 14)",
-   "consiglio": "Il giardino Nelson Mandela sopra il Forum collega con Saint-Eustache."
+   "consiglio": "Il giardino Nelson Mandela sopra il Forum collega con Saint-Eustache.",
+   "foto": {
+    "file": "Paris IMG 4750 (37858323786).jpg",
+    "autore": "Ali Sabbagh",
+    "licenza": "CC0",
+    "scaricato": "Paris IMG 4750 (37858323786).jpg"
+   }
   },
   {
    "id": "rue-montorgueil",
@@ -549,7 +661,13 @@
    "prenotare": false,
    "durata": 45,
    "metro": "Étienne Marcel (4) / Sentier (3)",
-   "consiglio": "In fondo alla via c'è la pasticceria Stohrer, la più antica di Parigi."
+   "consiglio": "In fondo alla via c'è la pasticceria Stohrer, la più antica di Parigi.",
+   "foto": {
+    "file": "Paris - Rue Montorgueil.JPG",
+    "autore": "Jean-Christophe BENOIST",
+    "licenza": "CC BY-SA 3.0",
+    "scaricato": "Paris - Rue Montorgueil.JPG"
+   }
   },
   {
    "id": "stohrer",
@@ -567,7 +685,13 @@
    "metro": "Sentier (3) / Étienne Marcel (4)",
    "consiglio": "Il 6 gennaio è l'Epifania: c'è più fila del solito per la galette. Si può prenotarla per telefono (01 42 33 38 20).",
    "sito": "https://stohrer.fr/",
-   "fonte": "https://www.visitparisregion.com/fr/stohrer"
+   "fonte": "https://www.visitparisregion.com/fr/stohrer",
+   "foto": {
+    "file": "Stohrer Patisserie in Paris.jpg",
+    "autore": "TorbeyCharbel",
+    "licenza": "CC BY 4.0",
+    "scaricato": "Stohrer Patisserie in Paris.jpg"
+   }
   },
   {
    "id": "du-pain-et-des-idees",
@@ -588,7 +712,13 @@
    "metro": "Jacques Bonsergent (5)",
    "consiglio": "Sabato è chiusa: andateci tra mercoledì e venerdì, poi passeggiata lungo il Canal Saint-Martin.",
    "sito": "https://dupainetdesidees.com/",
-   "fonte": "https://dupainetdesidees.com/dpdi/"
+   "fonte": "https://dupainetdesidees.com/dpdi/",
+   "foto": {
+    "file": "Du Pain et des Idées, 34 rue Yves Toudic, 75010 Paris, September 2017.jpg",
+    "autore": "bslax28",
+    "licenza": "CC BY 2.0",
+    "scaricato": "Du Pain et des Idées, 34 rue Yves Toudic, 75010 Paris, September 2017.jpg"
+   }
   },
   {
    "id": "louvre",
@@ -608,7 +738,13 @@
    "metro": "Palais-Royal–Musée du Louvre (1, 7)",
    "consiglio": "Prenotate online un orario. Mercoledì e venerdì sera c'è molta meno gente. Portate la carta d'identità per la tariffa UE.",
    "sito": "https://www.louvre.fr/",
-   "fonte": "https://www.louvre.fr/visiter/horaires-tarifs"
+   "fonte": "https://www.louvre.fr/visiter/horaires-tarifs",
+   "foto": {
+    "file": "Louvre Museum Wikimedia Commons.jpg",
+    "autore": "Benh LIEU SONG (Flickr)",
+    "licenza": "CC BY-SA 3.0",
+    "scaricato": "Louvre Museum Wikimedia Commons.jpg"
+   }
   },
   {
    "id": "tuileries",
@@ -625,7 +761,13 @@
    "durata": 40,
    "metro": "Tuileries (1) / Concorde (1, 8, 12)",
    "sito": "https://www.louvre.fr/decouvrir/les-jardins",
-   "fonte": "https://www.louvre.fr/decouvrir/les-jardins"
+   "fonte": "https://www.louvre.fr/decouvrir/les-jardins",
+   "foto": {
+    "file": "Jardin des Tuileries - panoramio - Javier B.jpg",
+    "autore": "Javier B",
+    "licenza": "CC BY 3.0",
+    "scaricato": "Jardin des Tuileries - panoramio - Javier B.jpg"
+   }
   },
   {
    "id": "orangerie",
@@ -645,7 +787,13 @@
    "metro": "Concorde (1, 8, 12)",
    "consiglio": "Secondo le agende culturali fino al 29 marzo 2027 c'è la mostra 'Monet et le temps': c'è più gente, meglio prenotare.",
    "sito": "https://www.musee-orangerie.fr/",
-   "fonte": "https://www.offi.fr/expositions-musees/musee-de-lorangerie-2889.html"
+   "fonte": "https://www.offi.fr/expositions-musees/musee-de-lorangerie-2889.html",
+   "foto": {
+    "file": "2011-12-Musee de lorangerie.jpg",
+    "autore": "Traktorminze",
+    "licenza": "CC BY-SA 3.0",
+    "scaricato": "2011-12-Musee de lorangerie.jpg"
+   }
   },
   {
    "id": "orsay",
@@ -665,7 +813,13 @@
    "metro": "RER C Musée d'Orsay / Solférino (12)",
    "consiglio": "Giovedì 7 gennaio è aperto fino alle 21:45 con biglietto serale ridotto: ottima idea. Gli impressionisti sono al 5° piano.",
    "sito": "https://www.musee-orsay.fr/",
-   "fonte": "https://www.musee-orsay.fr/fr/visite/tarifs"
+   "fonte": "https://www.musee-orsay.fr/fr/visite/tarifs",
+   "foto": {
+    "file": "MuseeDOrsay.jpg",
+    "autore": "Sanchezn",
+    "licenza": "CC BY-SA 3.0",
+    "scaricato": "MuseeDOrsay.jpg"
+   }
   },
   {
    "id": "palais-royal",
@@ -681,7 +835,13 @@
    "prenotare": false,
    "durata": 30,
    "metro": "Palais-Royal–Musée du Louvre (1, 7)",
-   "consiglio": "Da qui si arriva a piedi alla Galerie Vivienne, un bel passage coperto dell'Ottocento."
+   "consiglio": "Da qui si arriva a piedi alla Galerie Vivienne, un bel passage coperto dell'Ottocento.",
+   "foto": {
+    "file": "Palais Royal, Paris 8 September 2019.jpg",
+    "autore": "Alexandre Prevot from Nancy, France",
+    "licenza": "CC BY-SA 2.0",
+    "scaricato": "Palais Royal, Paris 8 September 2019.jpg"
+   }
   },
   {
    "id": "opera-garnier",
@@ -700,7 +860,13 @@
    "metro": "Opéra (3, 7, 8)",
    "consiglio": "I biglietti si aprono 30 giorni prima. Portate la carta d'identità per la tariffa UE. Le Galeries Lafayette sono dietro l'angolo.",
    "sito": "https://www.operadeparis.fr/visites/palais-garnier",
-   "fonte": "https://www.operadeparis.fr/visites/palais-garnier"
+   "fonte": "https://www.operadeparis.fr/visites/palais-garnier",
+   "foto": {
+    "file": "Paris Palais Garnier 2010-04-06 16.55.07.jpg",
+    "autore": "Alexander Hoernigk",
+    "licenza": "CC BY 3.0",
+    "scaricato": "Paris Palais Garnier 2010-04-06 16.55.07.jpg"
+   }
   },
   {
    "id": "galeries-lafayette",
@@ -719,7 +885,13 @@
    "metro": "Chaussée d'Antin–La Fayette (7, 9)",
    "consiglio": "Dal 6 gennaio ci sono i saldi: molta folla. Accanto c'è anche il Printemps, l'altro grande magazzino storico.",
    "sito": "https://haussmann.galerieslafayette.com/",
-   "fonte": "https://haussmann.galerieslafayette.com/en/the-terrace-at-galeries-lafayette"
+   "fonte": "https://haussmann.galerieslafayette.com/en/the-terrace-at-galeries-lafayette",
+   "foto": {
+    "file": "Paris, Galeries Lafayette Haussmann.jpg",
+    "autore": "Dr. Thomas Liptak",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "Paris, Galeries Lafayette Haussmann.jpg"
+   }
   },
   {
    "id": "pont-neuf",
@@ -735,7 +907,13 @@
    "prenotare": false,
    "durata": 15,
    "metro": "Pont Neuf (7)",
-   "consiglio": "Scendete le scale fino al giardinetto Square du Vert-Galant, sulla punta dell'isola, quasi a pelo d'acqua."
+   "consiglio": "Scendete le scale fino al giardinetto Square du Vert-Galant, sulla punta dell'isola, quasi a pelo d'acqua.",
+   "foto": {
+    "file": "The western sides of the Île de la Cité and the Pont Neuf, 14 July 2008.jpg",
+    "autore": "Rmrfstar",
+    "licenza": "CC BY-SA 3.0",
+    "scaricato": "The western sides of the Île de la Cité and the Pont Neuf, 14 July 2008.jpg"
+   }
   },
   {
    "id": "vedettes-pont-neuf",
@@ -753,7 +931,13 @@
    "metro": "Pont Neuf (7)",
    "consiglio": "L'imbarco è al Square du Vert-Galant, ai piedi del Pont Neuf. Il battello ha un salone riscaldato. Al tramonto o di sera è bellissimo.",
    "sito": "https://www.vedettesdupontneuf.com/",
-   "fonte": "https://vedettesdupontneuf.com/home/"
+   "fonte": "https://vedettesdupontneuf.com/home/",
+   "foto": {
+    "file": "Vedettes du Pont Neuf and the Seine, Paris 5 March 2015.jpg",
+    "autore": "Ana Paula Hirama",
+    "licenza": "CC BY-SA 2.0",
+    "scaricato": "Vedettes du Pont Neuf and the Seine, Paris 5 March 2015.jpg"
+   }
   },
   {
    "id": "shakespeare-and-company",
@@ -771,7 +955,13 @@
    "metro": "Saint-Michel (4) / RER Saint-Michel Notre-Dame (B, C)",
    "consiglio": "Dentro non si fanno foto. Accanto c'è il loro caffè.",
    "sito": "https://shakespeareandcompany.com/",
-   "fonte": "https://www.visitparisregion.com/fr/librairie-shakespeare-and-company"
+   "fonte": "https://www.visitparisregion.com/fr/librairie-shakespeare-and-company",
+   "foto": {
+    "file": "Shakespeare and Company, Paris.jpg",
+    "autore": "Mike Peel",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "Shakespeare and Company, Paris.jpg"
+   }
   },
   {
    "id": "quartiere-latino",
@@ -787,7 +977,13 @@
    "prenotare": false,
    "durata": 90,
    "metro": "Saint-Michel (4) / Cluny–La Sorbonne (10)",
-   "consiglio": "Rue de la Huchette e rue Saint-Séverin sono turistiche; più autentica la salita di rue Mouffetard."
+   "consiglio": "Rue de la Huchette e rue Saint-Séverin sono turistiche; più autentica la salita di rue Mouffetard.",
+   "foto": {
+    "file": "Paris, Quartier Latin (23962185367).jpg",
+    "autore": "Ninara from Helsinki, Finland",
+    "licenza": "CC BY 2.0",
+    "scaricato": "Paris, Quartier Latin (23962185367).jpg"
+   }
   },
   {
    "id": "cluny",
@@ -807,7 +1003,13 @@
    "metro": "Cluny–La Sorbonne (10) / Saint-Michel (4)",
    "consiglio": "Giovedì 7 gennaio è il primo giovedì del mese: apertura serale fino alle 21. Fino al 24 gennaio c'è la mostra su Nicolas Flamel, l'alchimista.",
    "sito": "https://www.musee-moyenage.fr/",
-   "fonte": "https://www.offi.fr/expositions-musees/musee-de-cluny-2830.html"
+   "fonte": "https://www.offi.fr/expositions-musees/musee-de-cluny-2830.html",
+   "foto": {
+    "file": "Hôtel de Cluny, Paris 24 April 2012.jpg",
+    "autore": "ctj71081",
+    "licenza": "CC BY-SA 2.0",
+    "scaricato": "Hôtel de Cluny, Paris 24 April 2012.jpg"
+   }
   },
   {
    "id": "pantheon",
@@ -826,7 +1028,13 @@
    "metro": "RER B Luxembourg / Cardinal Lemoine (10)",
    "consiglio": "Fino al 10 gennaio c'è una mostra sullo storico Marc Bloch.",
    "sito": "https://www.paris-pantheon.fr/",
-   "fonte": "https://www.paris-pantheon.fr/visiter/informations-pratiques"
+   "fonte": "https://www.paris-pantheon.fr/visiter/informations-pratiques",
+   "foto": {
+    "file": "Pantheon of Paris 007.JPG",
+    "autore": "Moonik",
+    "licenza": "CC BY-SA 3.0",
+    "scaricato": "Pantheon of Paris 007.JPG"
+   }
   },
   {
    "id": "giardino-lussemburgo",
@@ -844,7 +1052,13 @@
    "metro": "RER B Luxembourg / Odéon (4, 10)",
    "consiglio": "In gennaio chiude prima delle 17: andateci di mattina o primo pomeriggio.",
    "sito": "https://www.senat.fr/visite/jardin",
-   "fonte": "https://www.visitparisregion.com/fr/jardin-du-luxembourg"
+   "fonte": "https://www.visitparisregion.com/fr/jardin-du-luxembourg",
+   "foto": {
+    "file": "Jardin du Luxembourg.JPG",
+    "autore": "Rdevany at English Wikipedia",
+    "licenza": "CC BY-SA 3.0",
+    "scaricato": "Jardin du Luxembourg.JPG"
+   }
   },
   {
    "id": "saint-germain-des-pres",
@@ -860,7 +1074,13 @@
    "prenotare": false,
    "durata": 60,
    "metro": "Saint-Germain-des-Prés (4)",
-   "consiglio": "Con la linea 4 da Les Halles si arriva diretti."
+   "consiglio": "Con la linea 4 da Les Halles si arriva diretti.",
+   "foto": {
+    "file": "Abbaye de Saint-Germain-des-Prés 140131 1.jpg",
+    "autore": "DXR",
+    "licenza": "CC BY-SA 3.0",
+    "scaricato": "Abbaye de Saint-Germain-des-Prés 140131 1.jpg"
+   }
   },
   {
    "id": "saint-sulpice",
@@ -876,7 +1096,13 @@
    "prenotare": false,
    "durata": 25,
    "metro": "Saint-Sulpice (4) / Mabillon (10)",
-   "consiglio": "Si abbina al Giardino del Lussemburgo, a cinque minuti a piedi."
+   "consiglio": "Si abbina al Giardino del Lussemburgo, a cinque minuti a piedi.",
+   "foto": {
+    "file": "Église Saint-Sulpice - Façade - Février 2025.jpg",
+    "autore": "ZeusUpsistos",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "Église Saint-Sulpice - Façade - Février 2025.jpg"
+   }
   },
   {
    "id": "invalides",
@@ -894,7 +1120,13 @@
    "metro": "La Tour-Maubourg (8) / Varenne (13)",
    "consiglio": "Se il tempo è poco, puntate sulla Tomba di Napoleone sotto la cupola. Il Museo Rodin è a cinque minuti.",
    "sito": "https://www.musee-armee.fr/",
-   "fonte": "https://www.musee-armee.fr/votre-visite/horaires-et-tarifs.html"
+   "fonte": "https://www.musee-armee.fr/votre-visite/horaires-et-tarifs.html",
+   "foto": {
+    "file": "Hôtel des Invalides - 20150801 16h09 (10630).jpg",
+    "autore": "William Crochot (Medium69)",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "Hôtel des Invalides - 20150801 16h09 (10630).jpg"
+   }
   },
   {
    "id": "museo-rodin",
@@ -914,7 +1146,13 @@
    "metro": "Varenne (13)",
    "consiglio": "D'inverno il giardino chiude al tramonto: visitatelo per primo.",
    "sito": "https://www.musee-rodin.fr/",
-   "fonte": "https://www.musee-rodin.fr/en/plan-your-visit/plan-your-visit-musee-rodin"
+   "fonte": "https://www.musee-rodin.fr/en/plan-your-visit/plan-your-visit-musee-rodin",
+   "foto": {
+    "file": "L'hôtel Biron (musée Rodin) à Paris, 13 juin 2021 01.jpg",
+    "autore": "Jean-Pierre Dalbéra",
+    "licenza": "CC BY 2.0",
+    "scaricato": "L'hôtel Biron (musée Rodin) à Paris, 13 juin 2021 01.jpg"
+   }
   },
   {
    "id": "tour-eiffel",
@@ -933,7 +1171,13 @@
    "metro": "Bir-Hakeim (6) / RER C Champ de Mars–Tour Eiffel",
    "consiglio": "Comprate il biglietto con orario sul sito ufficiale (per le scale la prenotazione è obbligatoria). Per le foto più belle andate al Trocadéro, sull'altra riva.",
    "sito": "https://www.toureiffel.paris/",
-   "fonte": "https://www.toureiffel.paris/en/news/visit/everything-know-about-closing-top-january"
+   "fonte": "https://www.toureiffel.paris/en/news/visit/everything-know-about-closing-top-january",
+   "foto": {
+    "file": "Tour Eiffel Wikimedia Commons.jpg",
+    "autore": "Benh LIEU SONG",
+    "licenza": "Public domain",
+    "scaricato": "Tour Eiffel Wikimedia Commons.jpg"
+   }
   },
   {
    "id": "trocadero",
@@ -949,7 +1193,14 @@
    "prenotare": false,
    "durata": 30,
    "metro": "Trocadéro (6, 9)",
-   "consiglio": "Andateci all'imbrunire e aspettate l'ora in punto, quando la Tour Eiffel scintilla. Attenzione ai borseggiatori."
+   "consiglio": "Andateci all'imbrunire e aspettate l'ora in punto, quando la Tour Eiffel scintilla. Attenzione ai borseggiatori.",
+   "foto": {
+    "file": "Trocadero 2016 (4).jpg",
+    "didascalia": "Il Trocadéro visto dalla Tour Eiffel: la terrazza è in alto, fra le due ali del Palais de Chaillot.",
+    "autore": "Ibex73",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "Trocadero 2016 (4).jpg"
+   }
   },
   {
    "id": "champs-elysees",
@@ -965,7 +1216,13 @@
    "prenotare": false,
    "durata": 60,
    "metro": "Franklin D. Roosevelt (1, 9) / George V (1) / Charles de Gaulle–Étoile (1, 2, 6)",
-   "consiglio": "Fate il viale in salita fino all'Arco di Trionfo e poi salite in cima all'Arco."
+   "consiglio": "Fate il viale in salita fino all'Arco di Trionfo e poi salite in cima all'Arco.",
+   "foto": {
+    "file": "Avenue des Champs-Élysées, Paris 3 October 2010.jpg",
+    "autore": "SoWhat",
+    "licenza": "CC BY-SA 2.0",
+    "scaricato": "Avenue des Champs-Élysées, Paris 3 October 2010.jpg"
+   }
   },
   {
    "id": "arc-de-triomphe",
@@ -984,7 +1241,13 @@
    "metro": "Charles de Gaulle–Étoile (1, 2, 6; RER A)",
    "consiglio": "Non attraversate la rotonda: si arriva all'Arco solo dal sottopassaggio pedonale. La vista al tramonto o di sera è bellissima.",
    "sito": "https://www.paris-arc-de-triomphe.fr/",
-   "fonte": "https://www.paris-arc-de-triomphe.fr/visiter/informations-pratiques"
+   "fonte": "https://www.paris-arc-de-triomphe.fr/visiter/informations-pratiques",
+   "foto": {
+    "file": "Arc de Triomphe - Août 2026.jpg",
+    "autore": "ZeusUpsistos",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "Arc de Triomphe - Août 2026.jpg"
+   }
   },
   {
    "id": "montmartre",
@@ -1000,7 +1263,13 @@
    "prenotare": false,
    "durata": 120,
    "metro": "Abbesses (12) / Anvers (2)",
-   "consiglio": "Dalla metro Abbesses si vede il 'Muro dei ti amo'. Per salire senza fatica c'è la funicolare (biglietto della metro)."
+   "consiglio": "Dalla metro Abbesses si vede il 'Muro dei ti amo'. Per salire senza fatica c'è la funicolare (biglietto della metro).",
+   "foto": {
+    "file": "Place du Tertre (47547426482).jpg",
+    "autore": "Armand",
+    "licenza": "CC BY 2.0",
+    "scaricato": "Place du Tertre (47547426482).jpg"
+   }
   },
   {
    "id": "sacre-coeur",
@@ -1018,7 +1287,13 @@
    "metro": "Anvers (2) + funicolare / Abbesses (12)",
    "consiglio": "Sulla scalinata e intorno state attenti a borseggiatori e venditori di braccialetti insistenti.",
    "sito": "https://www.sacre-coeur-montmartre.com/",
-   "fonte": "https://www.offi.fr/a-travers-paris/sacre-coeur-3103.html"
+   "fonte": "https://www.offi.fr/a-travers-paris/sacre-coeur-3103.html",
+   "foto": {
+    "file": "Sacré Coeur Façade 1.jpg",
+    "autore": "Arthur Weidmann",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "Sacré Coeur Façade 1.jpg"
+   }
   },
   {
    "id": "catacombes",
@@ -1038,7 +1313,13 @@
    "metro": "Denfert-Rochereau (4, 6; RER B)",
    "consiglio": "Prenotazione online fortemente consigliata: i posti sono limitati. Ci sono molti gradini da scendere e salire e fa fresco: non adatto a chi soffre di claustrofobia.",
    "sito": "https://www.catacombes.paris.fr/",
-   "fonte": "https://www.catacombes.paris.fr/"
+   "fonte": "https://www.catacombes.paris.fr/",
+   "foto": {
+    "file": "Catacumbas, París, Francia, 2022-11-01, DD 111-113 HDR.jpg",
+    "autore": "Diego Delso",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "Catacumbas, París, Francia, 2022-11-01, DD 111-113 HDR.jpg"
+   }
   },
   {
    "id": "tour-montparnasse",
@@ -1064,7 +1345,13 @@
    "durata": 0,
    "metro": "Montparnasse–Bienvenüe (4, 6, 12, 13)",
    "consiglio": "Per un panorama gratuito c'è la terrazza delle Galeries Lafayette; a pagamento l'Arco di Trionfo.",
-   "fonte": "https://pro.visitparisregion.com/en/travel-trade-leisure-business-promotions/travel-trade-news/paris-tourist-site-closures-to-anticipate-in-2027"
+   "fonte": "https://pro.visitparisregion.com/en/travel-trade-leisure-business-promotions/travel-trade-news/paris-tourist-site-closures-to-anticipate-in-2027",
+   "foto": {
+    "file": "Tour Montparnasse 20250513.jpg",
+    "autore": "Holomanga",
+    "licenza": "CC0",
+    "scaricato": "Tour Montparnasse 20250513.jpg"
+   }
   },
   {
    "id": "atelier-des-lumieres",
@@ -1082,7 +1369,13 @@
    "durata": 75,
    "metro": "Saint-Maur (3) / Voltaire (9)",
    "sito": "https://www.atelier-lumieres.com/",
-   "fonte": "https://www.sortiraparis.com/en/what-to-visit-in-paris/exhibit-museum/articles/352966-jules-verne-the-writer-s-fantastical-worlds-come-to-life-at-the-atelier-des-lumieres"
+   "fonte": "https://www.sortiraparis.com/en/what-to-visit-in-paris/exhibit-museum/articles/352966-jules-verne-the-writer-s-fantastical-worlds-come-to-life-at-the-atelier-des-lumieres",
+   "foto": {
+    "file": "Atelier des Lumières Klimt.jpg",
+    "autore": "Caroline Léna Becker",
+    "licenza": "CC BY 3.0",
+    "scaricato": "Atelier des Lumières Klimt.jpg"
+   }
   }
  ]
 }

@@ -8,7 +8,7 @@ import android.os.Bundle
 import android.widget.LinearLayout
 import java.util.UUID
 
-/** La scheda di un luogo: avvisi, i giorni del viaggio in cui è chiuso, orari, prezzo, metro, consiglio, azioni. */
+/** La scheda di un luogo: la foto, avvisi, i giorni del viaggio in cui è chiuso, orari, prezzo, metro, consiglio, azioni. */
 class PlaceActivity : Activity() {
 
     companion object {
@@ -77,6 +77,9 @@ class PlaceActivity : Activity() {
         chip("Nel programma") { addToPlan(trip, place) }
         chip("Portami lì") { Navigate.walk(this, place.lat, place.lon, place.name) }
         (actions.parent as? android.view.View)?.let { (it.layoutParams as? LinearLayout.LayoutParams)?.topMargin = ui.dp(14) }
+
+        // la foto, per farsi un'idea (se manca e c'è rete la scarica e ridisegna la scheda)
+        if (!place.mine) Photos.show(this, ui, body, trip.guideId, place) { render() }
 
         if (place.warning.isNotEmpty()) {
             val card = ui.card(body, "Attenzione")

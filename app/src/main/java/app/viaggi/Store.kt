@@ -7,8 +7,8 @@ import java.io.File
 import java.time.LocalDate
 
 /**
- * Quello che sta sul telefono: le guide scaricate (guide/<id>/guida.json), le mappe (mappe/<id>.pmtiles) e i viaggi
- * (viaggi.json). Tutto nella memoria privata dell'app.
+ * Quello che sta sul telefono: le guide scaricate (guide/<id>/guida.json) con le foto dei luoghi (guide/<id>/foto/),
+ * le mappe (mappe/<id>.pmtiles) e i viaggi (viaggi.json). Tutto nella memoria privata dell'app.
  */
 class Store private constructor(private val context: Context) {
 
@@ -53,6 +53,23 @@ class Store private constructor(private val context: Context) {
         temp.renameTo(file)
         guides[guide.id] = guide
         return guide
+    }
+
+    /**
+     * La foto di un luogo sul telefono (null se la guida non ne ha). Nel nome c'è anche il file di Commons: se una guida
+     * nuova cambia la foto, quella vecchia non vale più e si riscarica.
+     */
+    fun photoFile(guideId: String, place: Place): File? = place.photo?.let {
+        File(dir, "guide/$guideId/foto/${place.id}-${Integer.toHexString(it.file.hashCode())}.jpg")
+    }
+
+    /** I luoghi della guida con la foto non ancora sul telefono. */
+    fun missingPhotos(guide: Guide): List<Place> = guide.places.filter { p -> photoFile(guide.id, p)?.let { it.length() == 0L } == true }
+
+    /** Via le foto che la guida non usa più (luoghi tolti, foto cambiate, scaricamenti interrotti). */
+    fun cleanPhotos(guide: Guide) {
+        val keep = guide.places.mapNotNull { photoFile(guide.id, it)?.name }.toSet()
+        File(dir, "guide/${guide.id}/foto").listFiles()?.filter { it.name !in keep }?.forEach { it.delete() }
     }
 
     fun deleteMap(id: String) {
