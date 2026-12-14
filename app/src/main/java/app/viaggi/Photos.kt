@@ -7,6 +7,9 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.util.LruCache
 import android.view.Gravity
 import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
@@ -50,6 +53,28 @@ object Photos {
         }
         store.cleanPhotos(guide)
         return failed.get()
+    }
+
+    /** Le foto piccole degli elenchi già pronte, fino a 8 MB. */
+    private val thumbs = object : LruCache<String, Bitmap>(8 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: Bitmap) = value.byteCount
+    }
+    private val loader = Executors.newSingleThreadExecutor()
+    private val main = Handler(Looper.getMainLooper())
+
+    /** La foto piccola (circa [px] pixel) in [view], preparata fuori dal thread principale. */
+    fun thumb(view: ImageView, file: File, px: Int) {
+        val key = file.path
+        view.tag = key
+        thumbs.get(key)?.let {
+            view.setImageBitmap(it)
+            return
+        }
+        loader.execute {
+            val bitmap = load(file, px) ?: return@execute
+            thumbs.put(key, bitmap)
+            main.post { if (view.tag == key) view.setImageBitmap(bitmap) }
+        }
     }
 
     /** La foto ridotta a circa [width] pixel di larghezza (per non tenere in memoria più del necessario). */

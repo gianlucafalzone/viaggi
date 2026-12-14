@@ -78,6 +78,11 @@
         <activity
             android:name=".PlaceActivity"
             android:exported="false" />
+        <!-- aggiungere una tappa al programma: un luogo (con la foto) o una nota -->
+        <activity
+            android:name=".PlanAddActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity
             android:name=".PlanActivity"
             android:exported="false" />

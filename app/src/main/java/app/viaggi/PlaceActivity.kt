@@ -189,20 +189,17 @@ class PlaceActivity : Activity() {
 
 /** Piccoli pezzi del programma usati da più schermate. */
 object Plan {
-    /** Chiede l'ora (facoltativa): [done] riceve «09:30» o «» per nessuna. */
+    /**
+     * Chiede l'ora con l'orologio, che ha anche «Senza ora»: [done] riceve «09:30» o «» per nessuna (con «Annulla» non
+     * lo chiama).
+     */
     fun askTime(activity: Activity, current: String, done: (String) -> Unit) {
-        AlertDialog.Builder(activity)
-            .setTitle("A che ora?")
-            .setItems(arrayOf("Nessuna ora", "Scegli l'ora…")) { _, which ->
-                if (which == 0) {
-                    done("")
-                } else {
-                    val h = current.substringBefore(':').toIntOrNull() ?: 10
-                    val m = current.substringAfter(':', "").toIntOrNull() ?: 0
-                    android.app.TimePickerDialog(activity, { _, hour, minute ->
-                        done(String.format("%02d:%02d", hour, minute))
-                    }, h, m, true).show()
-                }
-            }
-            .show()
-    }}
+        val h = current.substringBefore(':').toIntOrNull() ?: 10
+        val m = current.substringAfter(':', "").toIntOrNull() ?: 0
+        val dialog = android.app.TimePickerDialog(activity, { _, hour, minute ->
+            done(String.format(java.util.Locale.ROOT, "%02d:%02d", hour, minute))
+        }, h, m, true)
+        dialog.setButton(android.content.DialogInterface.BUTTON_NEUTRAL, "Senza ora") { _, _ -> done("") }
+        dialog.show()
+    }
+}

@@ -4,9 +4,9 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.os.Bundle
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import java.time.LocalDate
-import java.util.UUID
 
 /**
  * Il programma: un riquadro per giorno con le tappe (luoghi della guida o note libere, con l'ora se c'è).
@@ -64,71 +64,35 @@ class PlanActivity : Activity() {
                 ui.touchable(row, 12)
                 row.setOnClickListener { itemMenu(trip, item, place, items) }
             }
-            val add = ui.text("+ Aggiungi", 15f, ui.color(R.color.accent_text), bold = true).apply {
-                setPadding(ui.dp(4), ui.dp(10), ui.dp(4), ui.dp(8))
-                setOnClickListener { add(trip, day) }
-            }
-            card.addView(add, ui.lp(ui.wrap))
+            val add = ui.row().apply { setPadding(ui.dp(4), ui.dp(8), ui.dp(12), ui.dp(8)) }
+            add.addView(ImageView(this).apply {
+                setImageResource(R.drawable.ic_add)
+                imageTintList = android.content.res.ColorStateList.valueOf(ui.color(R.color.accent_text))
+            }, LinearLayout.LayoutParams(ui.dp(20), ui.dp(20)).apply { rightMargin = ui.dp(8) })
+            add.addView(ui.text("Aggiungi", 15f, ui.color(R.color.accent_text), bold = true))
+            ui.touchable(add, 12)
+            add.setOnClickListener { PlanAddActivity.open(this, day) }
+            card.addView(add, ui.lp(ui.wrap, top = if (items.isEmpty()) 0 else 4))
         }
         body.addView(ui.text("Il programma passa agli altri col QR del viaggio (home › menu › Passa il viaggio).",
             12.5f, ui.color(R.color.muted)), ui.lp(top = 4).apply { leftMargin = ui.dp(4) })
     }
 
-    private fun add(trip: Trip, day: LocalDate) {
-        AlertDialog.Builder(this)
-            .setTitle(Dates.title(day))
-            .setItems(arrayOf("Un luogo della guida", "Una nota (pranzo, check-in, volo…)")) { _, which ->
-                if (which == 0) choosePlace(trip, day) else writeNote(trip, day, null)
-            }
-            .show()
-    }
-
-    private fun choosePlace(trip: Trip, day: LocalDate) {
-        val places = store.places(trip).sortedWith(compareBy({ -trip.starsOf(it.id) }, { it.name }))
-        if (places.isEmpty()) {
-            android.widget.Toast.makeText(this, "La guida non è ancora sul telefono.", android.widget.Toast.LENGTH_SHORT).show()
-            return
-        }
-        val labels = places.map { p ->
-            (if (trip.starsOf(p.id) > 0) "★".repeat(trip.starsOf(p.id)) + " " else "") + p.name +
-                (if (p.shut) " (chiuso per lavori)" else if (p.closedOn(day)) " (chiuso questo giorno)" else "")
-        }
-        AlertDialog.Builder(this)
-            .setTitle("Quale luogo?")
-            .setItems(labels.toTypedArray()) { _, i ->
-                Plan.askTime(this, "") { time ->
-                    val fresh = store.trip(trip.id) ?: trip
-                    store.save(fresh.copy(plan = fresh.plan + PlanItem(UUID.randomUUID().toString(), day, time, places[i].id)))
-                    render()
-                }
-            }
-            .show()
-    }
-
-    private fun writeNote(trip: Trip, day: LocalDate, item: PlanItem?) {
+    /** Cambiare il testo di una nota del programma (le nuove si aggiungono da [PlanAddActivity]). */
+    private fun writeNote(trip: Trip, item: PlanItem) {
         val edit = EditText(this).apply {
-            setText(item?.text ?: "")
+            setText(item.text)
             hint = "Es. Pranzo da Chez Janou"
         }
         val box = ui.column().apply { setPadding(ui.dp(20), ui.dp(4), ui.dp(20), 0) }
         box.addView(edit, ui.lp())
         AlertDialog.Builder(this)
-            .setTitle(if (item == null) "Nota" else "Cambia la nota")
+            .setTitle("Cambia la nota")
             .setView(box)
             .setPositiveButton("OK") { _, _ ->
                 val text = edit.text.toString().trim()
                 if (text.isEmpty()) return@setPositiveButton
-                val fresh = store.trip(trip.id) ?: trip
-                if (item == null) {
-                    Plan.askTime(this, "") { time ->
-                        val again = store.trip(trip.id) ?: fresh
-                        store.save(again.copy(plan = again.plan + PlanItem(UUID.randomUUID().toString(), day, time, "", text)))
-                        render()
-                    }
-                } else {
-                    store.save(fresh.copy(plan = fresh.plan.map { if (it.id == item.id) it.copy(text = text) else it }))
-                    render()
-                }
+                update(trip) { list -> list.map { if (it.id == item.id) it.copy(text = text) else it } }
             }
             .setNegativeButton("Annulla", null)
             .show()
@@ -142,7 +106,7 @@ class PlanActivity : Activity() {
             Plan.askTime(this, item.time) { time -> update(trip) { list -> list.map { if (it.id == item.id) it.copy(time = time) else it } } }
         }
         options += (if (place == null) "Cambia la nota" else if (item.text.isEmpty()) "Aggiungi una nota" else "Cambia la nota") to {
-            if (place == null) writeNote(trip, item.day, item) else noteOnPlace(trip, item)
+            if (place == null) writeNote(trip, item) else noteOnPlace(trip, item)
         }
         val index = sameDay.indexOf(item)
         if (index > 0 && item.time.isEmpty() && sameDay[index - 1].time.isEmpty()) {
