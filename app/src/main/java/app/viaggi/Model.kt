@@ -367,6 +367,41 @@ object Share {
     /** È un invito ([invite]) e non il viaggio intero. */
     fun isInvite(text: String): Boolean = json(text)?.optBoolean("invito") == true
 
+    /** È un programma da unire al viaggio che c'è già ([integrate]), non un viaggio che lo sostituisce. */
+    fun isAddition(text: String): Boolean = json(text)?.optBoolean("integra") == true
+
+    /**
+     * Unisce [addition] a [existing] senza togliere niente: le tappe nuove si aggiungono; un luogo già in programma
+     * quel giorno resta uno solo (prende l'ora e la nota se gli mancano); alloggio, voli e date si riempiono solo se
+     * vuoti. Riceverlo due volte non fa doppioni.
+     */
+    fun integrate(addition: Trip, existing: Trip): Trip {
+        val plan = existing.plan.toMutableList()
+        addition.plan.forEach { item ->
+            if (plan.any { it.id == item.id }) return@forEach
+            val same = plan.indexOfFirst {
+                it.day == item.day && it.placeId == item.placeId && (item.placeId.isNotEmpty() || it.text.equals(item.text, ignoreCase = true))
+            }
+            if (same < 0) plan += item
+            else plan[same] = plan[same].let { it.copy(time = it.time.ifEmpty { item.time }, text = it.text.ifEmpty { item.text }) }
+        }
+        val known = existing.custom.map { it.id }.toSet()
+        return existing.copy(
+            start = existing.start ?: addition.start,
+            end = existing.end ?: addition.end,
+            stay = if (existing.stay.address.isEmpty() && !existing.stay.located) addition.stay else existing.stay,
+            travel = existing.travel.ifEmpty { addition.travel },
+            notes = when {
+                addition.notes.isEmpty() || existing.notes.contains(addition.notes) -> existing.notes
+                existing.notes.isEmpty() -> addition.notes
+                else -> existing.notes + "\n\n" + addition.notes
+            },
+            plan = plan,
+            custom = existing.custom + addition.custom.filter { it.id !in known },
+            stars = addition.stars + existing.stars,
+        )
+    }
+
     private fun pack(json: JSONObject): String {
         val bytes = json.toString().toByteArray(Charsets.UTF_8)
         val deflater = Deflater(Deflater.BEST_COMPRESSION)

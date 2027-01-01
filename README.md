@@ -21,6 +21,7 @@ giorno, «Torna a casa» con la freccia, frasi e numeri utili. Un'app sola per t
 - **Utili**: voli e note del viaggio, numeri di emergenza (si chiamano col tocco), frasi divise per situazione (al
   caffè, in metro, in farmacia…) che il telefono legge ad alta voce, consigli pratici, meteo dei giorni del viaggio (Open-Meteo, tenuto per quando non c'è rete).
 - **Il viaggio da un telefono all'altro col QR** (o per messaggio), senza account e senza internet.
+  Un codice con `"integra": true` non sostituisce il viaggio: unisce le sue tappe a quelle che ci sono già.
 - **Scambio automatico** (facoltativo): con una piccola «cassetta» sul proprio NAS ([server/](server/)) i telefoni
   si passano da soli le modifiche quando c'è rete. Il viaggio ci arriva cifrato con una chiave che sta solo nel QR;
   le modifiche diverse fatte da due telefoni si uniscono.

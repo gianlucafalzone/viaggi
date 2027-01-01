@@ -2,7 +2,7 @@
  "id": "parigi",
  "nome": "Parigi",
  "paese": "Francia",
- "versione": 6,
+ "versione": 7,
  "verificata": "gennaio 2027",
  "lingua": "fr-FR",
  "nome_lingua": "Francese",
@@ -671,7 +671,7 @@
  "info": [
   {
    "titolo": "Aeroporto Charles de Gaulle ↔ centro",
-   "testo": "Il treno RER B va dall'aeroporto (stazione «Aéroport CDG 2 TGV» per i terminal 2, «CDG 1» per il terminal 1) a Gare du Nord, Châtelet–Les Halles e Saint-Michel–Notre-Dame, in circa 35–40 minuti, ogni 6–15 minuti. Serve il biglietto «Paris Région ↔ Aéroports»: 14 € a persona a viaggio (prezzo 2026); quello normale della metro non vale. Al ritorno lasciate un'ora di margine: la RER B ha spesso ritardi."
+   "testo": "Il treno RER B va dall'aeroporto (stazione «Aéroport CDG 2 TGV» per i terminal 2, «CDG 1» per il terminal 1) a Gare du Nord, Châtelet–Les Halles e Saint-Michel–Notre-Dame, in circa 35–40 minuti, ogni 6–15 minuti. Serve il biglietto «Paris Région ↔ Aéroports»: 14,90 € a persona a viaggio (dal 1° gennaio 2027); quello normale della metro non vale. Al ritorno lasciate un'ora di margine: la RER B ha spesso ritardi. In alternativa c'è il taxi a tariffa fissa per auto: 56 € per la riva destra, 65 € per la riva sinistra (prezzi 2026)."
   },
   {
    "titolo": "Lavori sulla RER B",
@@ -680,6 +680,10 @@
   {
    "titolo": "Biglietti di metro e bus",
    "testo": "Un biglietto metro-bus-RER dentro la regione costa 2,55 € (prezzo 2026; dal 1° gennaio può aumentare un po'). I biglietti di carta non si vendono quasi più: si comprano nell'app IDF Mobilités o Bonjour RATP (sui telefoni con NFC il biglietto sta nel telefono) oppure si caricano sulla tessera Navigo Easy (2 €, alle biglietterie). Tenete il biglietto fino all'uscita: i controllori multano."
+  },
+  {
+   "titolo": "Dove lasciare i bagagli",
+   "testo": "Prima del check-in e dopo il check-out si possono lasciare le valigie in un deposito (Nannybag, LuggageHero e simili): negozi convenzionati, da prenotare online, circa 5–6 € a bagaglio al giorno. Controllate l'orario di chiusura del punto scelto: di solito non sono aperti la notte."
   },
   {
    "titolo": "Epifania: la galette des rois",
@@ -1054,7 +1058,7 @@
    "prenotare": false,
    "durata": 30,
    "metro": "Saint-Paul (1)",
-   "consiglio": "La fila davanti scorre veloce. Sabato 9 è chiuso (shabbat) e venerdì chiude presto: meglio mercoledì o giovedì.",
+   "consiglio": "La fila davanti scorre veloce. Il sabato è chiuso (shabbat) e il venerdì chiude presto: meglio dalla domenica al giovedì.",
    "fonte": "https://parisjetaime.com/restaurant/l-as-du-fallafel-p455",
    "foto": {
     "file": "L'As du Fallafel, Jewish Quarter, Paris 2015.jpg",
@@ -1062,6 +1066,48 @@
     "licenza": "CC BY 2.0",
     "scaricato": "L'As du Fallafel, Jewish Quarter, Paris 2015.jpg"
    }
+  },
+  {
+   "id": "alsacien-marais",
+   "nome": "L'Alsacien Marais",
+   "categoria": "cibo",
+   "lat": 48.85832,
+   "lon": 2.35055,
+   "zona": "Marais / Châtelet",
+   "descrizione": "Taverna alsaziana al 6 di rue Saint-Bon, famosa per la flammekueche: una sfoglia sottile e croccante con panna, cipolla e pancetta, da dividere al centro del tavolo.",
+   "orari": "Lun–ven 12:00–15:00 e 17:30–23:30; sab–dom 12:00–23:30",
+   "chiuso": [],
+   "prezzo": "Flammekueche circa 13 €; menù di pranzo circa 15 € (indicativi)",
+   "prenotare": false,
+   "durata": 90,
+   "metro": "Hôtel de Ville (1, 11), Châtelet",
+   "consiglio": "Ordinatene di gusti diversi e fate a metà; chiudete con quella dolce alle mele. La sera conviene prenotare: 01 42 77 64 22.",
+   "fonte": "https://parisjetaime.com/restaurant/l-alsacien-p850",
+   "foto": {
+    "file": "Tarte flambée alsacienne 514471722.jpg",
+    "didascalia": "Una flammekueche (foto di esempio, non del ristorante).",
+    "autore": "Lulu Durand",
+    "licenza": "CC BY 2.0",
+    "scaricato": "Tarte flambée alsacienne 514471722.jpg"
+   }
+  },
+  {
+   "id": "homer-lobster",
+   "nome": "Homer Lobster",
+   "categoria": "cibo",
+   "lat": 48.86072,
+   "lon": 2.35467,
+   "zona": "Marais / Beaubourg",
+   "descrizione": "Panini con l'astice (lobster roll) in rue Rambuteau: pane brioche caldo e astice condito, da mangiare al volo. Buono per un pranzo leggero, ma non economico.",
+   "orari": "Da verificare sul sito",
+   "chiuso": [],
+   "prezzo": "Da verificare; più caro di un normale panino",
+   "prenotare": false,
+   "durata": 40,
+   "metro": "Rambuteau (11)",
+   "consiglio": "Se volete spendere meno, L'As du Fallafel è a pochi minuti.",
+   "sito": "https://www.homerlobster.com/",
+   "fonte": "https://www.homerlobster.com/"
   },
   {
    "id": "enfants-rouges",
@@ -1582,6 +1628,55 @@
    }
   },
   {
+   "id": "rue-mouffetard",
+   "nome": "Rue Mouffetard",
+   "categoria": "quartiere",
+   "lat": 48.84251,
+   "lon": 2.34966,
+   "zona": "Quartiere Latino",
+   "descrizione": "Una delle vie più antiche di Parigi, in discesa dietro il Pantheon: botteghe di formaggio, vino e dolci, bistrot e creperie, e in fondo un piccolo mercato.",
+   "orari": "Sempre accessibile; botteghe in genere chiuse il lunedì",
+   "chiuso": [],
+   "prezzo": "Gratis",
+   "prenotare": false,
+   "durata": 45,
+   "metro": "Place Monge (7), Censier–Daubenton (7)",
+   "consiglio": "Partite dall'alto, da Place de la Contrescarpe, e scendete: la mattina le bancarelle sono più vive.",
+   "fonte": "https://fr.wikipedia.org/wiki/Rue_Mouffetard",
+   "foto": {
+    "file": "Rue Mouffetard.JPG",
+    "autore": "LPLT",
+    "licenza": "CC BY-SA 3.0",
+    "scaricato": "Rue Mouffetard.JPG"
+   }
+  },
+  {
+   "id": "grande-mosquee",
+   "nome": "Grande Moschea di Parigi",
+   "categoria": "monumento",
+   "lat": 48.84206,
+   "lon": 2.35512,
+   "zona": "Quartiere Latino / Jardin des Plantes",
+   "descrizione": "Una moschea del 1926 in stile ispano-moresco, con giardini, cortili di mosaici e un minareto di 33 metri. Accanto c'è una sala da tè con dolci orientali e tè alla menta.",
+   "orari": "Visite sab–gio circa 9:00–18:00 (alcune fonti: pausa 12:00–14:00); chiusa ai visitatori il venerdì. Sala da tè aperta tutto il giorno",
+   "chiuso": [
+    5
+   ],
+   "avviso": "Spalle e gambe coperte; chiusa anche nelle feste musulmane.",
+   "prezzo": "Circa 3–5 €; tè alla menta circa 2 € (indicativi)",
+   "prenotare": false,
+   "durata": 75,
+   "metro": "Place Monge (7), Censier–Daubenton (7)",
+   "consiglio": "La sala da tè ha un ingresso a parte, da rue Geoffroy-Saint-Hilaire, e si può visitare anche da sola.",
+   "fonte": "https://parisjetaime.com/culture/grande-mosquee-de-paris-p3522",
+   "foto": {
+    "file": "Grande Mosquée de Paris.JPG",
+    "autore": "LPLT",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "Grande Mosquée de Paris.JPG"
+   }
+  },
+  {
    "id": "giardino-lussemburgo",
    "nome": "Giardino del Lussemburgo",
    "categoria": "parco",
@@ -1767,6 +1862,33 @@
     "autore": "SoWhat",
     "licenza": "CC BY-SA 2.0",
     "scaricato": "Avenue des Champs-Élysées, Paris 3 October 2010.jpg"
+   }
+  },
+  {
+   "id": "grand-palais",
+   "nome": "Grand Palais – mostra «Cézanne et nous»",
+   "categoria": "museo",
+   "lat": 48.86615,
+   "lon": 2.31227,
+   "zona": "Champs-Élysées",
+   "descrizione": "Il grande palazzo di vetro e ferro dell'Esposizione del 1900. Fino al 17 gennaio 2027 ospita «Cézanne et nous»: le opere di Cézanne accanto a quelle degli artisti che ha ispirato.",
+   "orari": "Mostra: mar–dom 10:00–19:30, venerdì fino alle 22:00; chiuso lunedì",
+   "chiuso": [
+    1
+   ],
+   "avviso": "Si entra solo con la prenotazione di un orario. Ingresso della mostra da square Jean Perrin.",
+   "prezzo": "19 €, ridotto 16 €; gratis sotto i 18 anni",
+   "prenotare": true,
+   "durata": 105,
+   "metro": "Champs-Élysées–Clemenceau (1, 13), Franklin D. Roosevelt (1, 9)",
+   "consiglio": "Dalle Tuileries si arriva a piedi passando per Place de la Concorde. Il venerdì sera c'è l'apertura lunga.",
+   "sito": "https://www.grandpalais.fr/",
+   "fonte": "https://www.paris.fr/evenements/cezanne-et-nous-117943",
+   "foto": {
+    "file": "PanoramiqueGrandPalais Cropped.jpg",
+    "autore": "sanchezn",
+    "licenza": "CC BY-SA 4.0",
+    "scaricato": "PanoramiqueGrandPalais Cropped.jpg"
    }
   },
   {

@@ -313,6 +313,11 @@ object Receive {
         val store = Store.get(activity)
         val existing = store.trip(trip.id)
         if (Share.isInvite(text)) return invite(activity, trip, existing, done)
+        // un programma da unire: va nel viaggio aperto, se è la stessa città e i giorni coincidono
+        val target = store.current()?.takeIf { t ->
+            Share.isAddition(text) && t.guideId == trip.guideId && (t.days.isEmpty() || t.days.any { it in trip.days })
+        }
+        if (target != null) return integrate(activity, trip, target, done)
         val what = "${trip.name.ifEmpty { "Viaggio" }} · ${Dates.range(trip.start, trip.end)}"
         AlertDialog.Builder(activity)
             .setTitle(if (existing != null) "Aggiornare il viaggio?" else "Nuovo viaggio")
@@ -334,6 +339,23 @@ object Receive {
                         .setNegativeButton("Più tardi", null)
                         .show()
                 }
+            }
+            .setNegativeButton("Annulla", null)
+            .show()
+    }
+
+    /** Un programma da unire al viaggio [target]: si aggiunge, non sostituisce niente. */
+    private fun integrate(activity: Activity, addition: Trip, target: Trip, done: () -> Unit) {
+        AlertDialog.Builder(activity)
+            .setTitle("Unire il programma?")
+            .setMessage("${addition.plan.size} tappe da unire a «${target.name.ifEmpty { "Viaggio" }}» · " +
+                "${Dates.range(target.start, target.end)}.\n\nQuello che hai già resta: i luoghi già in programma quel " +
+                "giorno non si ripetono.")
+            .setPositiveButton("Unisci") { _, _ ->
+                val store = Store.get(activity)
+                store.save(Share.integrate(addition, store.trip(target.id) ?: target))
+                done()
+                activity.startActivity(Intent(activity, PlanActivity::class.java))
             }
             .setNegativeButton("Annulla", null)
             .show()

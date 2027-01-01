@@ -97,6 +97,28 @@ class LogicTest {
         assertEquals(6, trip.planOf(LocalDate.of(2027, 1, 6)).size)
     }
 
+    /** Un programma unito al viaggio: niente si perde, niente si ripete, neanche ricevendolo due volte. */
+    @Test
+    fun integratePlan() {
+        val day = LocalDate.of(2030, 5, 1)
+        val mine = Trip(id = "a", guideId = "parigi", start = day, end = day.plusDays(1), stay = Stay("Casa", "1 Rue X"),
+            notes = "mia", stars = mapOf("louvre" to 3),
+            plan = listOf(PlanItem("1", day, "", "louvre"), PlanItem("2", day, "9:00", "", "Volo")))
+        val more = Trip(id = "b", guideId = "parigi", stay = Stay("Altro", "2 Rue Y"), notes = "nuova",
+            stars = mapOf("louvre" to 1, "orsay" to 2),
+            plan = listOf(PlanItem("x", day, "10:00", "louvre", "biglietti presi"), PlanItem("y", day, "9:00", "", "volo"),
+                PlanItem("z", day.plusDays(1), "11:00", "orsay")))
+        val both = Share.integrate(more, mine)
+        assertEquals("a", both.id)
+        assertEquals(listOf("1", "2", "z"), both.plan.map { it.id })
+        assertEquals(PlanItem("1", day, "10:00", "louvre", "biglietti presi"), both.plan[0])
+        assertEquals("1 Rue X", both.stay.address)
+        assertEquals("mia\n\nnuova", both.notes)
+        assertEquals(mapOf("louvre" to 3, "orsay" to 2), both.stars)
+        assertEquals(both, Share.integrate(more, both))
+        assertEquals(false, Share.isAddition(Share.encode(more)))
+    }
+
     /** Il viaggio passa nel QR con le stelle, senza i luoghi visti (restano sul telefono). */
     @Test
     fun shareCode() {
