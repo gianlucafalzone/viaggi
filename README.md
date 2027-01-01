@@ -17,8 +17,8 @@ giorno, «Torna a casa» con la freccia, frasi e numeri utili. Un'app sola per t
   più comuni a un tocco; l'ora si sceglie dall'orologio, o «Senza ora».
 - **Torna a casa**: freccia verso l'alloggio con bussola e GPS, distanza e minuti a piedi, indirizzo grande da
   mostrare al tassista con la frase nella lingua del posto.
-- **Utili**: voli e note del viaggio, numeri di emergenza (si chiamano col tocco), frasi che il telefono legge ad
-  alta voce, consigli pratici, meteo dei giorni del viaggio (Open-Meteo, tenuto per quando non c'è rete).
+- **Utili**: voli e note del viaggio, numeri di emergenza (si chiamano col tocco), frasi divise per situazione (al
+  caffè, in metro, in farmacia…) che il telefono legge ad alta voce, consigli pratici, meteo dei giorni del viaggio (Open-Meteo, tenuto per quando non c'è rete).
 - **Il viaggio da un telefono all'altro col QR** (o per messaggio), senza account e senza internet.
 - **Scambio automatico** (facoltativo): con una piccola «cassetta» sul proprio NAS ([server/](server/)) i telefoni
   si passano da soli le modifiche quando c'è rete. Il viaggio ci arriva cifrato con una chiave che sta solo nel QR;
@@ -39,7 +39,7 @@ giorno, «Torna a casa» con la freccia, frasi e numeri utili. Un'app sola per t
 ## Una guida nuova
 
 1. `guide/<città>/guida.json`: centro, `bbox` (ovest, sud, est, nord), lingua, frase per il tassista, emergenze,
-   frasi, consigli e luoghi (vedi `guide/parigi/guida.json`). `versione` cresce a ogni modifica: l'app propone
+   frasi (ognuna col suo `gruppo`, la situazione), consigli e luoghi (vedi `guide/parigi/guida.json`). `versione` cresce a ogni modifica: l'app propone
    di aggiornare.
 2. Le foto: per ogni luogo `"foto": {"file": "<nome del file su Wikimedia Commons>"}` (facoltativa una
    `"didascalia"`), poi `python tools/foto/foto.py <città>` (serve Pillow: `python -m pip install pillow`). Scarica

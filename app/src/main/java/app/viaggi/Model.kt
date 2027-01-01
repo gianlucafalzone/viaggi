@@ -119,7 +119,8 @@ data class Photo(val file: String, val author: String = "", val license: String 
     }
 }
 
-data class Phrase(val italian: String, val local: String, val say: String)
+/** Una frase da dire; [group] è la situazione (al caffè, in metro…), vuota nelle guide vecchie. */
+data class Phrase(val italian: String, val local: String, val say: String, val group: String = "")
 data class Phone(val name: String, val number: String)
 data class Info(val title: String, val text: String)
 
@@ -164,7 +165,7 @@ data class Guide(
                 language = o.optString("lingua", "fr-FR"),
                 languageName = o.optString("nome_lingua", "Francese"),
                 places = list("luoghi") { Place.parse(it) },
-                phrases = list("frasi") { Phrase(it.optString("it"), it.optString("locale"), it.optString("pronuncia")) },
+                phrases = list("frasi") { Phrase(it.optString("it"), it.optString("locale"), it.optString("pronuncia"), it.optString("gruppo")) },
                 phones = list("emergenze") { Phone(it.optString("nome"), it.optString("numero")) },
                 info = list("info") { Info(it.optString("titolo"), it.optString("testo")) },
                 checked = o.optString("verificata"),

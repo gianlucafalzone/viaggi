@@ -2,9 +2,13 @@ package app.viaggi
 
 import android.app.Activity
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
+import android.view.View
+import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.Toast
 import java.util.Locale
 
@@ -33,7 +37,7 @@ class UsefulActivity : Activity() {
             if (trip.notes.isNotEmpty()) card.addView(ui.text(trip.notes, 15f, ui.color(R.color.muted)).apply {
                 setTextIsSelectable(true)
             }, ui.lp(top = 8))
-            card.addView(android.view.View(this), ui.lp(height = ui.dp(6)))
+            card.addView(View(this), ui.lp(height = ui.dp(6)))
         }
 
         if (guide == null) {
@@ -54,16 +58,31 @@ class UsefulActivity : Activity() {
 
         if (guide.phrases.isNotEmpty()) {
             val card = ui.card(body, "Frasi in ${guide.languageName.lowercase()}")
-            card.addView(ui.text("Tocca una frase: il telefono la legge ad alta voce.", 12.5f, ui.color(R.color.muted)), ui.lp(bottom = 4))
-            guide.phrases.forEachIndexed { i, phrase ->
-                if (i > 0) ui.divider(card)
-                val row = ui.column().apply { setPadding(ui.dp(4), ui.dp(8), ui.dp(4), ui.dp(8)) }
-                row.addView(ui.text(phrase.italian, 13f, ui.color(R.color.muted)))
-                row.addView(ui.text(phrase.local, 17f, bold = true), ui.lp(top = 1))
-                if (phrase.say.isNotEmpty()) row.addView(ui.text(phrase.say, 13.5f, ui.color(R.color.accent_text)), ui.lp(top = 1))
-                ui.touchable(row, 10)
-                row.setOnClickListener { speak(phrase.local, guide.language) }
-                card.addView(row, ui.lp())
+            val groups = guide.phrases.groupBy { it.group }
+            val hint = if (groups.size > 1) "Tocca una situazione per aprirla, poi una frase: il telefono la legge ad alta voce."
+                else "Tocca una frase: il telefono la legge ad alta voce."
+            card.addView(ui.text(hint, 12.5f, ui.color(R.color.muted)), ui.lp(bottom = 4))
+            groups.entries.forEachIndexed { i, (name, phrases) ->
+                if (name.isEmpty()) {
+                    addPhrases(card, phrases, guide.language)
+                    return@forEachIndexed
+                }
+                val list = ui.column().apply { visibility = View.GONE }
+                val arrow = ImageView(this).apply {
+                    setImageResource(R.drawable.ic_chevron)
+                    imageTintList = ColorStateList.valueOf(ui.color(R.color.muted))
+                    layoutParams = LinearLayout.LayoutParams(ui.dp(20), ui.dp(20))
+                    rotation = 90f
+                }
+                // la freccia in giù: chiuso; in su: aperto
+                val trail = ui.row().apply { addView(arrow) }
+                ui.menuRow(card, name, "${phrases.size} frasi", R.drawable.ic_translate, divider = i > 0, trail = trail) {
+                    val open = list.visibility != View.VISIBLE
+                    list.visibility = if (open) View.VISIBLE else View.GONE
+                    arrow.rotation = if (open) -90f else 90f
+                }
+                addPhrases(list, phrases, guide.language)
+                card.addView(list, ui.lp())
             }
         }
 
@@ -77,6 +96,19 @@ class UsefulActivity : Activity() {
         }
 
         tts = TextToSpeech(this) { status -> ttsReady = status == TextToSpeech.SUCCESS }
+    }
+
+    private fun addPhrases(parent: LinearLayout, phrases: List<Phrase>, language: String) {
+        phrases.forEachIndexed { i, phrase ->
+            if (i > 0) ui.divider(parent)
+            val row = ui.column().apply { setPadding(ui.dp(4), ui.dp(8), ui.dp(4), ui.dp(8)) }
+            row.addView(ui.text(phrase.italian, 13f, ui.color(R.color.muted)))
+            row.addView(ui.text(phrase.local, 17f, bold = true), ui.lp(top = 1))
+            if (phrase.say.isNotEmpty()) row.addView(ui.text(phrase.say, 13.5f, ui.color(R.color.accent_text)), ui.lp(top = 1))
+            ui.touchable(row, 10)
+            row.setOnClickListener { speak(phrase.local, language) }
+            parent.addView(row, ui.lp())
+        }
     }
 
     private fun speak(text: String, language: String) {

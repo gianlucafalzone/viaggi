@@ -2,8 +2,8 @@
  "id": "parigi",
  "nome": "Parigi",
  "paese": "Francia",
- "versione": 2,
- "verificata": "dicembre 2026",
+ "versione": 3,
+ "verificata": "gennaio 2027",
  "lingua": "fr-FR",
  "nome_lingua": "Francese",
  "centro": {
@@ -50,104 +50,622 @@
  ],
  "frasi": [
   {
+   "gruppo": "Per cominciare",
    "it": "Buongiorno",
    "locale": "Bonjour",
    "pronuncia": "bon-jùr"
   },
   {
+   "gruppo": "Per cominciare",
    "it": "Buonasera",
    "locale": "Bonsoir",
    "pronuncia": "bon-suàr"
   },
   {
+   "gruppo": "Per cominciare",
+   "it": "Arrivederci",
+   "locale": "Au revoir",
+   "pronuncia": "o re-vuàr"
+  },
+  {
+   "gruppo": "Per cominciare",
    "it": "Grazie",
    "locale": "Merci",
    "pronuncia": "mer-sì"
   },
   {
+   "gruppo": "Per cominciare",
    "it": "Per favore",
    "locale": "S'il vous plaît",
    "pronuncia": "sil vu plè"
   },
   {
+   "gruppo": "Per cominciare",
    "it": "Mi scusi",
    "locale": "Excusez-moi",
    "pronuncia": "ex-chü-sé muà"
   },
   {
+   "gruppo": "Per cominciare",
+   "it": "Sì / No",
+   "locale": "Oui / Non",
+   "pronuncia": "uì / non"
+  },
+  {
+   "gruppo": "Per cominciare",
+   "it": "Grazie mille",
+   "locale": "Merci beaucoup",
+   "pronuncia": "mer-sì bo-cù"
+  },
+  {
+   "gruppo": "Per cominciare",
+   "it": "Prego (di niente)",
+   "locale": "Je vous en prie",
+   "pronuncia": "je vu-san prì"
+  },
+  {
+   "gruppo": "Per cominciare",
+   "it": "Mi dispiace",
+   "locale": "Je suis désolé",
+   "pronuncia": "je süì de-so-lé"
+  },
+  {
+   "gruppo": "Per cominciare",
+   "it": "Va bene, d'accordo",
+   "locale": "D'accord",
+   "pronuncia": "da-còr"
+  },
+  {
+   "gruppo": "Per cominciare",
+   "it": "Buona giornata!",
+   "locale": "Bonne journée !",
+   "pronuncia": "bon jur-né!"
+  },
+  {
+   "gruppo": "Per cominciare",
+   "it": "Siamo italiani",
+   "locale": "Nous sommes italiens",
+   "pronuncia": "nu som-z ita-liàn"
+  },
+  {
+   "gruppo": "Capirsi",
    "it": "Parla inglese? / italiano?",
    "locale": "Vous parlez anglais ? / italien ?",
    "pronuncia": "vu parlé anglè? / italiàn?"
   },
   {
+   "gruppo": "Capirsi",
    "it": "Non capisco",
    "locale": "Je ne comprends pas",
    "pronuncia": "je ne com-pràn pà"
   },
   {
-   "it": "Quanto costa?",
-   "locale": "Combien ça coûte ?",
-   "pronuncia": "com-biàn sa cùt?"
+   "gruppo": "Capirsi",
+   "it": "Non parlo bene francese",
+   "locale": "Je ne parle pas bien français",
+   "pronuncia": "je ne parl pa biàn fran-sé"
   },
   {
-   "it": "Posso pagare con la carta?",
-   "locale": "Je peux payer par carte ?",
-   "pronuncia": "je pö pe-ié par cart?"
+   "gruppo": "Capirsi",
+   "it": "Può parlare più piano?",
+   "locale": "Pouvez-vous parler plus lentement ?",
+   "pronuncia": "pu-vé vu par-lé plü lan-te-màn?"
   },
   {
+   "gruppo": "Capirsi",
+   "it": "Può ripetere?",
+   "locale": "Pouvez-vous répéter ?",
+   "pronuncia": "pu-vé vu re-pe-té?"
+  },
+  {
+   "gruppo": "Capirsi",
+   "it": "Può scriverlo?",
+   "locale": "Pouvez-vous l'écrire ?",
+   "pronuncia": "pu-vé vu le-crìr?"
+  },
+  {
+   "gruppo": "Capirsi",
+   "it": "Come si dice in francese?",
+   "locale": "Comment dit-on en français ?",
+   "pronuncia": "com-màn di-tòn an fran-sé?"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "Vorremmo fare colazione",
+   "locale": "Nous voudrions prendre le petit-déjeuner",
+   "pronuncia": "nu vu-dri-òn prandr le pti de-jö-né"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "Avete una formula colazione?",
+   "locale": "Vous avez une formule petit-déjeuner ?",
+   "pronuncia": "vu-za-vé ün for-mül pti de-jö-né?"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "Cosa comprende la formula?",
+   "locale": "Qu'est-ce qui est compris dans la formule ?",
+   "pronuncia": "chès chi è com-prì dan la for-mül?"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "Un caffè espresso",
+   "locale": "Un café, s'il vous plaît",
+   "pronuncia": "ön ca-fé, sil vu plé"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "Un caffè macchiato",
+   "locale": "Une noisette, s'il vous plaît",
+   "pronuncia": "ün nua-sèt, sil vu plé"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "Un caffè lungo",
+   "locale": "Un café allongé, s'il vous plaît",
+   "pronuncia": "ön ca-fé a-lon-jé, sil vu plé"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "Un cappuccino / un caffellatte",
+   "locale": "Un cappuccino / un café crème",
+   "pronuncia": "ön ca-pu-ci-nò / ön ca-fé crèm"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "Una cioccolata calda",
+   "locale": "Un chocolat chaud, s'il vous plaît",
+   "pronuncia": "ön sho-co-là shó, sil vu plé"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "Un tè / una tisana",
+   "locale": "Un thé / une tisane",
+   "pronuncia": "ön té / ün ti-sàn"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "Una spremuta d'arancia",
+   "locale": "Une orange pressée",
+   "pronuncia": "ün o-ràngi pre-sé"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "Tre croissant al burro, per favore",
+   "locale": "Trois croissants au beurre, s'il vous plaît",
+   "pronuncia": "truà crua-sàn o bör, sil vu plé"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "Un pain au chocolat",
+   "locale": "Un pain au chocolat, s'il vous plaît",
+   "pronuncia": "ön pan o sho-co-là, sil vu plé"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "Pane, burro e marmellata",
+   "locale": "Une tartine beurre-confiture",
+   "pronuncia": "ün tar-tìn bör con-fi-tür"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "Una baguette ben cotta",
+   "locale": "Une baguette bien cuite, s'il vous plaît",
+   "pronuncia": "ün ba-ghèt biàn cüìt, sil vu plé"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "È senza glutine / senza lattosio?",
+   "locale": "C'est sans gluten / sans lactose ?",
+   "pronuncia": "sè san glü-tèn / san lac-tós?"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "Da mangiare qui",
+   "locale": "Sur place",
+   "pronuncia": "sür plas"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "Da portare via",
+   "locale": "À emporter",
+   "pronuncia": "a am-por-té"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "Quanto costa al banco?",
+   "locale": "C'est combien au comptoir ?",
+   "pronuncia": "sè com-biàn o con-tuàr?"
+  },
+  {
+   "gruppo": "Colazione: al caffè e in panetteria",
+   "it": "È tutto, grazie",
+   "locale": "C'est tout, merci",
+   "pronuncia": "sè tu, mer-sì"
+  },
+  {
+   "gruppo": "Al ristorante",
    "it": "Un tavolo per tre, per favore",
    "locale": "Une table pour trois, s'il vous plaît",
    "pronuncia": "ün tabl pur truà, sil vu plè"
   },
   {
+   "gruppo": "Al ristorante",
+   "it": "Ho una prenotazione a nome…",
+   "locale": "J'ai une réservation au nom de…",
+   "pronuncia": "je ün re-ser-va-siòn o non de…"
+  },
+  {
+   "gruppo": "Al ristorante",
+   "it": "Possiamo sederci dentro?",
+   "locale": "On peut s'asseoir à l'intérieur ?",
+   "pronuncia": "on pö sa-suàr a lan-te-riör?"
+  },
+  {
+   "gruppo": "Al ristorante",
+   "it": "Il menù, per favore",
+   "locale": "La carte, s'il vous plaît",
+   "pronuncia": "la cart, sil vu plé"
+  },
+  {
+   "gruppo": "Al ristorante",
+   "it": "Qual è il piatto del giorno?",
+   "locale": "Quel est le plat du jour ?",
+   "pronuncia": "chèl è le pla dü jur?"
+  },
+  {
+   "gruppo": "Al ristorante",
+   "it": "Cosa ci consiglia?",
+   "locale": "Qu'est-ce que vous nous conseillez ?",
+   "pronuncia": "chès che vu nu con-se-ié?"
+  },
+  {
+   "gruppo": "Al ristorante",
+   "it": "Prendo questo",
+   "locale": "Je vais prendre ça",
+   "pronuncia": "je vé prandr sa"
+  },
+  {
+   "gruppo": "Al ristorante",
+   "it": "Ben cotta / media / al sangue",
+   "locale": "Bien cuit / à point / saignant",
+   "pronuncia": "biàn cüì / a puàn / se-gnàn"
+  },
+  {
+   "gruppo": "Al ristorante",
+   "it": "Senza carne",
+   "locale": "Sans viande",
+   "pronuncia": "san viànd"
+  },
+  {
+   "gruppo": "Al ristorante",
+   "it": "Ancora un po' di pane, per favore",
+   "locale": "Encore un peu de pain, s'il vous plaît",
+   "pronuncia": "an-còr ön pö de pan, sil vu plé"
+  },
+  {
+   "gruppo": "Al ristorante",
+   "it": "Un bicchiere di vino rosso / bianco",
+   "locale": "Un verre de vin rouge / blanc",
+   "pronuncia": "ön ver de van ruj / blan"
+  },
+  {
+   "gruppo": "Al ristorante",
+   "it": "Era buonissimo",
+   "locale": "C'était délicieux",
+   "pronuncia": "se-té de-li-siö"
+  },
+  {
+   "gruppo": "Al ristorante",
    "it": "Una caraffa d'acqua (gratis)",
    "locale": "Une carafe d'eau, s'il vous plaît",
    "pronuncia": "ün caràf dò, sil vu plè"
   },
   {
-   "it": "Il conto, per favore",
-   "locale": "L'addition, s'il vous plaît",
-   "pronuncia": "la-di-siòn, sil vu plè"
-  },
-  {
-   "it": "Dov'è il bagno?",
-   "locale": "Où sont les toilettes ?",
-   "pronuncia": "u son le tua-lèt?"
-  },
-  {
-   "it": "Dov'è la metro?",
-   "locale": "Où est le métro ?",
-   "pronuncia": "u è le me-trò?"
-  },
-  {
+   "gruppo": "Al ristorante",
    "it": "Sono allergico a…",
    "locale": "Je suis allergique à…",
    "pronuncia": "je süì al-ler-jìc a…"
   },
   {
+   "gruppo": "Al ristorante",
    "it": "Una galette des rois per quattro",
    "locale": "Une galette des rois pour quatre, s'il vous plaît",
    "pronuncia": "ün ga-lèt de ruà pur catr"
   },
   {
-   "it": "Ho perso il portafoglio / il telefono",
-   "locale": "J'ai perdu mon portefeuille / mon téléphone",
-   "pronuncia": "je per-dü mon port-föi / mon te-le-fòn"
+   "gruppo": "Al ristorante",
+   "it": "Il conto, per favore",
+   "locale": "L'addition, s'il vous plaît",
+   "pronuncia": "la-di-siòn, sil vu plè"
   },
   {
+   "gruppo": "Pagare e fare acquisti",
+   "it": "Quanto costa?",
+   "locale": "Combien ça coûte ?",
+   "pronuncia": "com-biàn sa cùt?"
+  },
+  {
+   "gruppo": "Pagare e fare acquisti",
+   "it": "Posso pagare con la carta?",
+   "locale": "Je peux payer par carte ?",
+   "pronuncia": "je pö pe-ié par cart?"
+  },
+  {
+   "gruppo": "Pagare e fare acquisti",
+   "it": "In contanti",
+   "locale": "En espèces",
+   "pronuncia": "an es-pès"
+  },
+  {
+   "gruppo": "Pagare e fare acquisti",
+   "it": "Possiamo pagare separati?",
+   "locale": "On peut payer séparément ?",
+   "pronuncia": "on pö pe-ié se-pa-re-màn?"
+  },
+  {
+   "gruppo": "Pagare e fare acquisti",
+   "it": "Lo scontrino, per favore",
+   "locale": "Le ticket, s'il vous plaît",
+   "pronuncia": "le ti-chè, sil vu plé"
+  },
+  {
+   "gruppo": "Pagare e fare acquisti",
+   "it": "Sto solo guardando, grazie",
+   "locale": "Je regarde seulement, merci",
+   "pronuncia": "je re-gàrd söl-màn, mer-sì"
+  },
+  {
+   "gruppo": "Pagare e fare acquisti",
+   "it": "Posso provarlo?",
+   "locale": "Je peux l'essayer ?",
+   "pronuncia": "je pö le-se-ié?"
+  },
+  {
+   "gruppo": "Pagare e fare acquisti",
+   "it": "Avete una taglia più grande / più piccola?",
+   "locale": "Vous avez une taille plus grande / plus petite ?",
+   "pronuncia": "vu-za-vé ün tai plü grand / plü ptit?"
+  },
+  {
+   "gruppo": "Pagare e fare acquisti",
+   "it": "È troppo caro",
+   "locale": "C'est trop cher",
+   "pronuncia": "sè tro sher"
+  },
+  {
+   "gruppo": "Pagare e fare acquisti",
+   "it": "È in saldo?",
+   "locale": "C'est en solde ?",
+   "pronuncia": "sè-t an sold?"
+  },
+  {
+   "gruppo": "Metro, taxi e strada",
+   "it": "Dov'è la metro?",
+   "locale": "Où est le métro ?",
+   "pronuncia": "u è le me-trò?"
+  },
+  {
+   "gruppo": "Metro, taxi e strada",
+   "it": "Dov'è il bagno?",
+   "locale": "Où sont les toilettes ?",
+   "pronuncia": "u son le tua-lèt?"
+  },
+  {
+   "gruppo": "Metro, taxi e strada",
+   "it": "Come si arriva a…?",
+   "locale": "Comment aller à… ?",
+   "pronuncia": "com-màn t-a-lé a…?"
+  },
+  {
+   "gruppo": "Metro, taxi e strada",
+   "it": "È lontano a piedi?",
+   "locale": "C'est loin à pied ?",
+   "pronuncia": "sè luàn a pié?"
+  },
+  {
+   "gruppo": "Metro, taxi e strada",
+   "it": "A destra / a sinistra / sempre dritto",
+   "locale": "À droite / à gauche / tout droit",
+   "pronuncia": "a druàt / a gosh / tu druà"
+  },
+  {
+   "gruppo": "Metro, taxi e strada",
+   "it": "Tre biglietti, per favore",
+   "locale": "Trois tickets, s'il vous plaît",
+   "pronuncia": "truà ti-chè, sil vu plé"
+  },
+  {
+   "gruppo": "Metro, taxi e strada",
+   "it": "Un biglietto per l'aeroporto",
+   "locale": "Un billet pour l'aéroport",
+   "pronuncia": "ön bi-iè pur la-e-ro-pòr"
+  },
+  {
+   "gruppo": "Metro, taxi e strada",
+   "it": "Questo treno va all'aeroporto?",
+   "locale": "Ce train va à l'aéroport ?",
+   "pronuncia": "se tran va a la-e-ro-pòr?"
+  },
+  {
+   "gruppo": "Metro, taxi e strada",
+   "it": "Da che binario parte?",
+   "locale": "Il part de quelle voie ?",
+   "pronuncia": "il par de chèl vuà?"
+  },
+  {
+   "gruppo": "Metro, taxi e strada",
+   "it": "Dove devo scendere?",
+   "locale": "Où est-ce que je dois descendre ?",
+   "pronuncia": "u ès che je duà de-sàndr?"
+  },
+  {
+   "gruppo": "Metro, taxi e strada",
+   "it": "Scusi, devo scendere",
+   "locale": "Pardon, je descends",
+   "pronuncia": "par-dòn, je de-sàn"
+  },
+  {
+   "gruppo": "Metro, taxi e strada",
+   "it": "Può chiamarci un taxi?",
+   "locale": "Pouvez-vous nous appeler un taxi ?",
+   "pronuncia": "pu-vé vu nu-za-plé ön ta-xì?"
+  },
+  {
+   "gruppo": "Metro, taxi e strada",
+   "it": "Si fermi qui, per favore",
+   "locale": "Arrêtez-vous ici, s'il vous plaît",
+   "pronuncia": "a-re-té vu i-sì, sil vu plé"
+  },
+  {
+   "gruppo": "Musei e visite",
+   "it": "Tre biglietti interi",
+   "locale": "Trois billets plein tarif",
+   "pronuncia": "truà bi-iè plan ta-rìf"
+  },
+  {
+   "gruppo": "Musei e visite",
+   "it": "Ho prenotato online",
+   "locale": "J'ai réservé en ligne",
+   "pronuncia": "je re-ser-vé an lign"
+  },
+  {
+   "gruppo": "Musei e visite",
+   "it": "Ci sono sconti per ragazzi?",
+   "locale": "Il y a une réduction pour les jeunes ?",
+   "pronuncia": "il i a ün re-dük-siòn pur le jön?"
+  },
+  {
+   "gruppo": "Musei e visite",
+   "it": "A che ora aprite / chiudete?",
+   "locale": "À quelle heure ouvrez-vous / fermez-vous ?",
+   "pronuncia": "a chèl ör u-vré vu / fer-mé vu?"
+  },
+  {
+   "gruppo": "Musei e visite",
+   "it": "Dov'è la fila?",
+   "locale": "Où est la queue ?",
+   "pronuncia": "u è la cö?"
+  },
+  {
+   "gruppo": "Musei e visite",
+   "it": "Dov'è l'uscita?",
+   "locale": "Où est la sortie ?",
+   "pronuncia": "u è la sor-tì?"
+  },
+  {
+   "gruppo": "Musei e visite",
+   "it": "Posso fare foto / video?",
+   "locale": "Je peux prendre des photos / filmer ?",
+   "pronuncia": "je pö prandr de fo-tó / fil-mé?"
+  },
+  {
+   "gruppo": "Musei e visite",
+   "it": "Ci può fare una foto?",
+   "locale": "Vous pouvez nous prendre en photo ?",
+   "pronuncia": "vu pu-vé nu prandr an fo-tó?"
+  },
+  {
+   "gruppo": "Nell'alloggio",
+   "it": "Siamo arrivati",
+   "locale": "Nous sommes arrivés",
+   "pronuncia": "nu som-z a-ri-vé"
+  },
+  {
+   "gruppo": "Nell'alloggio",
+   "it": "Qual è il codice del portone?",
+   "locale": "Quel est le code de la porte ?",
+   "pronuncia": "chèl è le cod de la port?"
+  },
+  {
+   "gruppo": "Nell'alloggio",
+   "it": "Qual è la password del Wi-Fi?",
+   "locale": "Quel est le mot de passe du Wi-Fi ?",
+   "pronuncia": "chèl è le mo de pas dü ui-fì?"
+  },
+  {
+   "gruppo": "Nell'alloggio",
+   "it": "Possiamo lasciare i bagagli?",
+   "locale": "On peut laisser les bagages ?",
+   "pronuncia": "on pö le-sé le ba-gàj?"
+  },
+  {
+   "gruppo": "Nell'alloggio",
+   "it": "Il riscaldamento non funziona",
+   "locale": "Le chauffage ne marche pas",
+   "pronuncia": "le sho-fàj ne marsh pa"
+  },
+  {
+   "gruppo": "Nell'alloggio",
+   "it": "Non c'è acqua calda",
+   "locale": "Il n'y a pas d'eau chaude",
+   "pronuncia": "il ni a pa do shod"
+  },
+  {
+   "gruppo": "Salute ed emergenze",
    "it": "Aiuto!",
    "locale": "Au secours !",
    "pronuncia": "o se-cùr!"
   },
   {
+   "gruppo": "Salute ed emergenze",
    "it": "Chiamate un'ambulanza!",
    "locale": "Appelez une ambulance !",
    "pronuncia": "a-plé ün am-bü-làns!"
   },
   {
-   "it": "Arrivederci",
-   "locale": "Au revoir",
-   "pronuncia": "o re-vuàr"
+   "gruppo": "Salute ed emergenze",
+   "it": "Ho perso il portafoglio / il telefono",
+   "locale": "J'ai perdu mon portefeuille / mon téléphone",
+   "pronuncia": "je per-dü mon port-föi / mon te-le-fòn"
+  },
+  {
+   "gruppo": "Salute ed emergenze",
+   "it": "Mi hanno derubato",
+   "locale": "On m'a volé",
+   "pronuncia": "on ma vo-lé"
+  },
+  {
+   "gruppo": "Salute ed emergenze",
+   "it": "Chiamate la polizia!",
+   "locale": "Appelez la police !",
+   "pronuncia": "a-plé la po-lìs!"
+  },
+  {
+   "gruppo": "Salute ed emergenze",
+   "it": "Mi lasci in pace!",
+   "locale": "Laissez-moi tranquille !",
+   "pronuncia": "le-sé muà tran-chìl!"
+  },
+  {
+   "gruppo": "Salute ed emergenze",
+   "it": "Dov'è una farmacia?",
+   "locale": "Où est la pharmacie ?",
+   "pronuncia": "u è la far-ma-sì?"
+  },
+  {
+   "gruppo": "Salute ed emergenze",
+   "it": "Ho bisogno di un medico",
+   "locale": "J'ai besoin d'un médecin",
+   "pronuncia": "je be-suàn dön med-sàn"
+  },
+  {
+   "gruppo": "Salute ed emergenze",
+   "it": "Mi fa male qui",
+   "locale": "J'ai mal ici",
+   "pronuncia": "je mal i-sì"
+  },
+  {
+   "gruppo": "Salute ed emergenze",
+   "it": "Ho la febbre",
+   "locale": "J'ai de la fièvre",
+   "pronuncia": "je de la fièvr"
+  },
+  {
+   "gruppo": "Salute ed emergenze",
+   "it": "Ho mal di testa / di pancia",
+   "locale": "J'ai mal à la tête / au ventre",
+   "pronuncia": "je mal a la tet / o vantr"
   }
  ],
  "info": [
@@ -174,6 +692,10 @@
   {
    "titolo": "Musei: i giorni di chiusura",
    "testo": "Molti musei chiudono un giorno a settimana: il Louvre, l'Orangerie e la Bourse de Commerce il martedì; Orsay, Rodin, Picasso, Carnavalet, Victor Hugo, Cluny e le Catacombe il lunedì. Nella scheda di ogni luogo l'app segna i giorni del viaggio in cui è chiuso."
+  },
+  {
+   "titolo": "Colazione senza spendere troppo",
+   "testo": "Il modo più economico è la panetteria: un croissant costa di solito 1,20–2 €, un caffè 1,50–3 €, quindi circa 3–5 € a testa. In un caffè chiedete la «formule petit-déjeuner» (bevanda calda, croissant o pane e burro, succo): in centro circa 7–10 €. Al banco («au comptoir») si paga meno che al tavolo, e in terrazza di più. Il cappuccino costa spesso il doppio di un espresso: per il macchiato chiedete «une noisette». Il brunch parte da circa 20 €. Nei Luoghi cercate «colazione»: sono sette posti in centro (prezzi indicativi)."
   },
   {
    "titolo": "Al ristorante",
@@ -1376,6 +1898,143 @@
     "licenza": "CC BY 3.0",
     "scaricato": "Atelier des Lumières Klimt.jpg"
    }
+  },
+  {
+   "id": "colazione-pompette",
+   "nome": "Colazione: Pompette",
+   "categoria": "cibo",
+   "lat": 48.85974,
+   "lon": 2.35287,
+   "zona": "Beaubourg",
+   "descrizione": "Panetteria di ispirazione provenzale accanto al Centre Pompidou, al 20 di rue du Renard, con angolo caffetteria. Buoni i dolci semplici del forno: sfogliata di mele, «pompe à l'huile» (focaccia dolce all'olio), chouquettes.",
+   "orari": "Tutti i giorni 7:00–20:30",
+   "chiuso": [],
+   "prezzo": "Sfogliata di mele circa 2,50 €, «pompe à l'huile» circa 2 € (indicativi); le bevande speciali costano di più",
+   "prenotare": false,
+   "durata": 30,
+   "metro": "Rambuteau (11), Hôtel de Ville (1, 11)",
+   "consiglio": "Prendete un dolce da forno e un caffè semplice: i latte colorati arrivano a 5 €.",
+   "sito": "https://pompetteboulangerie.fr",
+   "fonte": "https://kissmychef.com/articles/pompette-boulangerie-paris/"
+  },
+  {
+   "id": "colazione-legay-choc",
+   "nome": "Colazione: Legay Choc",
+   "categoria": "cibo",
+   "lat": 48.86096,
+   "lon": 2.35395,
+   "zona": "Marais / Beaubourg",
+   "descrizione": "Panetteria di quartiere al 33 di rue Rambuteau, apre presto. Nelle recensioni piacciono soprattutto i croissant, burrosi e sfogliati, e i prezzi sono giudicati contenuti.",
+   "orari": "Mer–lun circa 6:30–20:00; chiuso martedì",
+   "chiuso": [
+    2
+   ],
+   "prezzo": "Economico; prezzo del croissant da vedere sul posto",
+   "prenotare": false,
+   "durata": 30,
+   "metro": "Rambuteau (11)",
+   "consiglio": "Comoda per prendere i croissant e portarli a casa: è una panetteria, non contate su un tavolo.",
+   "fonte": "https://fr.mappy.com/poi/563e81919191b06ccd38e37f"
+  },
+  {
+   "id": "colazione-collet",
+   "nome": "Colazione: Maison Collet",
+   "categoria": "cibo",
+   "lat": 48.86622,
+   "lon": 2.34725,
+   "zona": "Rue Montorgueil",
+   "descrizione": "Panetteria e pasticceria molto frequentata al 100 di rue Montorgueil. La mattina c'è fila, ma apre prestissimo; lodato il croissant ai cereali.",
+   "orari": "Lun–ven 6:30–20:45; chiuso sabato e domenica",
+   "chiuso": [
+    6,
+    7
+   ],
+   "prezzo": "Da panetteria; prezzo del croissant da vedere sul posto",
+   "prenotare": false,
+   "durata": 30,
+   "metro": "Sentier (3), Étienne Marcel (4)",
+   "consiglio": "Scegliete il croissant «au beurre», più buono di quello «ordinaire». Nel fine settimana è chiusa.",
+   "sito": "https://www.maison-collet.com/",
+   "fonte": "https://www.maison-collet.com/",
+   "foto": {
+    "file": "Maison Collet, 100 Rue Montorgueil, 75002 Paris, 8 August 2019.jpg",
+    "autore": "Adrian Radic",
+    "licenza": "CC BY 2.0",
+    "scaricato": "Maison Collet, 100 Rue Montorgueil, 75002 Paris, 8 August 2019.jpg"
+   }
+  },
+  {
+   "id": "colazione-bo-mie",
+   "nome": "Colazione: BO&MIE (Turbigo)",
+   "categoria": "cibo",
+   "lat": 48.86406,
+   "lon": 2.35045,
+   "zona": "Les Halles",
+   "descrizione": "Panetteria moderna al 18 di rue de Turbigo, con tavolini: si sceglie al banco e ci si siede. Grande scelta di croissant e brioche, anche ripieni.",
+   "orari": "Lun–sab 7:30–20:00; domenica dalle 8:00",
+   "chiuso": [],
+   "prezzo": "Pain au chocolat circa 2 € (indicativo), un po' più della media; i dolci farciti costano di più",
+   "prenotare": false,
+   "durata": 30,
+   "metro": "Étienne Marcel (4)",
+   "consiglio": "Buona scelta se volete stare seduti al caldo senza pagare il servizio di un caffè.",
+   "sito": "https://www.boetmie.com/",
+   "fonte": "https://www.boetmie.com/en/bakeries/"
+  },
+  {
+   "id": "colazione-petit-versailles",
+   "nome": "Colazione: Au Petit Versailles du Marais",
+   "categoria": "cibo",
+   "lat": 48.85563,
+   "lon": 2.35763,
+   "zona": "Marais",
+   "descrizione": "Panetteria con sala da tè decorata in stile Versailles, al 1 di rue Tiron: la colazione seduta «da film» a un prezzo ancora ragionevole.",
+   "orari": "Lun–sab 7:00–20:00; chiuso domenica",
+   "chiuso": [
+    7
+   ],
+   "prezzo": "Formula colazione circa 8 € (da una recensione, da confermare)",
+   "prenotare": false,
+   "durata": 30,
+   "metro": "Saint-Paul (1)",
+   "consiglio": "Ordinate la formula: gli extra fanno salire il conto. Buoni i dolci, pareri diversi sul servizio.",
+   "fonte": "https://fr.mappy.com/poi/5d904adf54c4c01d3d4a370f"
+  },
+  {
+   "id": "colazione-tout-autour-du-pain",
+   "nome": "Colazione: Tout Autour du Pain",
+   "categoria": "cibo",
+   "lat": 48.8647,
+   "lon": 2.36487,
+   "zona": "Marais (Haut-Marais)",
+   "descrizione": "La panetteria di Benjamin Turquier al 134 di rue de Turenne, più volte premiata per il croissant al burro: tra quelle dell'elenco è quella da scegliere per il croissant.",
+   "orari": "Lun–ven circa 7:00–19:30; nel fine settimana orari da confermare",
+   "chiuso": [],
+   "avviso": "Le fonti non concordano sull'apertura di sabato e domenica: meglio andarci in settimana.",
+   "prezzo": "Croissant circa 1,50 € (indicativo)",
+   "prenotare": false,
+   "durata": 30,
+   "metro": "Oberkampf (5, 9), Filles du Calvaire (8)",
+   "consiglio": "Si compra e si porta via. Da abbinare al vicino Mercato des Enfants Rouges.",
+   "fonte": "https://parisbymouth.com/134-rdt/"
+  },
+  {
+   "id": "colazione-grand-cerf",
+   "nome": "Colazione: Le Grand Cerf",
+   "categoria": "cibo",
+   "lat": 48.86417,
+   "lon": 2.35107,
+   "zona": "Les Halles",
+   "descrizione": "Un vero caffè parigino, al 24 di rue de Turbigo, per la colazione servita al tavolo: bevanda calda, pane e burro o croissant, succo d'arancia.",
+   "orari": "Lun–ven 7:00–2:00; sab–dom dalle 8:00",
+   "chiuso": [],
+   "prezzo": "Colazione circa 8,50 €; cappuccino circa 6,50 €, brunch del fine settimana circa 20 € (indicativi)",
+   "prenotare": false,
+   "durata": 30,
+   "metro": "Étienne Marcel (4)",
+   "consiglio": "Chiedete la «formule petit-déjeuner» ed evitate cappuccino e brunch, che costano molto di più.",
+   "sito": "https://legrandcerf.paris",
+   "fonte": "https://www.tripadvisor.com/Restaurant_Review-g187147-d7387204-Reviews-Le_Grand_Cerf-Paris_Ile_de_France.html"
   }
  ]
 }
