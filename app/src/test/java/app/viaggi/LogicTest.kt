@@ -37,7 +37,10 @@ class LogicTest {
         assertEquals(place, Place.parse(place.toJson()))
         // la colazione: «tipo» vince sulla categoria, e la spesa si conserva
         val cafe = Place.parse(org.json.JSONObject("""{"id":"c","nome":"C","categoria":"cibo","tipo":"colazione","spesa":"€€","lat":1,"lon":2}"""))
-        assertTrue(cafe.breakfast)
+        assertEquals(Meal.BREAKFAST, cafe.meal)
+        assertEquals(null, place.meal)
+        // ogni pasto ha la sua categoria
+        Meal.entries.forEach { assertEquals(it.id, Categories.of(it.id).id) }
         assertEquals("€€", cafe.budget)
         assertEquals(cafe, Place.parse(cafe.toJson()))
     }

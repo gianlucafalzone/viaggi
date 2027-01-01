@@ -39,10 +39,11 @@ data class Place(
     val mine: Boolean = false,
     /** La foto di esempio (da Wikimedia Commons), scaricata con la guida. */
     val photo: Photo? = null,
-    /** Quanto si spende, a colpo d'occhio: «€», «€€» (per la colazione). */
+    /** Quanto si spende, a colpo d'occhio: «€», «€€», «€€€» (colazione, pranzo e cena). */
     val budget: String = "",
 ) {
-    val breakfast: Boolean get() = category == "colazione"
+    /** Il pasto per cui è consigliato (tazzina o posate sulla mappa), null per gli altri luoghi. */
+    val meal: Meal? get() = Meal.of(category)
     fun closedOn(day: LocalDate): Boolean = day.dayOfWeek.value in closed
     /** Chiuso tutti i giorni: lavori, restauro. */
     val shut: Boolean get() = closed.size >= 7
@@ -501,6 +502,16 @@ object Geo {
     }
 }
 
+/** I posti dove mangiare, col loro simbolo sulla mappa; [id] è anche la categoria ([Categories]). */
+enum class Meal(val id: String, val emoji: String, val icon: Int, val legend: String) {
+    BREAKFAST("colazione", "☕", R.drawable.ic_coffee, "€ circa 3–5 € a testa · €€ circa 7–10 €"),
+    RESTAURANT("ristorante", "🍴", R.drawable.ic_restaurant, "A testa: € fino a 15 € · €€ 15–25 € · €€€ oltre 25 €");
+
+    companion object {
+        fun of(category: String): Meal? = entries.firstOrNull { it.id == category }
+    }
+}
+
 /** Le categorie dei luoghi: nome, colore sulla mappa e nell'elenco. */
 object Categories {
     data class Category(val id: String, val label: String, val one: String, val color: Int)
@@ -513,7 +524,8 @@ object Categories {
         Category("quartiere", "Quartieri", "Quartiere", 0xFFD6336C.toInt()),
         Category("parco", "Parchi", "Parco", 0xFF2B8A3E.toInt()),
         Category("mercato", "Mercati", "Mercato", 0xFFE67700.toInt()),
-        Category("cibo", "Da mangiare", "Da mangiare", 0xFFC92A2A.toInt()),
+        Category("ristorante", "Pranzo e cena", "Pranzo e cena", 0xFFC92A2A.toInt()),
+        Category("cibo", "Dolci e merende", "Dolci e merende", 0xFFF06595.toInt()),
         Category("colazione", "Colazione", "Colazione", 0xFF7B4A1E.toInt()),
         Category("shopping", "Negozi", "Negozio", 0xFF9C36B5.toInt()),
         Category("esperienza", "Esperienze", "Esperienza", 0xFF087F5B.toInt()),

@@ -200,7 +200,7 @@ object PlaceRow {
             }, android.widget.FrameLayout.LayoutParams(ui.match, ui.match))
         } else {
             picture.addView(ImageView(activity).apply {
-                setImageResource(if (place.breakfast) R.drawable.ic_coffee else R.drawable.ic_place)
+                setImageResource(place.meal?.icon ?: R.drawable.ic_place)
                 imageTintList = android.content.res.ColorStateList.valueOf(color)
             }, android.widget.FrameLayout.LayoutParams(ui.dp(26), ui.dp(26), android.view.Gravity.CENTER))
         }

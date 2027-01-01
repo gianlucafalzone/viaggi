@@ -7,8 +7,8 @@ giorno, «Torna a casa» con la freccia, frasi e numeri utili. Un'app sola per t
 ## Cosa fa
 
 - **Mappa senza rete**: la zona della città (dati OpenStreetMap, ritagliati da Protomaps) disegnata da MapLibre,
-  con i luoghi a pallini colorati per categoria, la casa e la propria posizione. I posti per la colazione hanno la tazzina:
-  «☕ Colazione» lascia solo quelli, con la spesa (€, €€) e i minuti a piedi da casa. Tocco su un luogo: la scheda;
+  con i luoghi a pallini colorati per categoria, la casa e la propria posizione. I posti per la colazione hanno la tazzina, quelli
+  per pranzo e cena le posate: «☕ Colazione» e «🍴 Pranzo e cena» lasciano solo quelli, con la spesa (€, €€, €€€) e i minuti a piedi da casa. Tocco su un luogo: la scheda;
   tocco lungo: «Aggiungi un luogo qui».
 - **Luoghi**: l'elenco con la foto piccola di ogni luogo; le schede della guida con una foto per farsi un'idea (da Wikimedia Commons, scaricata con la guida:
   si vede senza rete, un tocco la apre intera), orari, giorni di chiusura (l'app segna quelli che cadono nei giorni del

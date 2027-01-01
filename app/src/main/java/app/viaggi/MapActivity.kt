@@ -41,8 +41,8 @@ import java.util.UUID
 
 /**
  * La mappa senza rete (il file .pmtiles della guida, disegnato da MapLibre): i luoghi a pallini colorati per
- * categoria, i posti per la colazione con la tazzina, la casa, la propria posizione. «Colazione» lascia solo le
- * tazzine, con la spesa e i minuti a piedi da casa. Tocco su un luogo: la sua scheda in basso; tocco lungo: aggiungi un luogo.
+ * categoria, i posti per la colazione con la tazzina e quelli per pranzo e cena con le posate, la casa, la propria
+ * posizione. «Colazione» e «Pranzo e cena» lasciano solo quelli, con la spesa e i minuti a piedi da casa. Tocco su un luogo: la sua scheda in basso; tocco lungo: aggiungi un luogo.
  * Con [EXTRA_PICK] serve a scegliere un punto (la posizione dell'alloggio).
  */
 class MapActivity : Activity() {
@@ -70,9 +70,10 @@ class MapActivity : Activity() {
     private var pick = false
     private lateinit var sheet: LinearLayout
     private lateinit var root: FrameLayout
-    /** Sulla mappa solo i posti per la colazione. */
-    private var breakfast = false
-    private var breakfastChip: TextView? = null
+    /** Sulla mappa solo i posti per questo pasto (null: tutti i luoghi). */
+    private var meal: Meal? = null
+    private val mealChips = HashMap<Meal, TextView>()
+    private var mealRow: View? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -176,15 +177,24 @@ class MapActivity : Activity() {
         top.addView(title, LinearLayout.LayoutParams(ui.wrap, ui.wrap).apply { leftMargin = ui.dp(10) })
         root.addView(top, FrameLayout.LayoutParams(ui.match, ui.wrap, Gravity.TOP))
 
-        if (!pick && trip?.let { t -> store.places(t).any { it.breakfast } } == true) {
-            val chip = ui.chip("☕ Colazione", 0, 0) { showBreakfast(!breakfast) }.apply {
-                textSize = 14f
-                setPadding(ui.dp(16), ui.dp(9), ui.dp(16), ui.dp(9))
-                elevation = ui.dpf(3f)
+        val meals = if (pick) emptyList() else trip?.let { t -> store.places(t).mapNotNull { it.meal }.distinct().sorted() } ?: emptyList()
+        if (meals.isNotEmpty()) {
+            val row = ui.row().apply {
+                clipChildren = false
+                clipToPadding = false
             }
-            breakfastChip = chip
-            paintChip()
-            root.addView(chip, FrameLayout.LayoutParams(ui.wrap, ui.wrap, Gravity.TOP or Gravity.START))
+            meals.forEachIndexed { i, m ->
+                val chip = ui.chip("", 0, 0) { showMeal(if (meal == m) null else m) }.apply {
+                    textSize = 14f
+                    setPadding(ui.dp(14), ui.dp(9), ui.dp(14), ui.dp(9))
+                    elevation = ui.dpf(3f)
+                }
+                mealChips[m] = chip
+                row.addView(chip, LinearLayout.LayoutParams(ui.wrap, ui.wrap).apply { if (i > 0) leftMargin = ui.dp(8) })
+            }
+            mealRow = row
+            paintChips()
+            root.addView(row, FrameLayout.LayoutParams(ui.wrap, ui.wrap, Gravity.TOP or Gravity.START))
         }
 
         val side = ui.column()
@@ -225,7 +235,7 @@ class MapActivity : Activity() {
         root.setOnApplyWindowInsetsListener { _, insets ->
             val (statusBar, navBar) = ui.bars(insets)
             top.setPadding(ui.dp(12), statusBar + ui.dp(10), ui.dp(12), 0)
-            (breakfastChip?.layoutParams as? FrameLayout.LayoutParams)?.apply {
+            (mealRow?.layoutParams as? FrameLayout.LayoutParams)?.apply {
                 leftMargin = ui.dp(12)
                 topMargin = statusBar + ui.dp(64)
             }
@@ -248,11 +258,11 @@ class MapActivity : Activity() {
 
     private fun features(): FeatureCollection {
         val t = trip ?: return FeatureCollection.fromFeatures(emptyList())
-        val list = store.places(t).filter { !breakfast || it.breakfast }.map { p ->
+        val list = store.places(t).filter { meal == null || it.meal == meal }.map { p ->
             Feature.fromGeometry(Point.fromLngLat(p.lon, p.lat)).apply {
                 addStringProperty("id", p.id)
                 addStringProperty("nome", p.name)
-                addNumberProperty("colazione", if (p.breakfast) 1 else 0)
+                addStringProperty("pasto", p.meal?.id ?: "")
                 addStringProperty("etichetta", listOf(p.name, listOf(p.budget, walkFromHome(p)).filter { it.isNotEmpty() }
                     .joinToString(" · ")).filter { it.isNotEmpty() }.joinToString("\n"))
                 addStringProperty("colore", String.format("#%06X", Categories.of(p).color and 0xFFFFFF))
@@ -272,8 +282,8 @@ class MapActivity : Activity() {
     }
 
     private fun addLayers(s: Style) {
-        val cup = Expression.eq(Expression.get("colazione"), Expression.literal(1))
-        val notCup = Expression.eq(Expression.get("colazione"), Expression.literal(0))
+        val food = Expression.neq(Expression.get("pasto"), Expression.literal(""))
+        val notFood = Expression.eq(Expression.get("pasto"), Expression.literal(""))
         s.addSource(GeoJsonSource("luoghi", features()))
         val stars = Expression.get("stelle")
         s.addLayer(CircleLayer("luoghi", "luoghi").withProperties(
@@ -286,7 +296,7 @@ class MapActivity : Activity() {
             // i luoghi già visti più chiari
             PropertyFactory.circleOpacity(Expression.switchCase(
                 Expression.eq(Expression.get("visto"), Expression.literal(1)), Expression.literal(0.45f), Expression.literal(1f))),
-        ).withFilter(notCup))
+        ).withFilter(notFood))
         s.addLayer(SymbolLayer("luoghi-nomi", "luoghi").withProperties(
             PropertyFactory.textField(Expression.get("nome")),
             PropertyFactory.textFont(arrayOf("Noto-Medium")),
@@ -298,12 +308,12 @@ class MapActivity : Activity() {
             PropertyFactory.textOffset(arrayOf(0f, 0.9f)),
             PropertyFactory.textMaxWidth(9f),
             PropertyFactory.symbolSortKey(Expression.product(stars, Expression.literal(-1))),
-        ).withFilter(notCup).apply { minZoom = 13.5f })
+        ).withFilter(notFood).apply { minZoom = 13.5f })
 
-        // la colazione: una tazzina grande, col nome, quanto si spende e i minuti da casa
-        s.addImage("tazzina", ui.marker(R.drawable.ic_coffee, Categories.of("colazione").color, 38))
-        s.addLayer(SymbolLayer("colazione", "luoghi").withProperties(
-            PropertyFactory.iconImage("tazzina"),
+        // dove mangiare: la tazzina o le posate, grandi, col nome, quanto si spende e i minuti da casa
+        Meal.entries.forEach { s.addImage("pasto-${it.id}", ui.marker(it.icon, Categories.of(it.id).color, 38)) }
+        s.addLayer(SymbolLayer("pasti", "luoghi").withProperties(
+            PropertyFactory.iconImage(Expression.concat(Expression.literal("pasto-"), Expression.get("pasto"))),
             PropertyFactory.iconAllowOverlap(true),
             PropertyFactory.iconIgnorePlacement(true),
             PropertyFactory.iconSize(Expression.interpolate(Expression.linear(), Expression.zoom(),
@@ -311,8 +321,8 @@ class MapActivity : Activity() {
                 Expression.stop(14, Expression.literal(1f)))),
             PropertyFactory.iconOpacity(Expression.switchCase(
                 Expression.eq(Expression.get("visto"), Expression.literal(1)), Expression.literal(0.55f), Expression.literal(1f))),
-        ).withFilter(cup))
-        s.addLayer(SymbolLayer("colazione-nomi", "luoghi").withProperties(
+        ).withFilter(food))
+        s.addLayer(SymbolLayer("pasti-nomi", "luoghi").withProperties(
             PropertyFactory.textField(Expression.get("etichetta")),
             PropertyFactory.textFont(arrayOf("Noto-Medium")),
             PropertyFactory.textSize(13f),
@@ -322,12 +332,12 @@ class MapActivity : Activity() {
             PropertyFactory.textAnchor(Property.TEXT_ANCHOR_TOP),
             PropertyFactory.textOffset(arrayOf(0f, 1.5f)),
             PropertyFactory.textMaxWidth(10f),
-        ).withFilter(cup).apply { minZoom = 13f })
+        ).withFilter(food).apply { minZoom = 13f })
 
         // le stelle: una targhetta con 1, 2 o 3 stelle d'oro sopra il pallino, sempre visibile
         (1..3).forEach { s.addImage("stelle-$it", starBadge(it)) }
-        // sopra la tazzina, che è più grande, la targhetta sta più in alto
-        listOf(Triple("luoghi-stelle", notCup, -7f), Triple("colazione-stelle", cup, -19f)).forEach { (id, which, up) ->
+        // sopra la tazzina e le posate, che sono più grandi, la targhetta sta più in alto
+        listOf(Triple("luoghi-stelle", notFood, -7f), Triple("pasti-stelle", food, -19f)).forEach { (id, which, up) ->
             s.addLayer(SymbolLayer(id, "luoghi").withProperties(
                 PropertyFactory.iconImage(Expression.get("stelle_icona")),
                 PropertyFactory.iconAllowOverlap(true),
@@ -391,29 +401,33 @@ class MapActivity : Activity() {
         return bitmap
     }
 
-    // ---- la colazione
+    // ---- colazione, pranzo e cena
 
-    private fun paintChip() {
-        val brown = Categories.of("colazione").color
-        breakfastChip?.apply {
-            text = if (breakfast) "☕ Colazione  ✕" else "☕ Colazione"
-            setTextColor(if (breakfast) 0xFFFFFFFF.toInt() else ui.color(R.color.ink))
-            background = ui.rounded(if (breakfast) brown else ui.color(R.color.card), 20)
+    private fun paintChips() {
+        mealChips.forEach { (m, chip) ->
+            val on = m == meal
+            val category = Categories.of(m.id)
+            chip.text = "${m.emoji} ${category.label}" + if (on) "  ✕" else ""
+            chip.setTextColor(if (on) 0xFFFFFFFF.toInt() else ui.color(R.color.ink))
+            chip.background = ui.rounded(if (on) category.color else ui.color(R.color.card), 20)
         }
     }
 
-    /** Solo le tazzine (e la casa), inquadrate tutte, con le schedine da scorrere in basso; o di nuovo tutti i luoghi. */
-    private fun showBreakfast(on: Boolean) {
+    /** Solo i posti per un pasto (e la casa), con le schedine da scorrere in basso; null: di nuovo tutti i luoghi. */
+    private fun showMeal(only: Meal?) {
         val m = map ?: return
         if (style == null) return
-        breakfast = on
-        paintChip()
+        meal = only
+        paintChips()
         refresh()
         hideSheet()
-        if (!on) return
+        if (only == null) return
         val t = trip ?: return
-        val points = store.places(t).filter { it.breakfast }.map { LatLng(it.lat, it.lon) }.toMutableList()
         val stay = t.stay
+        val all = store.places(t).filter { it.meal == only }.map { LatLng(it.lat, it.lon) }
+        // quelli lontani da casa restano sulla mappa, ma fuori dall'inquadratura: altrimenti è tutto troppo piccolo
+        val near = if (stay.located) all.filter { Geo.meters(stay.lat!!, stay.lon!!, it.latitude, it.longitude) < 1500 } else all
+        val points = (if (near.size >= 2) near else all).toMutableList()
         // la casa nell'inquadratura solo se è da quelle parti
         if (stay.located && points.any { Geo.meters(stay.lat!!, stay.lon!!, it.latitude, it.longitude) < 2500 }) {
             points += LatLng(stay.lat!!, stay.lon!!)
@@ -426,8 +440,8 @@ class MapActivity : Activity() {
         m.animateCamera(CameraUpdateFactory.newLatLngBounds(bounds, ui.dp(48), ui.dp(140), ui.dp(48), ui.dp(210)), 600)
     }
 
-    /** Le schedine dei posti per la colazione, dai più vicini a casa (o al centro): un tocco apre il posto. */
-    private fun breakfastCards() {
+    /** Le schedine dei posti per [only], dai più vicini a casa (o al centro): un tocco apre il posto. */
+    private fun mealCards(only: Meal) {
         val t = trip ?: return
         val g = guide ?: return
         val stay = t.stay.takeIf { it.located }
@@ -436,9 +450,9 @@ class MapActivity : Activity() {
         val today = LocalDate.now()
         sheet.removeAllViews()
         sheet.addView(ui.text(if (stay != null) "Dal più vicino a casa" else "Dal più vicino al centro", 15f, bold = true), ui.lp())
-        sheet.addView(ui.text("€ circa 3–5 € a testa · €€ circa 7–10 €", 12.5f, ui.color(R.color.muted)), ui.lp(top = 1, bottom = 10))
+        sheet.addView(ui.text(only.legend, 12.5f, ui.color(R.color.muted)), ui.lp(top = 1, bottom = 10))
         val row = ui.row().apply { gravity = Gravity.TOP }
-        store.places(t).filter { it.breakfast }.sortedBy { Geo.meters(lat, lon, it.lat, it.lon) }.forEachIndexed { i, p ->
+        store.places(t).filter { it.meal == only }.sortedBy { Geo.meters(lat, lon, it.lat, it.lon) }.forEachIndexed { i, p ->
             val card = ui.column().apply {
                 setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10))
                 ui.touchable(this, 14, ui.color(R.color.selected))
@@ -478,8 +492,8 @@ class MapActivity : Activity() {
             showHome()
             return true
         }
-        val id = m.queryRenderedFeatures(box, "colazione", "colazione-stelle", "luoghi-stelle", "luoghi",
-            "colazione-nomi", "luoghi-nomi").firstOrNull()?.getStringProperty("id")
+        val id = m.queryRenderedFeatures(box, "pasti", "pasti-stelle", "luoghi-stelle", "luoghi",
+            "pasti-nomi", "luoghi-nomi").firstOrNull()?.getStringProperty("id")
         val place = id?.let { i -> trip?.let { store.place(it, i) } }
         if (place == null) {
             hideSheet()
@@ -551,8 +565,8 @@ class MapActivity : Activity() {
 
     private fun hideSheet() {
         if (pick) return
-        if (breakfast) {
-            breakfastCards()
+        meal?.let {
+            mealCards(it)
             return
         }
         sheet.visibility = View.GONE
