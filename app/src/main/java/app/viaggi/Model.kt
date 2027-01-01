@@ -39,7 +39,10 @@ data class Place(
     val mine: Boolean = false,
     /** La foto di esempio (da Wikimedia Commons), scaricata con la guida. */
     val photo: Photo? = null,
+    /** Quanto si spende, a colpo d'occhio: «€», «€€» (per la colazione). */
+    val budget: String = "",
 ) {
+    val breakfast: Boolean get() = category == "colazione"
     fun closedOn(day: LocalDate): Boolean = day.dayOfWeek.value in closed
     /** Chiuso tutti i giorni: lavori, restauro. */
     val shut: Boolean get() = closed.size >= 7
@@ -64,13 +67,15 @@ data class Place(
         if (source.isNotEmpty()) put("fonte", source)
         if (mine) put("mio", true)
         photo?.let { put("foto", it.toJson()) }
+        if (budget.isNotEmpty()) put("spesa", budget)
     }
 
     companion object {
         fun parse(o: JSONObject): Place = Place(
             id = o.getString("id"),
             name = o.optString("nome"),
-            category = o.optString("categoria", "monumento"),
+            // «tipo» è più preciso della categoria: le app vecchie non lo conoscono e restano a «cibo»
+            category = o.optString("tipo").ifEmpty { o.optString("categoria", "monumento") },
             lat = o.getDouble("lat"),
             lon = o.getDouble("lon"),
             zone = o.optString("zona"),
@@ -87,6 +92,7 @@ data class Place(
             source = o.optString("fonte"),
             mine = o.optBoolean("mio"),
             photo = o.optJSONObject("foto")?.let { Photo.parse(it) },
+            budget = o.optString("spesa"),
         )
     }
 }
@@ -473,6 +479,7 @@ object Categories {
         Category("parco", "Parchi", "Parco", 0xFF2B8A3E.toInt()),
         Category("mercato", "Mercati", "Mercato", 0xFFE67700.toInt()),
         Category("cibo", "Da mangiare", "Da mangiare", 0xFFC92A2A.toInt()),
+        Category("colazione", "Colazione", "Colazione", 0xFF7B4A1E.toInt()),
         Category("shopping", "Negozi", "Negozio", 0xFF9C36B5.toInt()),
         Category("esperienza", "Esperienze", "Esperienza", 0xFF087F5B.toInt()),
         Category("mio", "Aggiunti da me", "Aggiunto da te", 0xFF343A40.toInt()),

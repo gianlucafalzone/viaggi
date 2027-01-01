@@ -41,7 +41,8 @@ import java.util.UUID
 
 /**
  * La mappa senza rete (il file .pmtiles della guida, disegnato da MapLibre): i luoghi a pallini colorati per
- * categoria, la casa, la propria posizione. Tocco su un luogo: la sua scheda in basso; tocco lungo: aggiungi un luogo.
+ * categoria, i posti per la colazione con la tazzina, la casa, la propria posizione. «Colazione» lascia solo le
+ * tazzine, con la spesa e i minuti a piedi da casa. Tocco su un luogo: la sua scheda in basso; tocco lungo: aggiungi un luogo.
  * Con [EXTRA_PICK] serve a scegliere un punto (la posizione dell'alloggio).
  */
 class MapActivity : Activity() {
@@ -69,6 +70,9 @@ class MapActivity : Activity() {
     private var pick = false
     private lateinit var sheet: LinearLayout
     private lateinit var root: FrameLayout
+    /** Sulla mappa solo i posti per la colazione. */
+    private var breakfast = false
+    private var breakfastChip: TextView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -172,6 +176,17 @@ class MapActivity : Activity() {
         top.addView(title, LinearLayout.LayoutParams(ui.wrap, ui.wrap).apply { leftMargin = ui.dp(10) })
         root.addView(top, FrameLayout.LayoutParams(ui.match, ui.wrap, Gravity.TOP))
 
+        if (!pick && trip?.let { t -> store.places(t).any { it.breakfast } } == true) {
+            val chip = ui.chip("☕ Colazione", 0, 0) { showBreakfast(!breakfast) }.apply {
+                textSize = 14f
+                setPadding(ui.dp(16), ui.dp(9), ui.dp(16), ui.dp(9))
+                elevation = ui.dpf(3f)
+            }
+            breakfastChip = chip
+            paintChip()
+            root.addView(chip, FrameLayout.LayoutParams(ui.wrap, ui.wrap, Gravity.TOP or Gravity.START))
+        }
+
         val side = ui.column()
         val me = ui.iconButton(R.drawable.ic_my_location, ui.color(R.color.header_end), ui.color(R.color.card), 48) { goToMe() }
         me.elevation = ui.dpf(3f)
@@ -210,6 +225,10 @@ class MapActivity : Activity() {
         root.setOnApplyWindowInsetsListener { _, insets ->
             val (statusBar, navBar) = ui.bars(insets)
             top.setPadding(ui.dp(12), statusBar + ui.dp(10), ui.dp(12), 0)
+            (breakfastChip?.layoutParams as? FrameLayout.LayoutParams)?.apply {
+                leftMargin = ui.dp(12)
+                topMargin = statusBar + ui.dp(64)
+            }
             (side.layoutParams as FrameLayout.LayoutParams).apply {
                 rightMargin = ui.dp(14)
                 bottomMargin = navBar + ui.dp(if (sheet.visibility == View.VISIBLE) 190 else 28)
@@ -229,10 +248,13 @@ class MapActivity : Activity() {
 
     private fun features(): FeatureCollection {
         val t = trip ?: return FeatureCollection.fromFeatures(emptyList())
-        val list = store.places(t).map { p ->
+        val list = store.places(t).filter { !breakfast || it.breakfast }.map { p ->
             Feature.fromGeometry(Point.fromLngLat(p.lon, p.lat)).apply {
                 addStringProperty("id", p.id)
                 addStringProperty("nome", p.name)
+                addNumberProperty("colazione", if (p.breakfast) 1 else 0)
+                addStringProperty("etichetta", listOf(p.name, listOf(p.budget, walkFromHome(p)).filter { it.isNotEmpty() }
+                    .joinToString(" · ")).filter { it.isNotEmpty() }.joinToString("\n"))
                 addStringProperty("colore", String.format("#%06X", Categories.of(p).color and 0xFFFFFF))
                 addNumberProperty("stelle", t.starsOf(p.id))
                 addStringProperty("stelle_icona", "stelle-${t.starsOf(p.id)}")
@@ -242,7 +264,16 @@ class MapActivity : Activity() {
         return FeatureCollection.fromFeatures(list)
     }
 
+    /** «4 min»: a piedi dall'alloggio (vuoto se non si sa dov'è, o se è lontano). */
+    private fun walkFromHome(p: Place): String {
+        val stay = trip?.stay?.takeIf { it.located } ?: return ""
+        val minutes = Geo.walkMinutes(Geo.meters(stay.lat!!, stay.lon!!, p.lat, p.lon))
+        return if (minutes < 60) "$minutes min" else ""
+    }
+
     private fun addLayers(s: Style) {
+        val cup = Expression.eq(Expression.get("colazione"), Expression.literal(1))
+        val notCup = Expression.eq(Expression.get("colazione"), Expression.literal(0))
         s.addSource(GeoJsonSource("luoghi", features()))
         val stars = Expression.get("stelle")
         s.addLayer(CircleLayer("luoghi", "luoghi").withProperties(
@@ -255,7 +286,7 @@ class MapActivity : Activity() {
             // i luoghi già visti più chiari
             PropertyFactory.circleOpacity(Expression.switchCase(
                 Expression.eq(Expression.get("visto"), Expression.literal(1)), Expression.literal(0.45f), Expression.literal(1f))),
-        ))
+        ).withFilter(notCup))
         s.addLayer(SymbolLayer("luoghi-nomi", "luoghi").withProperties(
             PropertyFactory.textField(Expression.get("nome")),
             PropertyFactory.textFont(arrayOf("Noto-Medium")),
@@ -267,20 +298,47 @@ class MapActivity : Activity() {
             PropertyFactory.textOffset(arrayOf(0f, 0.9f)),
             PropertyFactory.textMaxWidth(9f),
             PropertyFactory.symbolSortKey(Expression.product(stars, Expression.literal(-1))),
-        ).apply { minZoom = 13.5f })
+        ).withFilter(notCup).apply { minZoom = 13.5f })
+
+        // la colazione: una tazzina grande, col nome, quanto si spende e i minuti da casa
+        s.addImage("tazzina", ui.marker(R.drawable.ic_coffee, Categories.of("colazione").color, 38))
+        s.addLayer(SymbolLayer("colazione", "luoghi").withProperties(
+            PropertyFactory.iconImage("tazzina"),
+            PropertyFactory.iconAllowOverlap(true),
+            PropertyFactory.iconIgnorePlacement(true),
+            PropertyFactory.iconSize(Expression.interpolate(Expression.linear(), Expression.zoom(),
+                Expression.stop(11, Expression.literal(0.5f)),
+                Expression.stop(14, Expression.literal(1f)))),
+            PropertyFactory.iconOpacity(Expression.switchCase(
+                Expression.eq(Expression.get("visto"), Expression.literal(1)), Expression.literal(0.55f), Expression.literal(1f))),
+        ).withFilter(cup))
+        s.addLayer(SymbolLayer("colazione-nomi", "luoghi").withProperties(
+            PropertyFactory.textField(Expression.get("etichetta")),
+            PropertyFactory.textFont(arrayOf("Noto-Medium")),
+            PropertyFactory.textSize(13f),
+            PropertyFactory.textColor(Expression.toColor(Expression.get("colore"))),
+            PropertyFactory.textHaloColor("#FFFFFF"),
+            PropertyFactory.textHaloWidth(2f),
+            PropertyFactory.textAnchor(Property.TEXT_ANCHOR_TOP),
+            PropertyFactory.textOffset(arrayOf(0f, 1.5f)),
+            PropertyFactory.textMaxWidth(10f),
+        ).withFilter(cup).apply { minZoom = 13f })
 
         // le stelle: una targhetta con 1, 2 o 3 stelle d'oro sopra il pallino, sempre visibile
         (1..3).forEach { s.addImage("stelle-$it", starBadge(it)) }
-        s.addLayer(SymbolLayer("luoghi-stelle", "luoghi").withProperties(
-            PropertyFactory.iconImage(Expression.get("stelle_icona")),
-            PropertyFactory.iconAllowOverlap(true),
-            PropertyFactory.iconIgnorePlacement(true),
-            PropertyFactory.iconAnchor(Property.ICON_ANCHOR_BOTTOM),
-            PropertyFactory.iconOffset(arrayOf(0f, -7f)),
-            PropertyFactory.symbolSortKey(Expression.product(stars, Expression.literal(-1))),
-            PropertyFactory.iconOpacity(Expression.switchCase(
-                Expression.eq(Expression.get("visto"), Expression.literal(1)), Expression.literal(0.55f), Expression.literal(1f))),
-        ).withFilter(Expression.gt(stars, Expression.literal(0))))
+        // sopra la tazzina, che è più grande, la targhetta sta più in alto
+        listOf(Triple("luoghi-stelle", notCup, -7f), Triple("colazione-stelle", cup, -19f)).forEach { (id, which, up) ->
+            s.addLayer(SymbolLayer(id, "luoghi").withProperties(
+                PropertyFactory.iconImage(Expression.get("stelle_icona")),
+                PropertyFactory.iconAllowOverlap(true),
+                PropertyFactory.iconIgnorePlacement(true),
+                PropertyFactory.iconAnchor(Property.ICON_ANCHOR_BOTTOM),
+                PropertyFactory.iconOffset(arrayOf(0f, up)),
+                PropertyFactory.symbolSortKey(Expression.product(stars, Expression.literal(-1))),
+                PropertyFactory.iconOpacity(Expression.switchCase(
+                    Expression.eq(Expression.get("visto"), Expression.literal(1)), Expression.literal(0.55f), Expression.literal(1f))),
+            ).withFilter(Expression.all(which, Expression.gt(stars, Expression.literal(0)))))
+        }
 
         val stay = trip?.stay
         if (stay != null && stay.located) {
@@ -333,6 +391,79 @@ class MapActivity : Activity() {
         return bitmap
     }
 
+    // ---- la colazione
+
+    private fun paintChip() {
+        val brown = Categories.of("colazione").color
+        breakfastChip?.apply {
+            text = if (breakfast) "☕ Colazione  ✕" else "☕ Colazione"
+            setTextColor(if (breakfast) 0xFFFFFFFF.toInt() else ui.color(R.color.ink))
+            background = ui.rounded(if (breakfast) brown else ui.color(R.color.card), 20)
+        }
+    }
+
+    /** Solo le tazzine (e la casa), inquadrate tutte, con le schedine da scorrere in basso; o di nuovo tutti i luoghi. */
+    private fun showBreakfast(on: Boolean) {
+        val m = map ?: return
+        if (style == null) return
+        breakfast = on
+        paintChip()
+        refresh()
+        hideSheet()
+        if (!on) return
+        val t = trip ?: return
+        val points = store.places(t).filter { it.breakfast }.map { LatLng(it.lat, it.lon) }.toMutableList()
+        val stay = t.stay
+        // la casa nell'inquadratura solo se è da quelle parti
+        if (stay.located && points.any { Geo.meters(stay.lat!!, stay.lon!!, it.latitude, it.longitude) < 2500 }) {
+            points += LatLng(stay.lat!!, stay.lon!!)
+        }
+        if (points.size < 2) {
+            points.firstOrNull()?.let { m.animateCamera(CameraUpdateFactory.newLatLngZoom(it, 16.0), 600) }
+            return
+        }
+        val bounds = LatLngBounds.Builder().includes(points).build()
+        m.animateCamera(CameraUpdateFactory.newLatLngBounds(bounds, ui.dp(48), ui.dp(140), ui.dp(48), ui.dp(210)), 600)
+    }
+
+    /** Le schedine dei posti per la colazione, dai più vicini a casa (o al centro): un tocco apre il posto. */
+    private fun breakfastCards() {
+        val t = trip ?: return
+        val g = guide ?: return
+        val stay = t.stay.takeIf { it.located }
+        val lat = stay?.lat ?: g.lat
+        val lon = stay?.lon ?: g.lon
+        val today = LocalDate.now()
+        sheet.removeAllViews()
+        sheet.addView(ui.text(if (stay != null) "Dal più vicino a casa" else "Dal più vicino al centro", 15f, bold = true), ui.lp())
+        sheet.addView(ui.text("€ circa 3–5 € a testa · €€ circa 7–10 €", 12.5f, ui.color(R.color.muted)), ui.lp(top = 1, bottom = 10))
+        val row = ui.row().apply { gravity = Gravity.TOP }
+        store.places(t).filter { it.breakfast }.sortedBy { Geo.meters(lat, lon, it.lat, it.lon) }.forEachIndexed { i, p ->
+            val card = ui.column().apply {
+                setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10))
+                ui.touchable(this, 14, ui.color(R.color.selected))
+                setOnClickListener { select(p) }
+            }
+            card.addView(ui.text(p.name, 14.5f, bold = true).apply {
+                maxLines = 1
+                ellipsize = android.text.TextUtils.TruncateAt.END
+            }, ui.lp())
+            card.addView(ui.text(listOf(p.budget, walkFromHome(p)).filter { it.isNotEmpty() }.joinToString(" · "), 13.5f,
+                ui.color(R.color.accent_text), bold = true), ui.lp(top = 2))
+            val closed = if (p.closedOn(today)) "oggi chiuso" else Dates.closedDuring(p, t.days)
+            card.addView(ui.text(closed.ifEmpty { p.zone }, 12.5f, ui.color(if (closed.isEmpty()) R.color.muted else R.color.warn)).apply {
+                maxLines = 1
+                ellipsize = android.text.TextUtils.TruncateAt.END
+            }, ui.lp(top = 2))
+            row.addView(card, LinearLayout.LayoutParams(ui.dp(164), ui.wrap).apply { if (i > 0) leftMargin = ui.dp(8) })
+        }
+        sheet.addView(android.widget.HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(row)
+        }, ui.lp())
+        showSheet()
+    }
+
     private fun refresh() {
         trip = trip?.let { store.trip(it.id) }
         (style?.getSource("luoghi") as? GeoJsonSource)?.setGeoJson(features())
@@ -347,7 +478,8 @@ class MapActivity : Activity() {
             showHome()
             return true
         }
-        val id = m.queryRenderedFeatures(box, "luoghi-stelle", "luoghi", "luoghi-nomi").firstOrNull()?.getStringProperty("id")
+        val id = m.queryRenderedFeatures(box, "colazione", "colazione-stelle", "luoghi-stelle", "luoghi",
+            "colazione-nomi", "luoghi-nomi").firstOrNull()?.getStringProperty("id")
         val place = id?.let { i -> trip?.let { store.place(it, i) } }
         if (place == null) {
             hideSheet()
@@ -419,6 +551,10 @@ class MapActivity : Activity() {
 
     private fun hideSheet() {
         if (pick) return
+        if (breakfast) {
+            breakfastCards()
+            return
+        }
         sheet.visibility = View.GONE
         root.requestApplyInsets()
     }

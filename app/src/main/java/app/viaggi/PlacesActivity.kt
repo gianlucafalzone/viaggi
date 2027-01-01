@@ -141,7 +141,7 @@ class PlacesActivity : Activity() {
                 "stelle" -> t.starsOf(it.id) > 0
                 else -> Categories.of(it).id == filter
             }
-        }.filter { q.isEmpty() || norm(it.name + " " + it.zone + " " + it.metro).contains(q) }
+        }.filter { q.isEmpty() || norm(it.name + " " + it.zone + " " + it.metro + " " + Categories.of(it).label).contains(q) }
             .map { it to Geo.meters(fromLat, fromLon, it.lat, it.lon) }
             .sortedWith(if (filter == "stelle") compareBy({ -t.starsOf(it.first.id) }, { it.second }) else compareBy { it.second })
         summary.text = when {
@@ -200,7 +200,7 @@ object PlaceRow {
             }, android.widget.FrameLayout.LayoutParams(ui.match, ui.match))
         } else {
             picture.addView(ImageView(activity).apply {
-                setImageResource(R.drawable.ic_place)
+                setImageResource(if (place.breakfast) R.drawable.ic_coffee else R.drawable.ic_place)
                 imageTintList = android.content.res.ColorStateList.valueOf(color)
             }, android.widget.FrameLayout.LayoutParams(ui.dp(26), ui.dp(26), android.view.Gravity.CENTER))
         }

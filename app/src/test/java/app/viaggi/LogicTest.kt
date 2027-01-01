@@ -35,6 +35,11 @@ class LogicTest {
         val place = Place.parse(org.json.JSONObject("""{"id":"x","nome":"X","lat":1,"lon":2,"foto":{"file":"A b.jpg","didascalia":"d"}}"""))
         assertEquals(Photo("A b.jpg", caption = "d"), place.photo)
         assertEquals(place, Place.parse(place.toJson()))
+        // la colazione: «tipo» vince sulla categoria, e la spesa si conserva
+        val cafe = Place.parse(org.json.JSONObject("""{"id":"c","nome":"C","categoria":"cibo","tipo":"colazione","spesa":"€€","lat":1,"lon":2}"""))
+        assertTrue(cafe.breakfast)
+        assertEquals("€€", cafe.budget)
+        assertEquals(cafe, Place.parse(cafe.toJson()))
     }
 
     /** Tutte le guide del repository si leggono, e i loro luoghi sono dentro la mappa. */

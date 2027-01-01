@@ -2,7 +2,7 @@
  "id": "parigi",
  "nome": "Parigi",
  "paese": "Francia",
- "versione": 4,
+ "versione": 5,
  "verificata": "gennaio 2027",
  "lingua": "fr-FR",
  "nome_lingua": "Francese",
@@ -695,7 +695,7 @@
   },
   {
    "titolo": "Colazione senza spendere troppo",
-   "testo": "Il modo più economico è la panetteria: un croissant costa di solito 1,20–2 €, un caffè 1,50–3 €, quindi circa 3–5 € a testa (9–15 € in tre). In un caffè chiedete la «formule petit-déjeuner» (bevanda calda, croissant o pane e burro, succo): in centro circa 7–10 € a testa (21–30 € in tre). Al banco («au comptoir») si paga meno che al tavolo, e in terrazza di più. Il cappuccino costa spesso il doppio di un espresso: per il macchiato chiedete «une noisette». Il brunch parte da circa 20 €. Nei Luoghi cercate «colazione»: sono sette posti in centro (prezzi indicativi)."
+   "testo": "Il modo più economico è la panetteria: un croissant costa di solito 1,20–2 €, un caffè 1,50–3 €, quindi circa 3–5 € a testa (9–15 € in tre). In un caffè chiedete la «formule petit-déjeuner» (bevanda calda, croissant o pane e burro, succo): in centro circa 7–10 € a testa (21–30 € in tre). Al banco («au comptoir») si paga meno che al tavolo, e in terrazza di più. Il cappuccino costa spesso il doppio di un espresso: per il macchiato chiedete «une noisette». Il brunch parte da circa 20 €. Sulla mappa toccate «Colazione»: restano solo le tazzine dei sette posti scelti, in centro, con € (circa 3–5 € a testa) o €€ (circa 7–10 €, seduti); prezzi indicativi."
   },
   {
    "titolo": "Al ristorante",
@@ -1901,7 +1901,7 @@
   },
   {
    "id": "colazione-pompette",
-   "nome": "Colazione: Pompette",
+   "nome": "Pompette",
    "categoria": "cibo",
    "lat": 48.85974,
    "lon": 2.35287,
@@ -1915,11 +1915,13 @@
    "metro": "Rambuteau (11), Hôtel de Ville (1, 11)",
    "consiglio": "Prendete un dolce da forno e un caffè semplice: i latte colorati arrivano a 5 €.",
    "sito": "https://pompetteboulangerie.fr",
-   "fonte": "https://kissmychef.com/articles/pompette-boulangerie-paris/"
+   "fonte": "https://kissmychef.com/articles/pompette-boulangerie-paris/",
+   "tipo": "colazione",
+   "spesa": "€"
   },
   {
    "id": "colazione-legay-choc",
-   "nome": "Colazione: Legay Choc",
+   "nome": "Legay Choc",
    "categoria": "cibo",
    "lat": 48.86096,
    "lon": 2.35395,
@@ -1934,11 +1936,13 @@
    "durata": 30,
    "metro": "Rambuteau (11)",
    "consiglio": "Comoda per prendere i croissant e portarli a casa: è una panetteria, non contate su un tavolo.",
-   "fonte": "https://fr.mappy.com/poi/563e81919191b06ccd38e37f"
+   "fonte": "https://fr.mappy.com/poi/563e81919191b06ccd38e37f",
+   "tipo": "colazione",
+   "spesa": "€"
   },
   {
    "id": "colazione-collet",
-   "nome": "Colazione: Maison Collet",
+   "nome": "Maison Collet",
    "categoria": "cibo",
    "lat": 48.86622,
    "lon": 2.34725,
@@ -1961,11 +1965,13 @@
     "autore": "Adrian Radic",
     "licenza": "CC BY 2.0",
     "scaricato": "Maison Collet, 100 Rue Montorgueil, 75002 Paris, 8 August 2019.jpg"
-   }
+   },
+   "tipo": "colazione",
+   "spesa": "€"
   },
   {
    "id": "colazione-bo-mie",
-   "nome": "Colazione: BO&MIE (Turbigo)",
+   "nome": "BO&MIE (Turbigo)",
    "categoria": "cibo",
    "lat": 48.86406,
    "lon": 2.35045,
@@ -1979,11 +1985,13 @@
    "metro": "Étienne Marcel (4)",
    "consiglio": "Buona scelta se volete stare seduti al caldo senza pagare il servizio di un caffè.",
    "sito": "https://www.boetmie.com/",
-   "fonte": "https://www.boetmie.com/en/bakeries/"
+   "fonte": "https://www.boetmie.com/en/bakeries/",
+   "tipo": "colazione",
+   "spesa": "€"
   },
   {
    "id": "colazione-petit-versailles",
-   "nome": "Colazione: Au Petit Versailles du Marais",
+   "nome": "Au Petit Versailles du Marais",
    "categoria": "cibo",
    "lat": 48.85563,
    "lon": 2.35763,
@@ -1998,11 +2006,13 @@
    "durata": 30,
    "metro": "Saint-Paul (1)",
    "consiglio": "Ordinate la formula: gli extra fanno salire il conto. Buoni i dolci, pareri diversi sul servizio.",
-   "fonte": "https://fr.mappy.com/poi/5d904adf54c4c01d3d4a370f"
+   "fonte": "https://fr.mappy.com/poi/5d904adf54c4c01d3d4a370f",
+   "tipo": "colazione",
+   "spesa": "€€"
   },
   {
    "id": "colazione-tout-autour-du-pain",
-   "nome": "Colazione: Tout Autour du Pain",
+   "nome": "Tout Autour du Pain",
    "categoria": "cibo",
    "lat": 48.8647,
    "lon": 2.36487,
@@ -2016,11 +2026,13 @@
    "durata": 30,
    "metro": "Oberkampf (5, 9), Filles du Calvaire (8)",
    "consiglio": "Si compra e si porta via. Da abbinare al vicino Mercato des Enfants Rouges.",
-   "fonte": "https://parisbymouth.com/134-rdt/"
+   "fonte": "https://parisbymouth.com/134-rdt/",
+   "tipo": "colazione",
+   "spesa": "€"
   },
   {
    "id": "colazione-grand-cerf",
-   "nome": "Colazione: Le Grand Cerf",
+   "nome": "Le Grand Cerf",
    "categoria": "cibo",
    "lat": 48.86417,
    "lon": 2.35107,
@@ -2034,7 +2046,9 @@
    "metro": "Étienne Marcel (4)",
    "consiglio": "Chiedete la «formule petit-déjeuner» ed evitate cappuccino e brunch, che costano molto di più.",
    "sito": "https://legrandcerf.paris",
-   "fonte": "https://www.tripadvisor.com/Restaurant_Review-g187147-d7387204-Reviews-Le_Grand_Cerf-Paris_Ile_de_France.html"
+   "fonte": "https://www.tripadvisor.com/Restaurant_Review-g187147-d7387204-Reviews-Le_Grand_Cerf-Paris_Ile_de_France.html",
+   "tipo": "colazione",
+   "spesa": "€€"
   }
  ]
 }
