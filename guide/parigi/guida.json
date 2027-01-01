@@ -2,7 +2,7 @@
  "id": "parigi",
  "nome": "Parigi",
  "paese": "Francia",
- "versione": 5,
+ "versione": 6,
  "verificata": "gennaio 2027",
  "lingua": "fr-FR",
  "nome_lingua": "Francese",
@@ -687,7 +687,7 @@
   },
   {
    "titolo": "Saldi invernali",
-   "testo": "I saldi d'inverno 2027 vanno da mercoledì 6 gennaio al 2 febbraio: il primo giorno i grandi magazzini (Galeries Lafayette, Printemps) sono pienissimi."
+   "testo": "I saldi d'inverno 2027 a Parigi partono mercoledì 6 gennaio alle 8 e durano almeno fino al 2 febbraio. Il primo giorno c'è più scelta di taglie e colori, ma anche più folla: i grandi magazzini (Galeries Lafayette, Printemps) sono pienissimi. Nel Marais la via giusta è rue des Francs-Bourgeois, che arriva a Place des Vosges: la trovate nei Luoghi fra i negozi."
   },
   {
    "titolo": "Musei: i giorni di chiusura",
@@ -718,7 +718,7 @@
    "lat": 48.85294,
    "lon": 2.35005,
    "zona": "Île de la Cité",
-   "descrizione": "La cattedrale più famosa di Francia, riaperta a dicembre 2024 dopo l'incendio del 2019 e tornata luminosissima. Le pietre pulite e le vetrate fanno un effetto che stupisce anche chi l'aveva già vista. È a un quarto d'ora a piedi da casa.",
+   "descrizione": "La cattedrale più famosa di Francia, riaperta a dicembre 2024 dopo l'incendio del 2019 e tornata luminosissima. Le pietre pulite e le vetrate fanno un effetto che stupisce anche chi l'aveva già vista.",
    "orari": "Lun–ven circa 7:50–19:00, giovedì fino alle 22:00; sab–dom 8:15–19:30 (possono cambiare per le funzioni religiose) (orari da fonti non ufficiali: verificare)",
    "chiuso": [],
    "prezzo": "Gratis (torri 16 €, solo con prenotazione online)",
@@ -842,7 +842,7 @@
    "lat": 48.85643,
    "lon": 2.35253,
    "zona": "Marais",
-   "descrizione": "Il grandioso municipio di Parigi, in stile rinascimentale, con decine di statue sulla facciata. Si ammira dalla piazza davanti, a cinque minuti da casa.",
+   "descrizione": "Il grandioso municipio di Parigi, in stile rinascimentale, con decine di statue sulla facciata. Si ammira dalla piazza davanti.",
    "orari": "Esterno sempre visibile (l'interno di solito non è aperto ai turisti)",
    "chiuso": [],
    "prezzo": "Gratis",
@@ -865,7 +865,7 @@
    "lat": 48.85668,
    "lon": 2.36356,
    "zona": "Marais",
-   "descrizione": "Il quartiere dove abitiamo: vicoli medievali, palazzi nobiliari, botteghe, gallerie e il vecchio quartiere ebraico di rue des Rosiers. È il posto ideale per girovagare senza meta.",
+   "descrizione": "Vicoli medievali, palazzi nobiliari, botteghe, gallerie e il vecchio quartiere ebraico di rue des Rosiers. È il posto ideale per girovagare senza meta.",
    "orari": "Sempre accessibile; negozi in genere 11:00–19:00",
    "chiuso": [],
    "prezzo": "Gratis",
@@ -895,12 +895,35 @@
    "prenotare": false,
    "durata": 30,
    "metro": "Chemin Vert (8) / Bastille (1, 5, 8)",
-   "consiglio": "Si abbina bene alla Casa di Victor Hugo, che si affaccia sulla piazza.",
+   "consiglio": "Si abbina bene alla Casa di Victor Hugo, che si affaccia sulla piazza. Da qui parte rue des Francs-Bourgeois, la via dei negozi (e dei saldi).",
    "foto": {
     "file": "Plaza de los Vosgos, París, Francia, 2022-10-30, DD 58.jpg",
     "autore": "Diego Delso",
     "licenza": "CC BY-SA 4.0",
     "scaricato": "Plaza de los Vosgos, París, Francia, 2022-10-30, DD 58.jpg"
+   }
+  },
+  {
+   "id": "rue-des-francs-bourgeois",
+   "nome": "Rue des Francs-Bourgeois (saldi)",
+   "categoria": "shopping",
+   "lat": 48.85725,
+   "lon": 2.36215,
+   "zona": "Marais",
+   "descrizione": "La via dello shopping del Marais: una vetrina dopo l'altra, tra moda, profumi e accessori, in mezzo ai palazzi antichi. In fondo si sbuca in Place des Vosges, con le gallerie sotto i portici.",
+   "orari": "Via sempre accessibile; negozi in genere 11:00–19:00 (variano)",
+   "chiuso": [],
+   "prezzo": "Gratis guardare le vetrine",
+   "prenotare": false,
+   "durata": 90,
+   "metro": "Saint-Paul (1)",
+   "consiglio": "I saldi d'inverno 2027 iniziano mercoledì 6 gennaio: il primo giorno c'è la scelta più ampia di taglie e colori. Partite dal lato di rue des Archives e finite in Place des Vosges.",
+   "fonte": "https://www.moneyvox.fr/votre-argent/actualites/111839/carte-soldes-hiver-2027-top-depart-le-2-janvier-ou-le-6-janvier-voici-les-dates-pour-votre-departement",
+   "foto": {
+    "file": "Rue des Francs-Bourgeois, Paris 24 July 2015.jpg",
+    "autore": "Daniel X. O'Neil from USA",
+    "licenza": "CC BY 2.0",
+    "scaricato": "Rue des Francs-Bourgeois, Paris 24 July 2015.jpg"
    }
   },
   {
@@ -936,7 +959,7 @@
    "lat": 48.85732,
    "lon": 2.36247,
    "zona": "Marais",
-   "descrizione": "Il museo della storia di Parigi, in due splendidi palazzi del Marais: insegne antiche, plastici, ricordi della Rivoluzione e interi negozi d'epoca ricostruiti. È gratuito e a dieci minuti a piedi da casa.",
+   "descrizione": "Il museo della storia di Parigi, in due splendidi palazzi del Marais: insegne antiche, plastici, ricordi della Rivoluzione e interi negozi d'epoca ricostruiti. È gratuito.",
    "orari": "Mar–dom 10:00–18:00; chiuso il lunedì",
    "chiuso": [
     1
@@ -988,7 +1011,7 @@
    "lat": 48.8605,
    "lon": 2.35242,
    "zona": "Beaubourg",
-   "descrizione": "Il famoso museo d'arte moderna con i tubi colorati all'esterno, proprio accanto a casa. È chiuso per una ristrutturazione completa fino al 2030, ma la piazza e l'edificio si vedono da fuori.",
+   "descrizione": "Il famoso museo d'arte moderna con i tubi colorati all'esterno. È chiuso per una ristrutturazione completa fino al 2030, ma la piazza e l'edificio si vedono da fuori.",
    "orari": "Chiuso per lavori (riapertura prevista nel 2030)",
    "chiuso": [
     1,
@@ -1111,7 +1134,7 @@
    "prenotare": false,
    "durata": 20,
    "metro": "Les Halles (4) / Châtelet–Les Halles (RER A, B, D)",
-   "consiglio": "È a 5 minuti a piedi da casa: si abbina alla Bourse de Commerce, proprio lì accanto.",
+   "consiglio": "Si abbina alla Bourse de Commerce, proprio lì accanto.",
    "sito": "https://www.saint-eustache.org/",
    "fonte": "https://www.saint-eustache.org/wp-content/uploads/2026/06/2026-06-28.pdf",
    "foto": {
@@ -1154,7 +1177,7 @@
    "lat": 48.86216,
    "lon": 2.34537,
    "zona": "Les Halles",
-   "descrizione": "Grande centro commerciale in parte sotterraneo, sotto una copertura di vetro, dove un tempo c'era il mercato generale di Parigi. Comodo per lo shopping con i saldi, ed è anche lo snodo della metro più vicino a casa.",
+   "descrizione": "Grande centro commerciale in parte sotterraneo, sotto una copertura di vetro, dove un tempo c'era il mercato generale di Parigi. Comodo per lo shopping con i saldi, ed è anche un grande snodo della metro.",
    "orari": "Negozi indicativamente lun–sab 10:00–20:00 (verificare)",
    "chiuso": [],
    "prezzo": "Gratis",
@@ -1444,7 +1467,7 @@
    "lat": 48.85741,
    "lon": 2.34033,
    "zona": "Île de la Cité",
-   "descrizione": "Un'ora di crociera sulla Senna con commento, passando davanti a Louvre, Orsay, Tour Eiffel e Notre-Dame. È il modo più rilassante per vedere tanti monumenti in poco tempo, e la partenza è vicina a casa.",
+   "descrizione": "Un'ora di crociera sulla Senna con commento, passando davanti a Louvre, Orsay, Tour Eiffel e Notre-Dame. È il modo più rilassante per vedere tanti monumenti in poco tempo.",
    "orari": "Partenze tutti i giorni (orari invernali da controllare sul sito) (da verificare)",
    "chiuso": [],
    "prezzo": "15 € online (17 € prezzo pieno)",
