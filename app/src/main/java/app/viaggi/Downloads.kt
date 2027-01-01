@@ -125,3 +125,50 @@ object Downloads {
         }.start()
     }
 }
+
+/**
+ * La guida nuova si prende da sola: quando c'è rete l'app guarda su GitHub (al massimo ogni mezz'ora) e, se la
+ * versione è cresciuta, scarica frasi, luoghi e orari. È poca roba, va bene anche coi dati del telefono; le foto
+ * nuove invece aspettano il Wi-Fi. La mappa resta a mano, in «Guide e mappe».
+ */
+object GuideUpdate {
+    private const val EVERY = 30 * 60_000L
+    private val main = Handler(Looper.getMainLooper())
+    private var checked = 0L
+    private var running = false
+
+    /** Da chiamare dal thread principale; [updated] riceve la guida nuova, solo se ce n'era una. */
+    fun check(activity: Activity, id: String, updated: (Guide) -> Unit) {
+        val store = Store.get(activity)
+        val old = store.guide(id) ?: return
+        val now = System.currentTimeMillis()
+        if (running || now - checked < EVERY) return
+        running = true
+        val metered = Net.metered(activity)
+        Thread {
+            var ok = false
+            try {
+                val online = Net.index().firstOrNull { it.id == id }
+                if (online != null && online.version > old.version) {
+                    val json = Net.get(Net.guideUrl(id))
+                    // la cache di GitHub può dare ancora il file vecchio: si riprova la prossima volta
+                    val fresh = Guide.parse(json)
+                    if (fresh.id == id && fresh.version > old.version) {
+                        store.saveGuide(json)
+                        ok = true
+                        main.post { if (!activity.isFinishing && !activity.isDestroyed) updated(fresh) }
+                        if (!metered) Photos.download(store, id, { false }) { _, _ -> }
+                    }
+                } else {
+                    ok = true
+                }
+            } catch (e: Exception) {
+                // senza rete: si riprova la prossima volta che si apre la home
+            }
+            main.post {
+                running = false
+                if (ok) checked = now
+            }
+        }.start()
+    }
+}

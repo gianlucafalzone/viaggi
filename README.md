@@ -39,8 +39,8 @@ giorno, «Torna a casa» con la freccia, frasi e numeri utili. Un'app sola per t
 ## Una guida nuova
 
 1. `guide/<città>/guida.json`: centro, `bbox` (ovest, sud, est, nord), lingua, frase per il tassista, emergenze,
-   frasi (ognuna col suo `gruppo`, la situazione), consigli e luoghi (vedi `guide/parigi/guida.json`). `versione` cresce a ogni modifica: l'app propone
-   di aggiornare.
+   frasi (ognuna col suo `gruppo`, la situazione), consigli e luoghi (vedi `guide/parigi/guida.json`). `versione` cresce a ogni modifica: l'app se
+   ne accorge quando si apre con la rete e aggiorna la guida da sola (la mappa resta a mano).
 2. Le foto: per ogni luogo `"foto": {"file": "<nome del file su Wikimedia Commons>"}` (facoltativa una
    `"didascalia"`), poi `python tools/foto/foto.py <città>` (serve Pillow: `python -m pip install pillow`). Scarica
    le foto larghe 800 pixel in `guide/<città>/foto/` e scrive nella guida autore e licenza, che l'app mostra sotto

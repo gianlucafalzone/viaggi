@@ -57,7 +57,7 @@ class UsefulActivity : Activity() {
         }
 
         if (guide.phrases.isNotEmpty()) {
-            val card = ui.card(body, "Frasi in ${guide.languageName.lowercase()}")
+            val card = ui.card(body, "${guide.phrases.size} frasi in ${guide.languageName.lowercase()}")
             val groups = guide.phrases.groupBy { it.group }
             val hint = if (groups.size > 1) "Tocca una situazione per aprirla, poi una frase: il telefono la legge ad alta voce."
                 else "Tocca una frase: il telefono la legge ad alta voce."

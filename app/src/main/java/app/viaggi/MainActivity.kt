@@ -46,6 +46,13 @@ class MainActivity : Activity() {
             }
         }
         refreshWeather()
+        store.current()?.let { t ->
+            GuideUpdate.check(this, t.guideId) {
+                Toast.makeText(this, "Guida di ${it.name} aggiornata: ${it.places.size} luoghi, ${it.phrases.size} frasi.",
+                    Toast.LENGTH_LONG).show()
+                render()
+            }
+        }
         // con la cassetta: prende subito quello che hanno cambiato gli altri
         store.current()?.takeIf { it.sync.isNotEmpty() }?.let { t ->
             Sync.listener = { if (!isFinishing && !isDestroyed) render() }

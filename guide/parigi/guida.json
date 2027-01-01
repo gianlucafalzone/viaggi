@@ -2,7 +2,7 @@
  "id": "parigi",
  "nome": "Parigi",
  "paese": "Francia",
- "versione": 3,
+ "versione": 4,
  "verificata": "gennaio 2027",
  "lingua": "fr-FR",
  "nome_lingua": "Francese",
@@ -369,9 +369,9 @@
   },
   {
    "gruppo": "Al ristorante",
-   "it": "Una galette des rois per quattro",
-   "locale": "Une galette des rois pour quatre, s'il vous plaît",
-   "pronuncia": "ün ga-lèt de ruà pur catr"
+   "it": "Una galette des rois per tre",
+   "locale": "Une galette des rois pour trois, s'il vous plaît",
+   "pronuncia": "ün ga-lèt de ruà pur truà"
   },
   {
    "gruppo": "Al ristorante",
@@ -695,7 +695,7 @@
   },
   {
    "titolo": "Colazione senza spendere troppo",
-   "testo": "Il modo più economico è la panetteria: un croissant costa di solito 1,20–2 €, un caffè 1,50–3 €, quindi circa 3–5 € a testa. In un caffè chiedete la «formule petit-déjeuner» (bevanda calda, croissant o pane e burro, succo): in centro circa 7–10 €. Al banco («au comptoir») si paga meno che al tavolo, e in terrazza di più. Il cappuccino costa spesso il doppio di un espresso: per il macchiato chiedete «une noisette». Il brunch parte da circa 20 €. Nei Luoghi cercate «colazione»: sono sette posti in centro (prezzi indicativi)."
+   "testo": "Il modo più economico è la panetteria: un croissant costa di solito 1,20–2 €, un caffè 1,50–3 €, quindi circa 3–5 € a testa (9–15 € in tre). In un caffè chiedete la «formule petit-déjeuner» (bevanda calda, croissant o pane e burro, succo): in centro circa 7–10 € a testa (21–30 € in tre). Al banco («au comptoir») si paga meno che al tavolo, e in terrazza di più. Il cappuccino costa spesso il doppio di un espresso: per il macchiato chiedete «une noisette». Il brunch parte da circa 20 €. Nei Luoghi cercate «colazione»: sono sette posti in centro (prezzi indicativi)."
   },
   {
    "titolo": "Al ristorante",
